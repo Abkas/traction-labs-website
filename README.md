@@ -9,7 +9,4 @@
 
 Website for Traction Labs. We make AI video ads for small businesses in Nepal.
 
-- Basic videos start at Rs. 2,000
-- Advanced videos start at Rs. 4,000
-
-The site is one file, `index.html`. Open it in a browser to see it. Sample ads are in `work/`.
+The site is plain HTML, CSS and JavaScript with no build step. The ads are in `work/`. Customer reviews go in `REVIEWS` at the top of `site.js`.
