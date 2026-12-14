@@ -9,52 +9,52 @@ const SAMPLE_REVIEWS = [       // layout samples: only ever shown on localhost, 
 ];
 const TIMES = ['11:00','13:00','15:00','17:00','19:00'];
 
-// The ads on the first screen: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), work/<id>.jpg (still). Made-up shops must say "Demo ad".
+// The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .jpg (short silent loop and its still). Made-up shops must say "Demo".
 const ADS = [
-  {id:'farewell', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','नमुना विज्ञापन, काल्पनिक कार रेन्टल'], tag:['Demo: car rental','नमुना: कार रेन्टल'], len:'0:39'},
-  {id:'yatra-visit', title:['Flying home to Nepal?','विदेशबाट घर आउँदै?'], who:['Made for our client Yatra Rental, Lalitpur','हाम्रो ग्राहक यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client: Yatra Rental','ग्राहक: यात्रा रेन्टल'], len:'0:28'},
-  {id:'shirt', title:['That shirt again?','फेरि त्यही शर्ट?'], who:['Demo ad for a made-up clothing shop','नमुना विज्ञापन, काल्पनिक कपडा पसल'], tag:['Demo: clothing shop','नमुना: कपडा पसल'], len:'0:40'},
-  {id:'yatra-ev', title:['Friends, Nagarkot, one car','साथीहरू, नगरकोट, एउटा गाडी'], who:['Made for our client Yatra Rental, Lalitpur','हाम्रो ग्राहक यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client: Yatra Rental','ग्राहक: यात्रा रेन्टल'], len:'0:33'},
+  {id:'farewell', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','काल्पनिक कार रेन्टलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:39'},
+  {id:'shirt', title:['That shirt again?','फेरि त्यही शर्ट?'], who:['Demo ad for a made-up clothing shop','काल्पनिक कपडा पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:40'},
+  {id:'yatra-visit', title:['Flying home to Nepal?','विदेशबाट घर आउँदै?'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:28'},
+  {id:'yatra-ev', title:['Friends, Nagarkot, one car','साथीहरू, नगरकोट, एउटा गाडी'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:33'},
 ];
-
-// The real script of work/farewell.mp4. at: second in the ad, a: what we see, c: who speaks, d: the line as spoken, m: its meaning
-const SCRIPT = [
-  {at:0, a:['Morning, at the family gate. MOTHER cries as if he is leaving forever.','बिहान, घरको ढोकामा। सधैंका लागि जान लागेझैं आमा रुँदै।'], c:['MOTHER','आमा'], d:'बिर्सिन कहाँ सक्छु र…', m:'How could I ever forget…'},
-  {at:6, a:['She hands him a huge sack of food. A whole pumpkin sits on top.','खानेकुराको ठूलो बोरा दिन्छिन्। माथि सिंगै फर्सी।'], c:['MOTHER','आमा'], d:'बाटोमा भोक लाग्यो भने…', m:'In case you get hungry on the way…'},
-  {at:8.1, c:['FATHER','बुबा'], d:'बाबु, आफ्नो ख्याल राख्नु।', m:'Son, take care of yourself.'},
-  {at:12.6, a:['His SISTER is bored and filming everything.','बहिनी दिक्क मान्दै सबै खिच्दैछिन्।'], c:['SISTER','बहिनी'], d:'दाइ, कति दिनको लागि?', m:'How many days are you going for?'},
-  {at:14.35, c:['AAYUSH','आयुष'], d:'दुई दिन।', m:'Two days.'},
-  {at:16.35, a:['The whole family stares. The band stops playing.','पूरै परिवार हेरेको हेर्यै। बाजा रोकिन्छ।']},
-  {at:21.35, a:['The rental car is here, right on time.','भाडाको गाडी ठ्याक्कै समयमा आइपुग्छ।'], c:['DRIVER','ड्राइभर'], d:'पोखरा नै हो नि?', m:"It's only Pokhara, right?"},
-  {at:29.55, a:['Pokhara. His mother is already on a video call.','पोखरा। आमाको भिडियो कल आइसक्यो।'], c:['MOTHER','आमा'], d:'खाना खायौ?', m:'Have you eaten?'},
-  {at:35.45, a:['Two days later he comes home to garlands, tears and the band.','दुई दिनपछि घर फर्किंदा माला, आँसु र बाजा।'], c:['SISTER','बहिनी'], d:'आमा, दुई दिन मात्र भयो नि।', m:"Mum, it's only been two days."},
+// What we make: each line shows a moment (clips/<clip>.mp4) from one of the ads above
+const MAKE = [
+  {clip:'story', ad:'farewell', name:['Story ads','कथा भएका विज्ञापन'], text:['A small funny story that ends at your business.','तपाईंको व्यवसायमा आएर टुंगिने सानो रमाइलो कथा।']},
+  {clip:'product', ad:'shirt', name:['Product ads','सामानका विज्ञापन'], text:['One shirt, one dish, one offer, shown properly.','एउटा शर्ट, एउटा परिकार, एउटा अफर, राम्ररी देखाइएको।']},
+  {clip:'service', ad:'yatra-visit', name:['Service ads','सेवाका विज्ञापन'], text:['Show how it works, from the first message to the keys.','पहिलो म्यासेजदेखि साँचो हातमा पर्दासम्म, कसरी हुन्छ देखाउने।']},
+  {clip:'graphics', ad:'yatra-ev', name:['Motion graphics','मोसन ग्राफिक्स'], text:['Chats, captions, prices and logos that move.','चल्ने च्याट, क्याप्सन, मूल्य र लोगो।']},
 ];
 
 // Nepali text by data-t key; English lives in the HTML.
 const NE = {
-  skip: 'सामग्रीमा जानुहोस्',
-  navWork: 'हाम्रो काम', navClients: 'ग्राहक', navHow: 'कसरी बन्छ', navBook: 'भेट्ने समय',
-  h1: 'नेपालीले मन लगाएर हेर्ने विज्ञापन।',
-  sub: 'हामी नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन लेख्छौं र बनाउँछौं। क्यामेरा टिम चाहिँदैन, सुटिङ छैन।',
-  book: 'भेट्ने समय रोज्नुहोस्',
-  proofH: 'अहिलेसम्म १०+ ग्राहक। कोही त फेरि पनि आउनुभएको छ।',
-  proofP: 'ललितपुरको यात्रा रेन्टलले अक्टोबरमा पहिलो विज्ञापन बनाउनुभयो, त्यसपछि अरू दुइटा। काम सुरु भएपछि ३० सेकेन्डको विज्ञापन ३ दिनमा तयार हुन्छ।',
-  ig: 'हाम्रो काम इन्स्टाग्राममा हेर्नुहोस्',
-  scrH: 'हरेक विज्ञापन स्क्रिप्टबाट सुरु हुन्छ। यो एउटा साँचो स्क्रिप्ट हो।',
-  scrP: 'यो हामीले कार रेन्टलको नमुना विज्ञापनका लागि लेखेका हौं। लाइन थिच्नुहोस्, विज्ञापन त्यही ठाउँमा पुग्छ। तपाईंको विज्ञापनमा पनि पहिले स्क्रिप्ट पढेर स्वीकृति दिनुहुन्छ।',
-  howH: 'आइडिया तपाईंको। बाँकी काम हाम्रो।',
-  s1: 'हामीलाई भन्नुहोस्', s1p: 'ह्वाट्सएपमा केही लाइन वा भ्वाइस म्यासेज। आधा आइडिया भए पनि हुन्छ।',
-  s2: 'हामी लेख्छौं', s2p: 'काम सुरु हुनुअघि नै तपाईं स्क्रिप्ट पढ्नुहुन्छ र मूल्य मिलाउँछौं।',
-  s3: 'हामी बनाउँछौं', s3p: 'क्यामेरा टिम चाहिँदैन, सुटिङ छैन, पसल बन्द गर्नु पर्दैन। दृश्य एआईले बनाउँछौं, अनि आवाज, क्याप्सन र संगीतसहित एडिट गर्छौं।',
-  s4: 'तपाईं स्वीकृत गर्नुहुन्छ', s4p: 'पहिले प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।',
-  bookH: 'अब तपाईंको विज्ञापन बनाऔं।',
-  calBtn: '१५ मिनेटको भिडियो कल बुक गर्नुहोस्', calP: 'अनलाइन क्यालेन्डरमा खाली समय रोज्नुहोस्',
-  or: 'वा ह्वाट्सएपमा समय पठाउनुहोस्', fName: 'व्यवसायको नाम', fDay: 'दिन', fTime: 'समय, नेपाली', send: 'ह्वाट्सएपमा पठाउनुहोस्',
-  base: '© २०२६ Traction Labs, काठमाडौं',
+  skip:'सामग्रीमा जानुहोस्', navWork:'हाम्रो काम', navMake:'के बनाउँछौं', navHow:'प्रक्रिया', navFaq:'प्रश्नहरू', navBook:'कल बुक गर्नुहोस्',
+  h1:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन',
+  sub:'हामी स्क्रिप्ट लेख्छौं, सबै दृश्य बनाउँछौं र रिल्स, टिकटक र फेसबुकका लागि विज्ञापन तयार गर्छौं। क्यामेरा टिम चाहिँदैन, सुटिङ छैन।',
+  book:'कल बुक गर्नुहोस्', waBtn:'ह्वाट्सएपमा लेख्नुहोस्',
+  say1:'अहिलेसम्म १०+ ग्राहक।', say2:'तपाईं ह्वाट्सएपमा केही लाइन पठाउनुहोस्। हामी त्यसलाई स्क्रिप्ट बनाउँछौं, अनि सुन्न, पढ्न र सेयर गर्न मिल्ने विज्ञापन।',
+  caseBtn:'विज्ञापन हेर्नुहोस्', caseH:'यात्रा रेन्टल फेरि पनि आयो।',
+  caseP:'ललितपुरको यो कार रेन्टलले अक्टोबरमा पहिलो विज्ञापन बनायो, त्यसपछि अरू दुइटा। यो विज्ञापन विदेशबाट घर आउने र गाडी चाहिने नेपालीका लागि हो।',
+  caseMore:'उहाँहरूको नगरकोट विज्ञापन हेर्नुहोस्',
+  makeH:'हामी के बनाउँछौं', also:'हामी च्याटबट, पोस्टिङ अटोमेसन र एक पेजका वेबसाइट पनि बनाउँछौं।',
+  factsH:'यतिमा ढुक्क हुनुहोस्', f1:'१०+', f1p:'ग्राहक अहिलेसम्म', f2:'३ दिन', f2p:'३० सेकेन्डको विज्ञापनलाई, काम सुरु भएपछि', f3:'२ पटक', f3p:'साना परिवर्तन समावेश', f4:'तपाईंको विज्ञापन', f4b:'कल बुक गर्नुहोस्',
+  howH:'तपाईंको म्यासेजदेखि तयार विज्ञापनसम्म',
+  s1:'हामीलाई भन्नुहोस्', s1p:'ह्वाट्सएपमा केही लाइन वा भ्वाइस म्यासेज। आधा आइडिया भए पनि हुन्छ।',
+  s2:'स्क्रिप्ट पढ्नुहोस्', s2p:'हामी लेख्छौं, तपाईं पढ्नुहुन्छ, अनि काम सुरु हुनुअघि नै मूल्य मिलाउँछौं।',
+  s3:'हामी बनाउँछौं', s3p:'दृश्य, आवाज, क्याप्सन र संगीत। तपाईंको पसल खुलै रहन्छ।',
+  s4:'स्वीकृत गर्नुहोस्', s4p:'पहिले प्रिभ्यू हेरेर परिवर्तन भन्नुहोस्। त्यसपछि अन्तिम फाइल पाउनुहुन्छ।',
+  revH:'हाम्रा ग्राहक के भन्नुहुन्छ', faqH:'धेरैले सोध्ने प्रश्न', faqBtn:'अरू केही सोध्नुहोस्',
+  q1:'विज्ञापनको कति पर्छ?', a1:'लम्बाइ र कथामा भर पर्छ। के चाहिएको हो भन्नुहोस्, काम सुरु हुनुअघि नै एउटै मूल्य मिलाउँछौं।',
+  q2:'कति समय लाग्छ?', a2:'काम सुरु भएपछि ३० सेकेन्डको विज्ञापनलाई ३ दिन लाग्छ। लामो विज्ञापनलाई बढी समय लाग्छ, कति लाग्छ पहिल्यै भन्छौं।',
+  q3:'मेरो भिडियो खिच्नुपर्छ?', a3:'पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।',
+  q4:'एआई प्रयोग गर्नुहुन्छ?', a4:'गर्छौं, दृश्यहरू एआईले बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं एडिट गर्छौं।',
+  q5:'केही मन परेन भने?', a5:'अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।',
+  q6:'नेपाली कि अंग्रेजी?', a6:'दुवै हुन्छ। आवाज र क्याप्सन नेपाली वा अंग्रेजीमा बनाउन सक्छौं।',
+  bookH:'तपाईंको व्यवसायबारे भन्नुहोस्', bookP:'१५ मिनेटको भिडियो कल। के बेच्नुहुन्छ र कसले किन्छ, हामीलाई भन्नुहोस्।', calBtn:'क्यालेन्डरमा समय रोज्नुहोस्',
+  or:'वा ह्वाट्सएपमा समय पठाउनुहोस्', fName:'व्यवसायको नाम', fDay:'दिन', fTime:'समय, नेपाली', send:'ह्वाट्सएपमा पठाउनुहोस्',
+  want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं',
 };
 const UI = {
-  needName:['Type your business name so we know who is writing.','व्यवसायको नाम लेख्नुहोस्, ताकि कसले लेखेको थाहा होस्।'],needSlot:['Pick a day and a time.','दिन र समय रोज्नुहोस्।'],
-  sample:['Sample','नमुना'], watch:['Watch with sound','आवाजसहित हेर्नुहोस्'], on:['Turn sound on','आवाज खोल्नुहोस्'], off:['Turn sound off','आवाज बन्द गर्नुहोस्'],
+  needName:['Type your business name so we know who is writing.','व्यवसायको नाम लेख्नुहोस्, ताकि कसले लेखेको थाहा होस्।'], needSlot:['Pick a day and a time.','दिन र समय रोज्नुहोस्।'],
+  sample:['Sample','नमुना'], watch:['Watch with sound','आवाजसहित हेर्नुहोस्'], close:['Close','बन्द गर्नुहोस्'], like:['I want an ad like','मलाई यस्तै विज्ञापन चाहियो:'],
 };
 
 // ---- helpers ----
@@ -67,44 +67,30 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const ktm = opts => new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kathmandu', ...opts });
 
 // ---- ads ----
-const phone = matchMedia('(max-width:999px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
+const phone = matchMedia('(max-width:899px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
 const icon = id => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'), u = document.createElementNS(s.namespaceURI,'use'); u.setAttribute('href','#i-'+id); s.setAttribute('aria-hidden','true'); s.append(u); return s; };
-const file = id => `work/${id}${phone.matches ? '-720' : ''}.mp4`;
-const play = v => { if (!v.getAttribute('src')) v.src = file(v.dataset.id); v.play().catch(() => {}); };
-let cur = 0, heroSeen = true; const live = () => ADS.find(a => a.li.classList.contains('live'));
-ADS.forEach((a, i) => {
-  const li = a.li = el('li'), v = a.v = el('video'), b = a.b = el('button'), cap = el('span','cap');
-  v.poster = `work/${a.id}.jpg`; v.dataset.id = a.id; v.preload = 'none'; v.playsInline = v.muted = v.loop = true;
-  a.out = {tag: el('span','tag'), title: el('b'), who: el('span'), go: el('span','go')};
-  cap.append(a.out.title, a.out.who, a.out.go); b.type = 'button'; b.append(a.out.tag, cap); li.append(v, b); $('#reel').append(li);
-  li.onpointerenter = e => { if (e.pointerType === 'mouse' && !phone.matches && !live()) show(i); };
-  b.onfocus = () => { if (!phone.matches && !live() && b.matches(':focus-visible')) show(i); };
-  b.onclick = () => { quiet(); show(i); li.classList.add('live'); v.controls = true; v.loop = v.muted = false; v.currentTime = 0; play(v); v.focus({preventScroll:true}); if (phone.matches) li.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); };
-  v.onended = () => { const had = document.activeElement === v; quiet(); if (had) b.focus({preventScroll:true}); show(i); };
-});
-// back to silent previews
-function quiet() { const a = live(); if (a) { a.li.classList.remove('live'); a.v.controls = false; a.v.pause(); a.v.loop = a.v.muted = true; } film.muted = true; drawSound(); }
-function show(i) { cur = i; ADS.forEach((a, k) => { a.li.classList.toggle('on', k === i); if (k !== i) a.v.pause(); }); if (!calm && heroSeen && !live()) play(ADS[i].v); }
-// on phones the ad in the middle of the row is the one that plays
-const mid = new IntersectionObserver(es => es.forEach(e => { if (!phone.matches || !e.isIntersecting) return; const i = ADS.findIndex(a => a.li === e.target); if (i === cur) return; quiet(); show(i); }), {root:$('#reel'), threshold:.7});
-ADS.forEach(a => mid.observe(a.li));
-new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (!heroSeen) ADS.forEach(a => a.v.pause()); else if (!live()) show(cur); }, {threshold:.15}).observe($('#reel'));
+const loop = clip => { const v = el('video'); v.dataset.loop = clip; v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.poster = `clips/${clip}.jpg`; v.tabIndex = -1; v.setAttribute('aria-hidden','true'); return v; };
+const onScreen = new Set();
+// silent loops run only while you can see them, and stop behind the player
+function sync() { $$('[data-loop]').forEach(v => { const li = v.closest('#list li'), go = !calm && !$('#player').open && onScreen.has(v) && (!li || phone.matches || li.classList.contains('on'));
+  if (go) { if (!v.getAttribute('src')) v.src = `clips/${v.dataset.loop}.mp4`; v.play().catch(() => {}); } else v.pause(); }); }
 
-// ---- the script next to its ad ----
-const film = $('#film'); film.dataset.id = 'farewell';
-SCRIPT.forEach(s => { const li = el('li'), b = s.b = el('button'); b.type = 'button'; li.append(b); $('#page').append(li);
-  b.onclick = () => { const go = () => { film.currentTime = s.at + .05; mark(s); }; if (film.readyState) go(); else film.addEventListener('loadedmetadata', go, {once:true}); play(film); }; });
-function mark(s) { SCRIPT.forEach(x => x.b.setAttribute('aria-current', x === s)); }
-film.ontimeupdate = () => { if (!film.seeking) mark(SCRIPT.findLast(s => s.at <= film.currentTime)); };
-function drawSound() { const on = !film.muted; $('#sound').setAttribute('aria-pressed', on); $('#sound span').textContent = UI[on ? 'off' : 'on'][L]; }
-$('#sound').onclick = () => { const on = film.muted; quiet(); film.muted = !on; if (on) play(film); drawSound(); };
-new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!calm) play(film); }, {threshold:.3}).observe($('.film'));
-function drawAds() {
-  ADS.forEach(a => { a.out.tag.textContent = a.tag[L]; a.out.title.textContent = a.title[L]; a.out.who.textContent = a.who[L];
-    a.out.go.replaceChildren(icon('play'), `${UI.watch[L]}, ${L ? neNum(a.len) : a.len}`); a.b.setAttribute('aria-label', `${a.title[L]}. ${a.who[L]}. ${UI.watch[L]}`); });
-  SCRIPT.forEach(s => { s.b.textContent = ''; if (s.a) s.b.append(el('span','a',s.a[L])); if (s.c) { s.b.append(el('span','c',s.c[L])); const d = el('span','d',s.d); d.lang = 'ne'; s.b.append(d); if (!L) s.b.append(el('span','m',s.m)); } });
-  drawSound();
-}
+ADS.forEach(a => { const li = el('li'), b = el('button'), shot = el('span','shot'), pill = el('span','pill'); b.type = 'button'; b.dataset.ad = a.id;
+  a.ui = {tag:el('span','tag'), watch:el('span'), title:el('b'), who:el('small')}; pill.append(icon('play'), a.ui.watch); shot.append(loop(a.id), a.ui.tag, pill); b.append(shot, a.ui.title, a.ui.who); li.append(b); $('#work').append(li); });
+MAKE.forEach((m, i) => { const li = el('li', i ? '' : 'on'), b = el('button'), shot = el('span','shot'); b.type = 'button'; b.dataset.ad = m.ad;
+  m.ui = {name:el('b'), text:el('span','desc')}; shot.append(loop(m.clip)); b.append(m.ui.name, m.ui.text, shot); li.append(b); $('#list').append(li);
+  const on = () => { $$('#list li').forEach(x => x.classList.toggle('on', x === li)); sync(); }; b.onpointerenter = b.onfocus = on; });
+const watcher = new IntersectionObserver(es => { es.forEach(e => onScreen[e.isIntersecting ? 'add' : 'delete'](e.target)); sync(); }, {threshold:.25});
+$$('[data-loop]').forEach(v => watcher.observe(v)); phone.addEventListener('change', sync);
+
+// ---- player ----
+const player = $('#player'), film = $('#film');
+$$('[data-ad]').forEach(b => b.onclick = () => { const a = ADS.find(x => x.id === b.dataset.ad);
+  $('#pTitle').textContent = a.title[L]; $('#pWho').textContent = `${a.who[L]}, ${L ? neNum(a.len) : a.len}`; $('#pWa').href = wa(`${L ? 'नमस्ते' : 'Namaste'} Traction Labs! ${UI.like[L]} "${a.title[L]}"`);
+  film.poster = `work/${a.id}.jpg`; film.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; player.showModal(); document.documentElement.classList.add('locked'); sync(); film.play().catch(() => {}); });
+$('#close').onclick = () => player.close();
+player.onclick = e => { if (e.target === player) player.close(); };
+player.onclose = () => { film.pause(); film.removeAttribute('src'); film.load(); document.documentElement.classList.remove('locked'); sync(); };
 
 // ---- booking ----
 const pick = {day:null, time:null};
@@ -134,25 +120,27 @@ $('#form').addEventListener('submit', e => { e.preventDefault(); const name = $(
   const d = dayTxt(DAYS[pick.day], {weekday:'long',day:'numeric',month:'long'}), t = timeTxt(TIMES[pick.time]);
   const url = wa(L ? `नमस्ते Traction Labs! मेरो व्यवसाय: ${name}।\nभेट्ने समय: ${d}, ${t} (नेपाली समय)` : `Namaste Traction Labs! My business is ${name}.\nMeeting: ${d}, ${t} (Nepal time)`);
   if (!open(url, '_blank')) location.href = url; });
-if (CAL_URL) $('#cal').href = CAL_URL; else $('#cal').hidden = $('.or').hidden = true;
+if (CAL_URL) $('#cal').href = CAL_URL; else $('#cal').hidden = true;
 
 // the floating button steps aside while a bigger contact button is on screen
 const near = new Set(), io = new IntersectionObserver(es => { es.forEach(e => near[e.isIntersecting ? 'add' : 'delete'](e.target)); $('.float').classList.toggle('away', near.size > 0); });
-['#reel', '.lead .actions', '#book', 'footer'].forEach(q => io.observe($(q)));
+['.hero .actions', '#work', '#book', 'footer'].forEach(q => io.observe($(q)));
 
-// ---- reviews ----
+// ---- reviews: the whole section stays hidden until there is a real one ----
 const local = ['localhost','127.0.0.1'].includes(location.hostname), shownReviews = REVIEWS.length ? REVIEWS : local ? SAMPLE_REVIEWS : [];
-function drawReviews() { $('#notices').hidden = !shownReviews.length; $('#notices').textContent = '';
+function drawReviews() { $('#reviews').hidden = !shownReviews.length; $('#notices').textContent = '';
   shownReviews.forEach(r => { const li = el('li'); li.append(el('blockquote','',r.text[L]), el('p','',r.who[L] + (REVIEWS.length ? '' : ` (${UI.sample[L]})`))); $('#notices').append(li); }); }
 
 // ---- language ----
-const HELLO = {hello:['I want a video ad.','मलाई भिडियो विज्ञापन चाहियो।']};
+const HELLO = {hello:['I want a video ad.','मलाई भिडियो विज्ञापन चाहियो।'], ask:['I have a question.','मलाई एउटा कुरा सोध्नु थियो।']};
 function setLang() {
-  document.documentElement.lang = L ? 'ne' : 'en'; $('#lang').textContent = L ? 'English' : 'नेपाली'; $('#lang').lang = L ? 'en' : 'ne';
+  document.documentElement.lang = L ? 'ne' : 'en'; $('#lang').textContent = L ? 'English' : 'नेपाली'; $('#lang').lang = L ? 'en' : 'ne'; $('#close').setAttribute('aria-label', UI.close[L]);
   $$('[data-t]').forEach(e => e.textContent = (L ? NE : EN)[e.dataset.t]);
   $$('[data-wa]').forEach(a => { a.href = wa((L ? 'नमस्ते Traction Labs! ' : 'Namaste Traction Labs! ') + HELLO[a.dataset.wa][L]); a.target = '_blank'; a.rel = 'noopener'; });
-  drawAds(); drawForm(); drawReviews();
+  ADS.forEach(a => { a.ui.tag.textContent = a.tag[L]; a.ui.watch.textContent = UI.watch[L]; a.ui.title.textContent = a.title[L]; a.ui.who.textContent = a.who[L]; });
+  MAKE.forEach(m => { m.ui.name.textContent = m.name[L]; m.ui.text.textContent = m.text[L]; });
+  drawForm(); drawReviews();
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
 
-setLang(); show(0);
+setLang();

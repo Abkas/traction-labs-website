@@ -9,4 +9,4 @@
 
 Website for Traction Labs. We make AI video ads for small businesses in Nepal.
 
-The site is plain HTML, CSS and JavaScript with no build step. The ads are in `work/`. Customer reviews go in `REVIEWS` at the top of `site.js`.
+The site is plain HTML, CSS and JavaScript with no build step. The full ads are in `work/`, the short silent loops in `clips/`. Customer reviews go in `REVIEWS` at the top of `site.js`.
