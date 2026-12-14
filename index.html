@@ -1,200 +1,168 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traction Labs · AI Video Ads, Nepal</title>
-<meta name="description" content="Traction Labs makes short AI video ads for small businesses in Nepal: AI scenes, motion graphics, Nepali captions and voiceover, ready for Reels, TikTok and Facebook.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23C8FF3D'/><text x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%230B0B0D'>T</text></svg>">
+<title>Traction Labs · Video ads for Nepali businesses</title>
+<meta name="description" content="Short video ads for Nepali businesses: scenes, Nepali or English voice, captions and music. From Rs. 2,000. Book a meeting or message us on WhatsApp.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Traction Labs · Video ads for Nepali businesses">
+<meta property="og:description" content="Short video ads from Rs. 2,000. Watch our work and book a 15-minute call.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -110 440 440'><rect x='-60' y='-110' width='440' height='440' rx='90' fill='%230A0A0A'/><g fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='10' stroke-linejoin='round'><path d='M0 220 L50 120 H100 L50 220Z'/><path d='M85 220 L160 60 H210 L135 220Z'/><path d='M170 220 L270 0 H320 L220 220Z'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=Mukta:wght@600&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0B0B0D;--card:#151518;--line:#26262b;--fg:#F4F4F1;--mute:#9a9aa3;--ac:#C8FF3D;--vi:#7C5CFF}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em}
-  .eyebrow{color:var(--ac);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
-
-  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-  .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.04em;text-decoration:none}
-  .logo i{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--ac);color:var(--bg);font-style:normal;font-weight:800}
-  .btn{display:inline-block;background:var(--ac);color:var(--bg);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:12px}
-  .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
-  nav .btn{padding:9px 16px;font-size:14px}
-
-  .hero{padding:64px 0 88px;background:radial-gradient(60% 80% at 100% 0%,rgba(124,92,255,.22),transparent 70%)}
-  .hero h1{font-size:clamp(44px,8vw,88px);max-width:12ch}
-  .hero h1 span{color:var(--ac)}
-  .hero p{color:#cfcfd4;font-size:clamp(17px,2vw,20px);max-width:52ch;margin:22px 0 32px}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .card h3{font-size:19px;margin-bottom:6px}
-  .card p{color:var(--mute);font-size:15px}
-
-  .pk{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .pk .card{padding:28px}
-  .pk .card.adv{border-color:var(--vi)}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute)}
-  .adv .tag{background:var(--vi);border-color:var(--vi);color:#fff}
-  .from{color:var(--mute);font-size:14px;margin-top:18px}
-  .price{font-family:"Space Grotesk";font-size:44px;font-weight:700}
-  .np{font-family:Mukta;color:var(--mute);font-size:15px;margin-top:-6px}
-  .pk ul{list-style:none;margin:20px 0 16px;display:grid;gap:10px}
-  .pk li{padding-left:28px;position:relative}
-  .pk li:before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%230B0B0D' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/13px no-repeat}
-  .best{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
-  .note{color:var(--mute);font-size:15px;margin-top:18px}
-
-  .steps{display:grid;gap:12px;counter-reset:s}
-  .steps .card{display:flex;gap:18px;align-items:flex-start}
-  .steps .card:before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ac);color:var(--bg);font-weight:800}
-
-  .work{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,340px))}
-  .work .card{padding:12px}
-  .work video{display:block;width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}
-  .work .meta{padding:14px 8px 6px}
-  .work .meta .tag{margin-bottom:10px}
-  .work .meta h3{margin-bottom:6px}
-
-  .contact{text-align:center;padding:88px 0}
-  .contact h2{font-size:clamp(34px,6vw,60px);margin-bottom:14px}
-  .contact h2 span{color:var(--ac)}
-  .contact p{color:var(--mute);margin-bottom:28px}
-  .contact .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&amp;family=Geist:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="hero">
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#"><i>T</i>TRACTION LABS</a>
-      <a class="btn" href="#contact">Get a quote</a>
-    </nav>
-    <div style="padding-top:56px">
-      <div class="eyebrow">AI video ads · Nepal</div>
-      <h1>Ads that make people <span>stop scrolling.</span></h1>
-      <p>Short video ads for small businesses. AI scenes, motion graphics, Nepali captions and voiceover, made for Instagram Reels, TikTok and Facebook.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Start your ad</a>
-        <a class="btn ghost" href="#work">See our work</a>
-      </div>
-    </div>
-  </div>
+<!--
+THESIS: the ad is the page. On a phone it opens as one full-screen vertical ad; on a desktop the same ad stands full height beside one sentence. Refuses cards, accents, badges and drawn decoration.
+OWN-WORLD: black, white, one grey. Geist for English, Anek Devanagari for Nepali. The only colour is the footage. Booking alone turns white.
+STORY: watch, pick another, read three facts, see the price, book or message.
+FIRST VIEWPORT: headline, two buttons, the list of ads; pointing at a name wipes its film in.
+FORM: a screening list. The phone number closes the page at full width.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.500v15l13-7.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></symbol>
+</svg>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Traction Labs"><svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg><span>Traction Labs</span></a>
+  <nav aria-label="Main">
+    <a href="#work" data-t="navWork">Work</a>
+    <a href="#how" data-t="navHow">How it works</a>
+    <a href="#prices" data-t="navPrices">Prices</a>
+    <a href="#book" data-t="navBook">Book a meeting</a>
+  </nav>
+  <button id="lang" type="button" lang="ne">नेपाली</button>
+  <button id="burger" type="button" popovertarget="menu" data-t="menu">Menu</button>
+</header>
+<div id="menu" popover>
+  <button type="button" popovertarget="menu" popovertargetaction="hide" data-t="close">Close</button>
+  <nav aria-label="Menu">
+    <a href="#work" data-t="navWork">Work</a>
+    <a href="#how" data-t="navHow">How it works</a>
+    <a href="#prices" data-t="navPrices">Prices</a>
+    <a href="#book" data-t="navBook">Book a meeting</a>
+  </nav>
 </div>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">What we do</div>
-    <h2>Agency-quality ads at small-business prices.</h2>
-    <div class="grid">
-      <div class="card"><h3>AI-generated scenes</h3><p>Visuals built around your story, with no film crew or shoot day.</p></div>
-      <div class="card"><h3>Motion graphics</h3><p>Animated iPhone and WhatsApp chats that show customers how your service works.</p></div>
-      <div class="card"><h3>Nepali &amp; English</h3><p>Captions synced to voiceover, written for your local audience.</p></div>
-      <div class="card"><h3>Ready to post</h3><p>Vertical 9:16, 1080×1920 HD with music and sound, ready for Reels, TikTok and Stories.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="eyebrow">Our work</div>
-    <h2>Ads we've made for local businesses.</h2>
-    <div class="work">
-      <div class="card">
-        <video src="work/yatra-ev.mp4" poster="work/yatra-ev.jpg" controls playsinline preload="none"></video>
-        <div class="meta">
-          <span class="tag">Advanced</span>
-          <h3>Yatra Rental · EV car rental</h3>
-          <p>A story ad: friends plan a Nagarkot trip, the car becomes a problem, and a WhatsApp chat with Yatra Rental solves it. Animated chats, Nepali captions synced to voiceover, branded end card.</p>
-        </div>
-      </div>
-      <div class="card">
-        <video src="work/yatra-self-drive.mp4" poster="work/yatra-self-drive.jpg" controls playsinline preload="none"></video>
-        <div class="meta">
-          <span class="tag">Basic</span>
-          <h3>Yatra Rental · Self-drive promo</h3>
-          <p>A fast problem-to-solution promo: expensive taxis and crowded buses, then the keys to your own ride and a trip to the mountains.</p>
-        </div>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="pitch">
+      <h1 data-t="h1">Video ads for Nepali businesses</h1>
+      <p data-t="sub">You send the idea. We make the whole ad. From Rs.&nbsp;2,000.</p>
+      <div class="actions">
+        <a class="btn" href="#book" data-t="book">Book a meeting</a>
+        <a class="btn line" data-wa="hello" href="https://wa.me/9779849515552"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="eyebrow">Packages</div>
-    <h2>Simple pricing. Fixed once agreed.</h2>
-    <div class="pk">
-      <div class="card">
-        <span class="tag">Basic video</span>
-        <div class="from">starting from</div>
-        <div class="price">Rs. 2,000</div>
-        <div class="np">देखि सुरु</div>
-        <ul>
-          <li>AI-generated scenes for your story</li>
-          <li>Full edit, up to 30 seconds</li>
-          <li>Nepali / English captions</li>
-          <li>Music &amp; sound, ready to post</li>
-        </ul>
-        <div class="best">Best for simple promos &amp; offers</div>
-      </div>
-      <div class="card adv">
-        <span class="tag">Advanced video</span>
-        <div class="from">starting from</div>
-        <div class="price">Rs. 4,000</div>
-        <div class="np">देखि सुरु</div>
-        <ul>
-          <li>Everything in Basic</li>
-          <li>Motion graphics: animated iPhone &amp; WhatsApp chats</li>
-          <li>Animated captions synced to voiceover</li>
-          <li>Branded end card with logo &amp; contact</li>
-        </ul>
-        <div class="best">Best for story-style ads</div>
-      </div>
+    <ul class="index" id="index"></ul>
+    <div class="film" id="film">
+      <div class="reel" id="reel"></div>
+      <button type="button" class="watch" id="watch"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+      <button type="button" class="hold" id="hold"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
     </div>
-    <p class="note">More scenes, longer videos, extra animations, or voiceover and script writing change the price. You always get the exact price before we start.</p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">How it works</div>
-    <h2>From idea to ad in four steps.</h2>
-    <div class="steps">
-      <div class="card"><div><h3>Send your script or idea</h3><p>Tell us what the ad is about. We can help write it.</p></div></div>
-      <div class="card"><div><h3>Get your exact price</h3><p>Based on scenes, length and effects. Fixed once agreed.</p></div></div>
-      <div class="card"><div><h3>50% advance, we start</h3><p>You get a watermarked preview to review. Two rounds of small changes are free.</p></div></div>
-      <div class="card"><div><h3>Pay the rest, get the final file</h3><p>Clean, full-quality video ready to post.</p></div></div>
+  <section class="facts" aria-label="Traction Labs in numbers">
+    <ul>
+      <li data-t="f1">10+ clients so far.</li>
+      <li data-t="f2">A 30-second ad in 3 days, once the advance is paid.</li>
+      <li data-t="f3">Two rounds of small changes, free.</li>
+    </ul>
+  </section>
+
+  <section class="work" id="work">
+    <h2 data-t="navWork">Work</h2>
+    <ul id="grid"></ul>
+  </section>
+
+  <section class="how" id="how">
+    <h2 data-t="navHow">How it works</h2>
+    <ol>
+      <li><b data-t="s1">Send your idea</b><p data-t="s1p">A few lines on WhatsApp are enough. We can help write it.</p></li>
+      <li><b data-t="s2">Get the exact price</b><p data-t="s2p">Fixed once we agree. You pay 50% to start.</p></li>
+      <li><b data-t="s3">Check the preview</b><p data-t="s3p">You see it with a watermark and tell us what to change.</p></li>
+      <li><b data-t="s4">Get the video</b><p data-t="s4p">Pay the rest and receive a clean HD file, ready to post.</p></li>
+    </ol>
+  </section>
+
+  <section class="prices" id="prices">
+    <h2 data-t="navPrices">Prices</h2>
+    <div class="plans">
+      <article>
+        <h3 data-t="basic">Basic</h3>
+        <p class="cost"><small data-t="from">from</small> <span data-t="c1">Rs. 2,000</span></p>
+        <ul><li data-t="r1">AI-made scenes for your story</li><li data-t="r2">Full edit, up to 30 seconds</li><li data-t="r3">Nepali or English captions</li><li data-t="r4">Music and sound</li></ul>
+        <a class="btn line" data-wa="basic" href="https://wa.me/9779849515552" data-t="pickB">Ask for Basic</a>
+      </article>
+      <article>
+        <h3 data-t="adv">Advanced</h3>
+        <p class="cost"><small data-t="from">from</small> <span data-t="c2">Rs. 4,000</span></p>
+        <ul><li data-t="plus">Everything in Basic</li><li data-t="r5">Animated phone and WhatsApp chats</li><li data-t="r6">Captions that move with the voice</li><li data-t="r7">End card with your logo and number</li></ul>
+        <a class="btn" data-wa="advanced" href="https://wa.me/9779849515552" data-t="pickA">Ask for Advanced</a>
+      </article>
     </div>
-  </div>
-</section>
+    <p class="note" data-t="note1">Extra scenes, a longer video, voiceover or script writing change the price. You always know it before we start. We also make chatbots, posting automation and small websites.</p>
+  </section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Ready to start? <span>Message us.</span></h2>
-    <p>Send your idea and we'll reply with a price.</p>
-    <div class="cta">
-      <a class="btn" href="https://wa.me/9779849515552?text=Hi%20Traction%20Labs%2C%20I%27d%20like%20a%20video%20ad.">Message on WhatsApp</a>
-      <a class="btn ghost" href="tel:+9779849515552">+977 984-9515552</a>
+  <section class="reviews" id="reviews" hidden>
+    <h2 data-t="revH">Clients</h2>
+    <ul id="notices"></ul>
+  </section>
+
+  <section class="book" id="book">
+    <div class="book-in">
+      <h2 data-t="bookH">Your business, next.</h2>
+      <a class="cal" id="cal" target="_blank" rel="noopener"><span><b data-t="calBtn">Book a 15-minute video call</b><small data-t="calP">Pick a free slot in our calendar</small></span><svg aria-hidden="true"><use href="#i-right"/></svg></a>
+      <form id="form" novalidate>
+        <p class="or" data-t="or">Or send a time on WhatsApp</p>
+        <label class="field"><span data-t="fName">Business name</span><input id="name" name="name" maxlength="26" autocomplete="organization" required aria-describedby="err"></label>
+        <fieldset><legend data-t="fType">Type of business</legend><div class="chips" id="types"></div></fieldset>
+        <fieldset><legend data-t="fDay">Day</legend><div class="chips days" id="days"></div></fieldset>
+        <fieldset><legend data-t="fTime">Time, Nepal</legend><div class="chips" id="times"></div></fieldset>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="send">Send on WhatsApp</span></button>
+      </form>
     </div>
-  </div>
-</section>
+    <figure class="mock" aria-hidden="true"><img id="mock-img" alt="" width="720" height="1280"><figcaption><b id="mock-name"></b><span id="mock-when"></span></figcaption></figure>
+  </section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Traction Labs · Kathmandu, Nepal</span>
-    <span>AI video ads for small businesses</span>
-  </div>
+<footer id="contact">
+  <a class="number" href="tel:+9779849515552" aria-label="+977 984-9515552">984-9515552</a>
+  <ul>
+    <li><a data-wa="hello" href="https://wa.me/9779849515552">WhatsApp</a></li>
+    <li><a href="https://www.instagram.com/tractionlabs.studio/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61597248477298" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="mailto:tractionlabs123@gmail.com">tractionlabs123@gmail.com</a></li>
+  </ul>
+  <p data-t="base">© 2026 Traction Labs, Kathmandu</p>
 </footer>
+
+<a class="float" data-wa="hello" href="https://wa.me/9779849515552" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<dialog id="show" aria-labelledby="show-t">
+  <video id="show-v" controls playsinline></video>
+  <div class="show-side">
+    <h2 id="show-t"></h2>
+    <p id="show-tag"></p>
+    <p id="show-p"></p>
+    <a class="btn" id="show-wa" target="_blank" rel="noopener" data-t="likeThis">I want one like this</a>
+    <div class="show-nav"><button type="button" id="show-prev"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" id="show-next"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div>
+  </div>
+  <button type="button" id="show-x"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</dialog>
+<noscript><p style="padding:2rem">WhatsApp / phone: +977 984-9515552. Ads: <a href="work/yatra-visit.mp4">Yatra Rental</a>, <a href="work/cafe.mp4">cafe demo</a>, <a href="work/gym.mp4">gym demo</a>.</p></noscript>
+<script src="site.js"></script>
 </body>
 </html>
