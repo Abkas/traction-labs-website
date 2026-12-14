@@ -1,5 +1,5 @@
 // ---- things the team edits ----
-const PHONE = '9779849515552';
+const PHONE = '9779714806425';
 const CAL_URL = 'https://cal.com/tractionlabs/15min'; // empty hides the calendar button
 const REVIEWS = [];            // real ones only: {text:['English','नेपाली'], who:['Name, Shop','नाम, पसल']}
 const SAMPLE_REVIEWS = [       // layout samples: only ever shown on localhost, stamped "Sample"

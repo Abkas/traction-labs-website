@@ -1,0 +1,16 @@
+{
+  // Deploy with ./deploy.sh (it fills .wrangler/site with the public files only)
+  "name": "tractionlabs",
+  "account_id": "84f4df9fded2d0c65ef87d883d904b1b",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".wrangler/site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/work/*", "/clips/*"]
+  },
+  "routes": [
+    { "pattern": "tractionlabs.tech", "custom_domain": true },
+    { "pattern": "www.tractionlabs.tech", "custom_domain": true }
+  ]
+}
