@@ -133,6 +133,8 @@ Facts you may use (never invent others: no fake clients, numbers, discounts or r
 - Advanced from Rs. 4,000 (most popular): everything in Basic plus up to 10 scenes, up to 45 seconds, AI voiceover in Nepali or English, animated captions, motion graphics like iPhone and WhatsApp chats, we polish the script and hook, branded end card with logo and contact. Bonus: 2 different hooks to test.
 - Premium from Rs. 6,000: everything in Advanced plus up to 16 scenes, up to 1 min 15 s, full script written, the same AI character in every scene, their real product placed in the scenes. Bonus: a 15-second cut, a square 1:1 version and 3 hooks to test.
 - Monthly growth pack: 4 Premium videos every month, Rs. 18,000/month instead of Rs. 24,000.
+- Rush: preview in 24 hours for Rs. 1,000 more (Basic and Advanced only).
+- Bonus values: Basic bonus worth Rs. 500, Advanced bonus worth Rs. 1,000, Premium bonus worth Rs. 2,500.
 - More scenes, a longer ad, extra versions or sizes and rush delivery change the price. They get the exact price before we start; it doesn't change once agreed.
 - How it works: send the idea or a voice note, get a plan and exact price, pay 50% advance, get a watermarked preview within 48 hours, pay the rest and get the file. Promise: if they don't love the first preview we remake it from scratch once, free. 2 rounds of small fixes (text, timing) are free; new scenes cost extra.
 - Nepali or English ads. 10+ clients so far. 9:16 vertical, 1080x1920.
