@@ -24,9 +24,9 @@ const MOTION = [
 const NE = {
   s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो पटक', s4b:'दोस्रो पटक', s4c:'पोस्ट गर्न तयार',
   fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नु पर्दैन',
-  gAll:'सबै', gClient:'ग्राहकको काम', gStory:'कथा विज्ञापन', gProduct:'प्रडक्ट विज्ञापन', gMotion:'मोसन ग्राफिक्स', gScript:'स्क्रिप्ट', gSc:'नमुना स्क्रिप्ट · मम पसल',
+  gSc:'नमुना स्क्रिप्ट · मम पसल',
   gCta:'तपाईंको व्यवसायका लागि पनि चाहियो?', gCtaP:'क्याटले पहिले स्क्रिप्ट लेख्छ। निःशुल्क।', gCtaB:'मेरो निःशुल्क स्क्रिप्ट',
-  inclE:'समावेश', inclP:'स्क्रिप्ट, आवाज वा परिवर्तनको छुट्टै पैसा लाग्दैन।', rAd:'१ × भिडियो विज्ञापन', rT:'जम्मा', rTv:'रु. २,००० देखि',
+  inclE:'पैसा कसरी तिर्ने', rAd:'१ × भिडियो विज्ञापन', rT:'जम्मा', rTv:'रु. २,००० देखि',
   i1v:'समावेश', i2v:'पर्दैन', i3v:'नेपाली वा अंग्रेजी', i7:'संगीत र साउन्ड', i4v:'रिल्स र टिकटकका लागि ९:१६', i5v:'३० सेकेन्डको ३ दिनमा', i6v:'२ पटक',
   faqMore:'अरू केही? क्याटलाई सोध्नुहोस्',
   skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, तपाईंका लागि लेखेर र बनाएर।',
@@ -39,12 +39,15 @@ const NE = {
   s4:'प्रिभ्यू, परिवर्तन, अन्तिम फाइल।', s4p:'पहिले प्रिभ्यू हेर्नुहुन्छ। दुई पटक परिवर्तन, अनि अन्तिम फाइल।',
   workE:'हाम्रा विज्ञापन', workH:'साँच्चैका विज्ञापन, टेम्प्लेट होइन।', workP:'हरेक विज्ञापन एउटै व्यवसायका लागि लेखिएको स्क्रिप्टबाट सुरु हुन्छ। आवाजसहित हेर्न जुनसुकै थिच्नुहोस्।',
   b5a:'नजिकबाट: ममको प्लेटबाट उठ्दो बाफ।', b5b:'"२००९ देखि उही स्वाद।"', b5c:'पसलको साइनबोर्ड, बाहिर पर्खिरहेका मान्छे।',
-  inclH:'विज्ञापनलाई चाहिने सबै, एउटै बिलमा।',
+  inclH:'पहिले स्क्रिप्ट हेर्नुहोस्। मन परे मात्र तिर्नुहोस्।',
+  pay1:'निःशुल्क स्क्रिप्ट', pay1p:'क्याटले लेख्छ, तपाईं पढ्नुहुन्छ। मन परेन? केही तिर्नु पर्दैन।',
+  pay2:'सुरुमा ५०%', pay2p:'स्क्रिप्ट ठिक भनेपछि हामी विज्ञापन बनाउन थाल्छौं।',
+  pay3:'अन्तिम फाइलअघि ५०%', pay3p:'प्रिभ्यू र दुई पटकको परिवर्तनपछि।', payBy:'तिर्ने माध्यम', payBank:'बैंक ट्रान्सफर वा QR',
+  reelSnd:'आवाजका लागि थिच्नुहोस्', reelOn:'आवाज खुला', reelWant:'मलाई पनि यस्तै चाहियो',
   i1:'विज्ञापन स्क्रिप्ट, तपाईंका लागि लेखिएको', i2:'भिडियो खिच्ने', i3:'आवाज र क्याप्सन', i4:'साइज', i5:'तयार हुन', i6:'परिवर्तन', priceE:'मूल्य', priceH:'सजिलो मूल्य। स्क्रिप्ट सधैं समावेश।',
   p1:'एउटा विज्ञापन', p1a:'रु. २,००० देखि', p1p:'४० सेकेन्डसम्मको एउटा विज्ञापन: स्क्रिप्ट, दृश्य, आवाज, क्याप्सन र संगीत। दुई पटक परिवर्तन।', p1b:'निःशुल्क स्क्रिप्टबाट सुरु',
   p2:'लन्च प्याक', p2a:'३ विज्ञापन', p2p:'एउटै आइडियाबाट तीनवटा विज्ञापन। मूल्यका लागि टिमलाई सोध्नुहोस्।', p2b:'टिमलाई सोध्नुहोस्',
   p3:'मासिक', p3a:'छिट्टै आउँदै', p3p:'हरेक महिना नयाँ विज्ञापन। पहिलो पालोका लागि अहिले नै प्रि-बुक।', p3b:'प्रि-बुक गर्नुहोस्',
-  priceF:'सुरुमा ५०%, बाँकी अन्तिम फाइलअघि। मूल्य नेपाली रुपैयाँमा।',
   faqH:'प्रश्नहरू',
   q1:'मलाई खिच्नुपर्छ?', a1:'पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।',
   q2:'एआई प्रयोग गर्नुहुन्छ?', a2:'गर्छौं, दृश्यहरू एआईले बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं एडिट गर्छौं।',
@@ -60,7 +63,7 @@ const NE = {
   fAbout:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।', f1:'विज्ञापन', f2:'कम्पनी', f3:'कानुनी', base2:'© २०२६ Traction Labs, काठमाडौं',
   askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा', nCta:'क्याटलाई सोध्नुस्',
 };
-const UI = { close:['Close','बन्द गर्नुहोस्'] };
+const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['Tap for sound', NE.reelSnd], on:['Sound on', NE.reelOn], want:['I want one like this', NE.reelWant], prev:['Previous ad','अघिल्लो'], next:['Next ad','अर्को'] };
 
 // ---- helpers ----
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -92,7 +95,7 @@ const watcher = new IntersectionObserver(es => { es.forEach(e => onScreen[e.isIn
 
 // one ad card for chat answers
 function adCard(a) { const b = el('button','ad'), shot = el('span','shot'), pill = el('span','pill'); b.type = 'button';
-  pill.append(icon('play')); shot.append(loop(a.id), el('span','tag', a.tag[L]), pill); b.append(shot, el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`));
+  pill.append(icon('play')); shot.append(loop(a.id), el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), pill); b.append(shot, el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`));
   b.onclick = () => play(a.id); watcher.observe(shot.firstChild); return b; }
 // motion pieces load only near the screen and unload when far, so phones stay cool
 const near = new IntersectionObserver(es => es.forEach(e => { const f = e.target; if (e.isIntersecting) { if (!f.src) f.src = f.dataset.src; } else if (f.src) f.removeAttribute('src'); }), {rootMargin:'150px'});
@@ -124,14 +127,35 @@ function setLang() {
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
 
-// ---- below the chat: the ads gallery with type filters, the how-it-works clip, the end box ----
-{ const g = $('#gallery'), first = g.firstElementChild, put = (node, k, all) => { node.dataset.k = k; if (all) node.dataset.all = ''; g.insertBefore(node, first); };
-  ADS.forEach(a => put(adCard(a), a.kind + (a.tag[0] === 'Client' ? ' client' : ''), true));
-  MOTION.forEach((m, i) => put(motionCard(m), 'motion', i < 2));   // all six only under Motion: each one is a live page
-  const show = f => { $$('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-    [...g.children].forEach(n => n.hidden = f === 'all' ? !('all' in n.dataset) : !n.dataset.k.split(' ').includes(f));
-    [...g.children].filter(n => !n.hidden).forEach((n, i) => n.style.setProperty('--i', Math.min(i, 8))); };
-  $$('.filters button').forEach(b => b.onclick = () => show(b.dataset.f)); show('all'); }
+// ---- below the chat: the ads reel (client ads first), then two motion pieces, the sample script and the end box ----
+const ORDER = [...ADS].sort((a, b) => (b.tag[0] === 'Client') - (a.tag[0] === 'Client'));
+{ const g = $('#gallery'), first = g.firstElementChild;
+  MOTION.slice(0, 2).forEach(m => g.insertBefore(motionCard(m), first));   // two only: each one is a live page
+  [...g.children].forEach((n, i) => n.style.setProperty('--i', i)); }
+// ---- the reel: one big phone that plays the ads like a feed; tap = sound, swipe or arrows = next ----
+{
+  const box = el('div','reel'), ph = el('div','phone'), v = el('video'), snd = el('button','snd'), cap = el('div','reel-cap'), list = el('ol','reel-list'), nav = el('div','reel-nav');
+  const prev = el('button','go'), next = el('button','go'); prev.append(icon('right')); next.append(icon('right')); prev.className = 'go back';
+  v.muted = v.playsInline = true; v.preload = 'metadata'; snd.type = prev.type = next.type = 'button'; snd.append(icon('sound'), el('span'));
+  let i = 0, seen = false;
+  const label = () => { snd.lastChild.textContent = UI[v.muted ? 'snd' : 'on'][L]; prev.ariaLabel = UI.prev[L]; next.ariaLabel = UI.next[L]; };
+  const go = n => { i = (n + ORDER.length) % ORDER.length; const a = ORDER[i], want = el('button','btn small', UI.want[L]);
+    v.poster = `work/${a.id}.jpg`; v.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen) v.play().catch(() => {});
+    want.type = 'button'; want.onclick = () => { $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior:'smooth'}); };
+    cap.replaceChildren(el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`), want);
+    [...list.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === i)); };
+  const fill = () => { list.replaceChildren(...ORDER.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
+    b.type = 'button'; im.src = `work/${a.id}.jpg`; im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
+    b.onclick = () => go(k); li.append(b); return li; })); label(); go(i); };
+  let x0 = null;
+  ph.onpointerdown = e => x0 = e.clientX;
+  ph.onpointerup = e => { const dx = e.clientX - (x0 ?? e.clientX); x0 = null; if (Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1)); v.muted = !v.muted; if (v.paused) v.play().catch(() => {}); label(); };
+  snd.onclick = e => { e.stopPropagation(); v.muted = !v.muted; label(); };
+  snd.onpointerdown = snd.onpointerup = e => e.stopPropagation();
+  prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1); v.onended = () => go(i + 1);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? v.play().catch(() => {}) : v.pause(); }, {threshold:.4}).observe(ph);
+  ph.append(v, snd); nav.append(prev, next); box.append(ph, el('div','reel-side'), list); box.children[1].append(cap, nav);
+  $('#gallery').before(box); fill(); document.addEventListener('lang', fill); }
 // ---- scroll motion: blocks rise in as they reach the screen, numbers count up, the 4 steps play in turn ----
 { const DEV = '०१२३४५६७८९', toA = t => t.replace(/[०-९]/g, d => DEV.indexOf(d));
   const count = node => { const fin = node.textContent, ne = /[०-९]/.test(fin), m = toA(fin).match(/\d[\d,]*/); if (!m) return;
@@ -145,7 +169,7 @@ $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
   const rv = new IntersectionObserver(es => es.forEach(e => { const n = e.target;
     if (n.classList.contains('how-bento')) { clearInterval(timer); if (e.isIntersecting) { n.classList.add('in'); if (si < 0) play(); timer = setInterval(play, 3200); } return; }
     if (!e.isIntersecting) return; n.classList.add('in'); rv.unobserve(n); n.querySelectorAll('[data-count]').forEach(count); }), {threshold:.2});
-  if (!calm) $$('.below h2, .below .lede, .strip, .strip-note, .how-bento, .filters, .gallery, .incl-wrap, .plans, .faq-grid, .end .wrap').forEach(n => { n.classList.add('rv'); rv.observe(n); });
+  if (!calm) $$('.below h2, .below .lede, .strip, .strip-note, .how-bento, .gallery, .incl-wrap, .plans, .faq-grid, .end .wrap').forEach(n => { n.classList.add('rv'); rv.observe(n); });
   $$('.strip dt, .r-total b').forEach(n => n.dataset.count = ''); }
 $$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); watcher.observe(v); });
 const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
