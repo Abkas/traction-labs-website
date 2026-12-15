@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-14T10:23:01.276Z",
+        "reason": "Claude: both elements are square (border-radius 0); these are a form field underline and a selected-tab underline"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "motion/03-chat-order/index.html"
+        ],
+        "createdAt": "2026-12-15T08:18:53.064Z",
+        "reason": "Claude: piece copies a phone chat app on purpose (header, bubbles, order card use chat-app sizes); render already checked frame by frame"
+      }
+    ]
+  }
+}

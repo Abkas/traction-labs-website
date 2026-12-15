@@ -7,8 +7,12 @@
   "assets": {
     "directory": ".wrangler/site",
     "binding": "ASSETS",
-    "run_worker_first": ["/work/*", "/clips/*"]
+    "run_worker_first": ["/work/*", "/clips/*", "/api/*", "/leads"]
   },
+  // Leads. No database_id: wrangler creates the database on first deploy (needs a login with D1 rights).
+  "d1_databases": [{ "binding": "DB", "database_name": "tractionlabs-leads" }],
+  // Kat's model; claude-haiku-5-5 is the cheaper choice. Secrets: ANTHROPIC_API_KEY, LEADS_PASS.
+  "vars": { "MODEL": "claude-opus-5-5" },
   "routes": [
     { "pattern": "tractionlabs.tech", "custom_domain": true },
     { "pattern": "www.tractionlabs.tech", "custom_domain": true }

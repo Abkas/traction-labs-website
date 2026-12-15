@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("assets/fonts/HostGrotesk.ttf"); font-weight: 300 800; }
+@font-face { font-family: "Anek Devanagari"; src: url("assets/fonts/AnekDevanagari.ttf"); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4F4F2; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F4F2; color: #101011; font-family: "Host Grotesk", sans-serif; }
+#ps-tag { position: absolute; left: 96px; top: 300px; font-size: 32px; font-weight: 500; letter-spacing: .14em; color: #5D5E61; }
+#ps-name { position: absolute; left: 96px; top: 380px; display: flex; align-items: center; gap: 28px; }
+#ps-name h1 { font-size: 112px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+#ps-chip { font-family: "Anek Devanagari"; font-size: 46px; font-weight: 600; background: #101011; color: #C8FF3D; border-radius: 40px; padding: 10px 30px 4px; }
+#ps-old { position: absolute; left: 96px; top: 620px; font-size: 128px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: #101011; transform-origin: left center; }
+#ps-strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 12px; background: #101011; border-radius: 6px; transform-origin: left center; }
+#ps-new { position: absolute; left: 80px; top: 790px; display: flex; align-items: flex-start; font-size: 300px; font-weight: 600; letter-spacing: -0.06em; line-height: 1; transform-origin: left center; }
+#ps-new .rs { font-size: 110px; letter-spacing: -0.03em; margin: 40px 18px 0 16px; }
+.ps-col { display: inline-block; height: 1em; overflow: hidden; }
+.ps-reel { display: flex; flex-direction: column; }
+.ps-reel span { height: 1em; line-height: 1; display: block; }
+.ps-comma { width: .2em; }
+#ps-sticker { position: absolute; left: 700px; top: 540px; width: 300px; height: 300px; }
+#ps-ring { position: absolute; inset: 0; border-radius: 50%; border: 6px solid #101011; opacity: 0; }
+#ps-disc { position: absolute; inset: 0; border-radius: 50%; background: #C8FF3D; display: grid; place-items: center; text-align: center; }
+#ps-disc b { display: block; font-size: 112px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; }
+#ps-disc small { display: block; font-size: 34px; font-weight: 600; letter-spacing: .12em; margin-top: 8px; }
+#ps-count { position: absolute; left: 96px; top: 1200px; display: flex; align-items: center; gap: 24px; height: 104px; padding: 0 22px 0 40px; border-radius: 52px; background: #101011; color: #F4F4F2; font-size: 38px; font-weight: 500; }
+#ps-clock { display: flex; background: #C8FF3D; color: #101011; border-radius: 40px; padding: 12px 26px; font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+#ps-sec { display: inline-block; width: 1.3em; height: 1.05em; overflow: hidden; position: relative; }
+#ps-sec span { position: absolute; left: 0; top: 0; }
+#ps-band { position: absolute; left: 0; right: 0; top: 1420px; height: 150px; background: #101011; overflow: hidden; }
+#ps-marquee { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 150px; font-size: 76px; font-weight: 600; color: #F4F4F2; letter-spacing: -0.02em; }
+#ps-marquee em { font-style: normal; color: #C8FF3D; font-family: "Anek Devanagari"; padding: 0 30px; }
+</style>
+</head>
+<body>
+<div id="root" data-title="Price slam" data-poster="3.4" data-motion-blur="on" data-composition-id="main" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+  <div id="ps-band" data-layout-ignore><div id="ps-marquee">DASHAIN SALE <em>दशैं सेल</em> DASHAIN SALE <em>दशैं सेल</em> DASHAIN SALE <em>दशैं सेल</em> DASHAIN SALE <em>दशैं सेल</em> DASHAIN SALE <em>दशैं सेल</em></div></div>
+  <div id="ps-tag">PAHAD RUNNERS · DEMO</div>
+  <div id="ps-name"><h1>Trail 02</h1><span id="ps-chip">दशैं अफर</span></div>
+  <div id="ps-old">Rs 6,500<span id="ps-strike"></span></div>
+  <div id="ps-new" data-layout-allow-overflow>
+    <span class="rs">Rs</span>
+    <span class="ps-col" data-d="4"><span class="ps-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="ps-comma">,</span>
+    <span class="ps-col" data-d="9"><span class="ps-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="ps-col" data-d="9"><span class="ps-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+    <span class="ps-col" data-d="9"><span class="ps-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+  </div>
+  <div id="ps-sticker"><div id="ps-ring"></div><div id="ps-disc"><div><b>−23%</b><small>OFF</small></div></div></div>
+  <div id="ps-count">Ends in <span id="ps-clock">02:14:<span id="ps-sec"><span>09</span><span>08</span><span>07</span><span>06</span></span></span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const secs = gsap.utils.toArray("#ps-sec span");
+gsap.set(secs, { yPercent: 110 }); gsap.set(secs[0], { yPercent: 0 });
+
+tl.fromTo("#ps-marquee", { x: 0 }, { x: -1400, duration: 5.5, ease: "none" }, 0);
+tl.fromTo("#ps-band", { yPercent: 120, rotation: -4, scale: 1.1 }, { yPercent: 0, rotation: -4, scale: 1.1, duration: 0.7, ease: "expo.out" }, 0.2);
+tl.fromTo("#ps-tag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+tl.fromTo("#ps-name h1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+tl.fromTo("#ps-chip", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0.25);
+// old price is on screen at frame 0: the hook
+tl.fromTo("#ps-old", { y: 40 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+tl.fromTo("#ps-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 0.75);
+tl.to("#ps-old", { scale: 0.55, y: -30, opacity: 0.4, duration: 0.5, ease: "power3.inOut" }, 1.15);
+// new price: anticipation, then digits roll in
+tl.fromTo("#ps-new", { opacity: 0, scale: 1 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, 1.25);
+tl.to("#ps-new", { scale: 0.92, duration: 0.13, ease: "power2.in" }, 1.25);
+tl.to("#ps-new", { scale: 1, duration: 0.5, ease: "expo.out" }, 1.38);
+gsap.utils.toArray(".ps-col").forEach((col, i) => {
+  const d = +col.dataset.d;
+  tl.fromTo(col.firstElementChild, { yPercent: 0 }, { yPercent: -(10 + d) * 5, duration: 1.1, ease: "power3.out" }, 1.3 + i * 0.06);
+});
+// sticker slam + one ring
+tl.fromTo("#ps-disc", { scale: 2.2, rotation: -30, opacity: 0 }, { scale: 1, rotation: -8, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 2.45);
+tl.fromTo("#ps-ring", { scale: 0.9, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.6);
+tl.fromTo("#ps-new", { x: 0 }, { x: -6, duration: 0.06, ease: "power1.out", yoyo: true, repeat: 3 }, 2.6);
+// countdown
+tl.fromTo("#ps-count", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.9);
+[3.6, 4.6].forEach((at, k) => {
+  tl.to(secs[k], { yPercent: -110, duration: 0.3, ease: "power3.inOut" }, at);
+  tl.fromTo(secs[k + 1], { yPercent: 110 }, { yPercent: 0, duration: 0.3, ease: "power3.inOut" }, at);
+});
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

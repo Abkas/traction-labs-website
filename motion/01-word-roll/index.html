@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("assets/fonts/HostGrotesk.ttf"); font-weight: 300 800; }
+@font-face { font-family: "Anek Devanagari"; src: url("assets/fonts/AnekDevanagari.ttf"); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #101011; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #101011; color: #F4F4F2; font-family: "Host Grotesk", sans-serif; }
+#wr-ghost { position: absolute; left: -40px; bottom: -120px; font-family: "Anek Devanagari"; font-weight: 700; font-size: 720px; line-height: 1; color: #19191B; white-space: nowrap; }
+#wr-tag { position: absolute; left: 96px; top: 260px; display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 500; letter-spacing: .14em; color: rgba(244,244,242,.62); }
+#wr-tag i { width: 16px; height: 16px; border-radius: 50%; background: #C8FF3D; display: block; }
+#wr-lines { position: absolute; left: 96px; top: 420px; right: 60px; }
+.wr-mask { overflow: hidden; padding: 6px 0 14px; margin-bottom: -20px; }
+.wr-line { display: block; font-size: 156px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+#wr-slotline { display: flex; align-items: baseline; }
+#wr-slot { display: inline-grid; overflow: hidden; padding: 6px 0 22px; margin: -6px 0 -22px; }
+.wr-word { grid-area: 1 / 1; font-size: 156px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; color: #C8FF3D; white-space: nowrap; }
+#wr-final { position: relative; justify-self: start; }
+#wr-under { position: absolute; left: 0; bottom: 4px; height: 12px; width: 100%; background: #C8FF3D; border-radius: 6px; transform-origin: left center; }
+#wr-ne { position: absolute; left: 96px; top: 1112px; font-family: "Anek Devanagari"; font-size: 70px; font-weight: 500; color: rgba(244,244,242,.78); }
+#wr-cta { position: absolute; left: 96px; top: 1222px; display: flex; align-items: center; gap: 22px; height: 92px; padding: 0 40px; border-radius: 46px; border: 2px solid rgba(244,244,242,.28); font-size: 38px; font-weight: 500; }
+#wr-cta b { font-weight: 600; color: #101011; background: #C8FF3D; border-radius: 30px; padding: 6px 22px; font-size: 32px; }
+</style>
+</head>
+<body>
+<div id="root" data-title="Word roll" data-poster="3.2" data-motion-blur="on" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+  <div id="wr-ghost" data-layout-ignore>चिया</div>
+  <div id="wr-tag"><i></i>HIMAL BREW · DEMO</div>
+  <div id="wr-lines" data-layout-allow-overlap data-layout-allow-overflow>
+    <div class="wr-mask"><span class="wr-line" id="wr-l1">Every</span></div>
+    <div class="wr-mask"><span class="wr-line" id="wr-l2">morning</span></div>
+    <div class="wr-mask"><span class="wr-line" id="wr-l3">starts with</span></div>
+    <div class="wr-mask" id="wr-l4">
+      <div id="wr-slotline">
+        <span id="wr-slot">
+          <span class="wr-word">chiya.</span>
+          <span class="wr-word">coffee.</span>
+          <span class="wr-word">momo.</span>
+          <span class="wr-word">toast.</span>
+          <span class="wr-word">chiya.</span>
+          <span class="wr-word">coffee.</span>
+          <span class="wr-word" id="wr-final">us.<span id="wr-under"></span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div id="wr-ne">हरेक बिहान, हाम्रो साथमा।</div>
+  <div id="wr-cta">Jhamsikhel <b>Opens 7 AM</b></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const words = gsap.utils.toArray(".wr-word");
+gsap.set(words, { yPercent: 135 });
+gsap.set(words[0], { yPercent: 0 });
+
+tl.fromTo("#wr-ghost", { y: 80 }, { y: -60, duration: 5, ease: "none" }, 0);
+tl.fromTo("#wr-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+// lines: line 1 is already mid-rise on frame 0 (the hook is never black)
+tl.fromTo("#wr-l2", { yPercent: 40 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0);
+tl.fromTo(["#wr-l3", "#wr-slotline"], { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.1 }, 0.1);
+
+// slot-machine roll: spins fast, then brakes
+const gaps = [0.85, 0.11, 0.11, 0.12, 0.15, 0.22, 0.34];
+let t = 0;
+for (let i = 1; i < words.length; i++) {
+  t += i === 1 ? gaps[0] : gaps[i - 1];
+  const d = Math.max(0.09, gaps[i] * 0.9), last = i === words.length - 1;
+  tl.to(words[i - 1], { yPercent: -135, duration: last ? 0.18 : d, ease: i < 4 ? "none" : "power3.in" }, t);
+  tl.fromTo(words[i], { yPercent: 135 }, { yPercent: 0, duration: last ? 0.55 : d, ease: last ? "back.out(1.6)" : (i < 4 ? "none" : "power3.out") }, last ? t + 0.1 : t);
+}
+const land = t + 0.3;
+tl.fromTo("#wr-under", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, land);
+tl.fromTo("#wr-ne", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, land + 0.25);
+tl.fromTo("#wr-cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, land + 0.5);
+tl.fromTo("#wr-cta b", { scale: 0.6 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, land + 0.65);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

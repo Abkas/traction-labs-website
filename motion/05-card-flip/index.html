@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("assets/fonts/HostGrotesk.ttf"); font-weight: 300 800; }
+@font-face { font-family: "Anek Devanagari"; src: url("assets/fonts/AnekDevanagari.ttf"); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4F4F2; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F4F2; color: #101011; font-family: "Host Grotesk", "Anek Devanagari", sans-serif; }
+#cf-tag { position: absolute; left: 96px; top: 250px; font-size: 32px; font-weight: 500; letter-spacing: .14em; color: #5D5E61; }
+#cf-h { position: absolute; left: 96px; top: 320px; font-size: 124px; font-weight: 600; letter-spacing: -0.045em; line-height: .98; }
+#cf-h span { display: block; overflow: hidden; padding-bottom: 6px; }
+#cf-h b { display: block; font-weight: 600; }
+#cf-ne { position: absolute; left: 96px; top: 590px; font-family: "Anek Devanagari"; font-size: 58px; font-weight: 500; color: #3A3B3E; }
+#cf-deck { position: absolute; left: 0; right: 0; top: 760px; height: 560px; perspective: 1800px; }
+.cf-card { position: absolute; left: 380px; top: 40px; width: 320px; height: 460px; }
+.cf-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cf-face { position: absolute; inset: 0; border-radius: 36px; backface-visibility: hidden; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(16,16,17,.35); }
+.cf-front { background: #101011; color: #F4F4F2; display: grid; place-items: center; text-align: center; }
+.cf-front b { display: block; font-size: 120px; font-weight: 700; letter-spacing: -0.06em; color: #C8FF3D; line-height: 1; }
+.cf-front small { display: block; font-size: 26px; letter-spacing: .2em; margin-top: 18px; color: #A1A2A5; }
+.cf-back { transform: rotateY(180deg); background: #E4E4E0; }
+.cf-back svg { position: absolute; left: 30px; top: 34px; width: 260px; }
+.cf-back p { position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 28px; font-weight: 500; }
+.cf-back p b { font-weight: 600; font-size: 36px; }
+.cf-dark .cf-back { background: #2A2B2E; color: #F4F4F2; }
+#cf-best { position: absolute; left: 620px; top: 750px; background: #101011; color: #C8FF3D; border-radius: 40px; padding: 14px 28px; font-size: 32px; font-weight: 600; letter-spacing: .04em; }
+#cf-band { position: absolute; left: 0; right: 0; top: 1470px; height: 130px; background: #101011; overflow: hidden; }
+#cf-marquee { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 130px; font-size: 60px; font-weight: 600; color: #F4F4F2; letter-spacing: -0.02em; }
+#cf-marquee em { font-style: normal; font-family: "Anek Devanagari"; color: #C8FF3D; padding: 0 28px; }
+#cf-cta { position: absolute; left: 96px; top: 1670px; font-size: 40px; font-weight: 500; color: #3A3B3E; }
+#cf-cta b { color: #101011; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="root" data-title="Lookbook card flip" data-poster="4.2" data-motion-blur="on" data-composition-id="main" data-start="0" data-duration="5.5" data-width="1080" data-height="1920">
+  <div id="cf-tag">THAMEL THREAD · DEMO</div>
+  <div id="cf-h"><span><b>New winter</b></span><span><b>drop.</b></span></div>
+  <div id="cf-ne">जाडोको नयाँ कलेक्सन</div>
+  <div id="cf-deck" data-layout-allow-overlap data-layout-allow-overflow>
+    <div class="cf-card" id="cf-c1"><div class="cf-in">
+      <div class="cf-face cf-front"><div><b>TT</b><small>THAMEL THREAD</small></div></div>
+      <div class="cf-face cf-back"><svg viewBox="0 0 300 320"><path d="M95 30 L40 55 L10 125 L58 142 L72 112 L72 300 L228 300 L228 112 L242 142 L290 125 L260 55 L205 30 Q150 70 95 30 Z" fill="#101011"/><path d="M95 30 Q150 70 205 30" stroke="#3A3B3E" stroke-width="8" fill="none"/></svg><p><span>Kalo tee</span><b>Rs 1,800</b></p></div>
+    </div></div>
+    <div class="cf-card cf-dark" id="cf-c2"><div class="cf-in">
+      <div class="cf-face cf-front"><div><b>TT</b><small>THAMEL THREAD</small></div></div>
+      <div class="cf-face cf-back"><svg viewBox="0 0 300 320"><path d="M95 30 L40 55 L10 125 L58 142 L72 112 L72 300 L228 300 L228 112 L242 142 L290 125 L260 55 L205 30 Q150 70 95 30 Z" fill="#C8FF3D"/><path d="M95 30 Q150 70 205 30" stroke="#9FCC2E" stroke-width="8" fill="none"/><text x="150" y="190" text-anchor="middle" font-family="Anek Devanagari" font-weight="700" font-size="64" fill="#101011">पहाड</text></svg><p><span>Pahad tee</span><b>Rs 2,200</b></p></div>
+    </div></div>
+    <div class="cf-card" id="cf-c3"><div class="cf-in">
+      <div class="cf-face cf-front"><div><b>TT</b><small>THAMEL THREAD</small></div></div>
+      <div class="cf-face cf-back"><svg viewBox="0 0 300 320"><path d="M95 30 L40 55 L10 125 L58 142 L72 112 L72 300 L228 300 L228 112 L242 142 L290 125 L260 55 L205 30 Q150 70 95 30 Z" fill="#F4F4F2" stroke="#CFCFCA" stroke-width="4"/><rect x="72" y="150" width="156" height="26" fill="#101011"/></svg><p><span>Seto stripe</span><b>Rs 1,950</b></p></div>
+    </div></div>
+  </div>
+  <div id="cf-best">BESTSELLER</div>
+  <div id="cf-band" data-layout-ignore><div id="cf-marquee">NEW WINTER DROP <em>जाडोको नयाँ कलेक्सन</em> NEW WINTER DROP <em>जाडोको नयाँ कलेक्सन</em> NEW WINTER DROP <em>जाडोको नयाँ कलेक्सन</em> NEW WINTER DROP <em>जाडोको नयाँ कलेक्सन</em></div></div>
+  <div id="cf-cta">In store now · <b>Thamel, Kathmandu</b></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const cards = ["#cf-c1", "#cf-c2", "#cf-c3"];
+// frame 0: a fanned stack of brand cards, headline rising
+gsap.set(cards, { x: (i) => (i - 1) * 24, y: (i) => Math.abs(i - 1) * 14, rotation: (i) => (i - 1) * 4 });
+gsap.set("#cf-c2", { zIndex: 3 });
+tl.fromTo("#cf-h b", { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, 0);
+tl.fromTo("#cf-ne", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.35);
+tl.fromTo("#cf-deck", { y: 40 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0);
+// deal out
+tl.to(cards, { x: (i) => (i - 1) * 350, y: (i) => Math.abs(i - 1) * 40, rotation: (i) => (i - 1) * 9, duration: 0.7, ease: "expo.out", stagger: 0.04 }, 0.5);
+// flip one after another, lifting at the turn
+cards.forEach((c, i) => {
+  const at = 1.2 + i * 0.14;
+  tl.fromTo(c + " .cf-in", { rotationY: 0 }, { rotationY: 180, duration: 0.75, ease: "power3.inOut" }, at);
+  tl.to(c, { scale: 1.06, duration: 0.375, ease: "power2.out", yoyo: true, repeat: 1 }, at);
+});
+// the beat: middle card steps forward
+tl.to("#cf-c2", { scale: 1.14, y: -30, duration: 0.6, ease: "back.out(1.8)" }, 2.45);
+tl.to(["#cf-c1", "#cf-c3"], { opacity: 0.85, duration: 0.6, ease: "power2.out" }, 2.45);
+tl.fromTo("#cf-best", { scale: 0, rotation: -20 }, { scale: 1, rotation: 6, duration: 0.45, ease: "back.out(2.4)" }, 2.75);
+tl.fromTo("#cf-band", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "expo.out" }, 0.8);
+tl.fromTo("#cf-marquee", { x: 0 }, { x: -1300, duration: 5.5, ease: "none" }, 0);
+tl.fromTo("#cf-cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 3.1);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

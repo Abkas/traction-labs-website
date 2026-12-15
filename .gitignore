@@ -1,1 +1,6 @@
 .wrangler/
+node_modules/
+.dev.vars
+_orig_work/
+brag-output/
+.impeccable/hook.cache.json

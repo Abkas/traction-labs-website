@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("assets/fonts/HostGrotesk.ttf"); font-weight: 300 800; }
+@font-face { font-family: "Anek Devanagari"; src: url("assets/fonts/AnekDevanagari.ttf"); font-weight: 100 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4F4F2; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #F4F4F2; color: #101011; font-family: "Host Grotesk", "Anek Devanagari", sans-serif; }
+#co-head { position: absolute; left: 80px; right: 80px; top: 230px; display: flex; align-items: center; gap: 28px; padding-bottom: 36px; border-bottom: 2px solid #DEDED9; }
+#co-av { width: 104px; height: 104px; border-radius: 50%; background: #101011; color: #C8FF3D; display: grid; place-items: center; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+#co-head h2 { font-size: 50px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+#co-head p { font-size: 32px; color: #5D5E61; margin-top: 4px; }
+#co-head p i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #2DB24A; margin-right: 10px; vertical-align: 2px; }
+.co-b { position: absolute; max-width: 760px; padding: 30px 40px; font-size: 48px; line-height: 1.2; letter-spacing: -0.015em; border-radius: 48px; }
+.co-in { left: 80px; background: #E4E4E0; border-bottom-left-radius: 12px; transform-origin: left bottom; }
+.co-out { right: 80px; background: #101011; color: #F4F4F2; border-bottom-right-radius: 12px; transform-origin: right bottom; }
+.co-out em { font-style: normal; color: #C8FF3D; }
+#co-b1 { top: 480px; }
+#co-b2 { top: 660px; }
+#co-b3 { top: 900px; }
+#co-b4 { top: 1080px; font-family: "Anek Devanagari", "Host Grotesk"; font-size: 52px; padding-top: 34px; padding-bottom: 24px; }
+#co-dots { position: absolute; right: 80px; width: 180px; height: 104px; border-radius: 52px; border-bottom-right-radius: 12px; background: #101011; display: flex; align-items: center; justify-content: center; gap: 16px; transform-origin: right bottom; }
+#co-dots i { width: 20px; height: 20px; border-radius: 50%; background: #F4F4F2; }
+#co-card { position: absolute; left: 80px; right: 80px; top: 1270px; border-radius: 48px; background: #101011; color: #F4F4F2; padding: 48px 52px; }
+#co-card .row { display: flex; align-items: center; gap: 30px; }
+#co-tick { width: 108px; height: 108px; border-radius: 50%; background: #C8FF3D; display: grid; place-items: center; flex: none; }
+#co-card h3 { font-size: 56px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+#co-card small { display: block; font-size: 32px; color: #A1A2A5; letter-spacing: .04em; margin-top: 6px; }
+#co-lines { margin-top: 44px; border-top: 2px solid #2A2A2D; padding-top: 34px; display: flex; justify-content: space-between; align-items: center; font-size: 40px; }
+#co-lines b { font-size: 60px; font-weight: 600; letter-spacing: -0.03em; }
+#co-eta { background: #C8FF3D; color: #101011; border-radius: 40px; padding: 12px 28px; font-size: 36px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="root" data-title="Chat to order" data-poster="5.2" data-motion-blur="on" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <div id="co-head"><div id="co-av">HB</div><div><h2>Himal Brew · Demo</h2><p><i></i>Replies in minutes</p></div></div>
+  <div class="co-b co-in" id="co-b1">Do you deliver to Lalitpur?</div>
+  <div id="co-dots" style="top:660px"><i></i><i></i><i></i></div>
+  <div class="co-b co-out" id="co-b2">Yes, in <em>30 min</em>. What can we get you?</div>
+  <div class="co-b co-in" id="co-b3">2 chicken momo + 1 milk chiya</div>
+  <div class="co-b co-out" id="co-b4">धन्यवाद! आउँदैछ।</div>
+  <div id="co-card">
+    <div class="row">
+      <div id="co-tick"><svg width="60" height="60" viewBox="0 0 60 60"><path id="co-check" d="M12 31 L25 44 L49 17" fill="none" stroke="#101011" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>
+      <div><h3>Order confirmed</h3><small>#2048 · PAID ON DELIVERY</small></div>
+    </div>
+    <div id="co-lines"><span>Total <b>Rs 540</b></span><span id="co-eta">Arrives 7:42</span></div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const pop = (sel, at) => tl.fromTo(sel, { scale: 0.75, opacity: 0.0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }, at);
+// frame 0: header is up, first question pops right away
+tl.fromTo("#co-head", { opacity: 0.6, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0);
+tl.fromTo("#co-b1", { scale: 0.88, y: 20 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, 0);
+// shop typing, then the reply replaces the dots
+pop("#co-dots", 0.55);
+tl.fromTo("#co-dots i", { y: 0 }, { y: -14, duration: 0.18, ease: "power1.inOut", yoyo: true, repeat: 3, stagger: 0.09 }, 0.7);
+tl.to("#co-dots", { scale: 0.6, opacity: 0, duration: 0.15, ease: "power3.in" }, 1.45);
+pop("#co-b2", 1.5);
+pop("#co-b3", 2.25);
+pop("#co-b4", 2.9);
+// the thread settles up, the order card rises: the one big beat
+tl.to(["#co-head", ".co-b"], { y: -60, opacity: (i) => (i < 2 ? 0.35 : 1), duration: 0.7, ease: "power3.inOut" }, 3.5);
+tl.fromTo("#co-card", { y: 520, scale: 0.9, opacity: 0 }, { y: -60, scale: 1, opacity: 1, duration: 0.75, ease: "expo.out" }, 3.55);
+tl.fromTo("#co-tick", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 3.95);
+tl.to("#co-check", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 4.15);
+tl.fromTo("#co-lines", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.3);
+tl.fromTo("#co-eta", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 4.45);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
