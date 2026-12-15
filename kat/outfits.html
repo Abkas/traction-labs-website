@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kat: outfits</title>
+<style>
+body{margin:0;font:400 15px/1.5 system-ui,sans-serif;color:#101011;background:#F7F7F3;padding:2rem 1.25rem}
+.wrap{max-width:64rem;margin:0 auto}h1{font-size:1.5rem;margin:0}h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#5D5E61;margin:1.75rem 0 .6rem}
+.note{color:#5D5E61;margin:.25rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
+.c{background:#fff;border:1px solid #E4E4E0;border-radius:1.25rem;padding:1.25rem .75rem .9rem;display:grid;justify-items:center;gap:.5rem;text-align:center}
+.k{width:150px;height:150px}.c b{font-size:.95rem}.c small{color:#5D5E61}
+</style></head><body><div class="wrap">
+<h1>Kat's outfits</h1>
+<p class="note">His body stays the same blue cloud. On the site he picks the outfit for the time in Nepal, and puts on a scene outfit for a while when he does something in the chat. Tap any of them to make him hop.</p>
+<h2>Time of day in Nepal (automatic)</h2><div class="grid" id="time"></div>
+<h2>Scenes in the chat (on top of the time outfit, shown on the work-hours one)</h2><div class="grid" id="scene"></div>
+<h2>Moods (how he moves; shown on the work-hours outfit)</h2><div class="grid" id="mood"></div>
+</div>
+<script src="vendor/bot.js"></script><script src="kat-bot.js"></script>
+<script>
+const {OUTFITS, SCENES, MOODS} = katLooks;
+const card = (box, o, opts) => { const c = document.createElement('div'); c.className = 'c'; const k = document.createElement('div'); k.className = 'k';
+  c.append(k); c.insertAdjacentHTML('beforeend', `<b>${o.label}</b><small>${o.note}</small>`); document.getElementById(box).append(c); makeKat(k, opts); };
+for (const [t, o] of Object.entries(OUTFITS)) o.looks.forEach((l, i) => card('time', {label:o.label, note:l.note}, {time:t, mood:o.rest || 'idle', look:i}));
+for (const [s, o] of Object.entries(SCENES)) card('scene', o, {time:'day', scene:s, mood:'idle', look:0});
+for (const [m, o] of Object.entries(MOODS)) if (m !== 'talk') card('mood', o, {time:'day', mood:m, look:0});
+</script></body></html>

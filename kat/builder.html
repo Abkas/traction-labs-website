@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build our mascot</title>
+<style>
+:root{--ink:#101011;--lime:#C8FF3D;--bg:#F7F7F3;--line:#E4E4E0;--dim:#5D5E61}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.5 system-ui,sans-serif;color:var(--ink);background:radial-gradient(50rem 30rem at 30% 0,#fff,#fff0 70%),var(--bg);min-height:100svh;padding:2rem 1.25rem}
+h1{font-size:1.5rem;letter-spacing:-.02em}h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:1.1rem 0 .45rem}
+.note{color:var(--dim);margin:.25rem 0 1.25rem}
+.wrap{max-width:68rem;margin:0 auto}
+.picks{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.pick{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:.4rem .4rem .3rem;display:grid;justify-items:center;cursor:pointer;font-size:.75rem;color:var(--dim)}
+.pick[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--lime)}
+.main{display:grid;grid-template-columns:minmax(18rem,1fr) 1.3fr;gap:1.5rem;align-items:start}
+.stage{background:#fff;border:1px solid var(--line);border-radius:1.5rem;display:grid;place-items:center;padding:2.5rem 1rem;position:sticky;top:1rem}
+.stage .states{display:flex;gap:.4rem;margin-top:1.75rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:.4rem 1.25rem 1.25rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem}
+.b{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.35rem .8rem;cursor:pointer;font:inherit}
+.b[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{width:2rem;height:2rem;border-radius:50%;border:1px solid #0002;cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+input[type=color]{width:2rem;height:2rem;border:0;padding:0;background:none;cursor:pointer}
+pre{background:var(--bg);border-radius:.75rem;padding:.75rem;font-size:.8rem;white-space:pre-wrap;margin-top:.5rem}
+.go{margin-top:.75rem;background:var(--lime);border:0;border-radius:99px;padding:.6rem 1.1rem;font-weight:600;cursor:pointer}
+@media (max-width:760px){.main{grid-template-columns:1fr}.stage{position:static}}
+</style></head><body><div class="wrap">
+<h1>Build our mascot</h1>
+<p class="note">Made with bot-avatars from libraries.dev/bots. Start from one of the picks below, then change anything you like. Tap him to make him hop.</p>
+<div class="picks" id="picks"></div>
+<div class="main">
+  <div class="stage"><div id="big"></div>
+    <div class="states" id="state"></div></div>
+  <div class="panel">
+    <h2>Shape</h2><div class="row" id="type"></div>
+    <h2>Own body (our art, from Tung's setup)</h2><div class="row" id="body"></div>
+    <h2>Colour</h2><div class="row" id="color"></div>
+    <h2>Material</h2><div class="row" id="shading"></div>
+    <h2>Face</h2><div class="row" id="face"></div>
+    <h2>Hat</h2><div class="row" id="hat"></div>
+    <h2>Glasses</h2><div class="row" id="glasses"></div>
+    <h2>Extras</h2><div class="row" id="extras"></div>
+    <h2>Accessory colour</h2><div class="row" id="acc"></div>
+    <h2>This look</h2><pre id="out"></pre>
+    <button class="go" id="copy">Copy this look</button>
+  </div>
+</div></div>
+<script src="vendor/bot.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const PICKS = [
+  {name:'Lime mochi', body:'mochi', type:'clover', color:'#C8FF3D', shading:'plastic', face:'mouth', headphones:true, accessoryColor:'#1A1A1C'},
+  {name:'Squish bun', body:'bun', type:'clover', color:'#C8FF3D', shading:'fabric', face:'mouth', glasses:'round'},
+  {name:'Lime clover', type:'clover', color:'#C8FF3D', shading:'plastic', face:'mouth', headphones:true},
+  {name:'White droid', type:'droid', color:'#F4F4F0', shading:'plastic', face:'mouth', headphones:true, accessoryColor:'#C8FF3D'},
+  {name:'Fuzzy blob', type:'blob', color:'#C8FF3D', shading:'fabric', face:'mouth', hat:'beanie'},
+  {name:'Lime cat', type:'cat', color:'#C8FF3D', shading:'plastic', face:'mouth', glasses:'round'},
+  {name:'Cool alien', type:'alien', color:'#C8FF3D', shading:'plastic', face:'mouth', glasses:'shades', bowTie:true},
+  {name:'Cloud', type:'cloud', color:'#F4F4F0', shading:'fabric', face:'mouth', hat:'beret'},
+  {name:'Ink square', type:'square', color:'#1A1A1C', shading:'plastic', face:'mouth', headphones:true, accessoryColor:'#C8FF3D'},
+  {name:'Lime pill', type:'pill', color:'#C8FF3D', shading:'smooth', face:'mouth', hat:'party'},
+];
+const BODIES = {stock:null, jelly:'M50 12 C70 12 78 29 78 51 C78 77 68 88 50 88 C32 88 22 77 22 51 C22 29 30 12 50 12Z', mochi:'M50 15 C74 15 86 37 86 59 C86 79 70 86 50 86 C30 86 14 79 14 59 C14 37 26 15 50 15Z', bun:'M50 19 C78 19 90 41 88 61 C86 79 70 82 50 82 C30 82 14 79 12 61 C10 41 22 19 50 19Z M29 27 Q23 9 33 11 Q38 13 40 23Z M71 27 Q77 9 67 11 Q62 13 60 23Z'};
+const BASE = {body:'stock', type:'clover', color:'#C8FF3D', shading:'plastic', face:'mouth', hat:'none', glasses:'none', headphones:false, bowTie:false, accessoryColor:undefined, state:'default'};
+let look = {...BASE, ...PICKS[0]};
+const clean = l => { const o = {}; for (const k of ['body','type','color','shading','face','hat','glasses','headphones','bowTie','accessoryColor']) if (l[k] !== undefined && l[k] !== false && l[k] !== 'none') o[k] = l[k]; if (o.body === 'stock') delete o.body; return o; };
+const props = l => ({...l, path: BODIES[l.body] || undefined});
+const set = mountBot($('#big'), {...props(look), size:240});
+function btns(id, list, key, label = v => v) {
+  const box = $(id); box.innerHTML = '';
+  list.forEach(v => { const b = document.createElement('button'); b.className = 'b'; b.textContent = label(v); b.dataset.v = v;
+    b.onclick = () => { look[key] = v; update(); }; box.append(b); });
+}
+btns('#type', botTypes, 'type');
+btns('#body', Object.keys(BODIES), 'body', v => ({stock:'Shape\'s own',jelly:'Jelly bean',mochi:'Mochi',bun:'Squish bun'})[v]);
+btns('#shading', ['plastic','fabric','smooth','crisp','flat'], 'shading', v => ({plastic:'Glossy plastic',fabric:'Plush fur',smooth:'Smooth',crisp:'Crisp',flat:'Flat'})[v]);
+btns('#face', ['mouth','eyes'], 'face', v => v === 'mouth' ? 'Eyes + mouth' : 'Eyes only');
+btns('#hat', ['none','beret','beanie','party','crown'], 'hat');
+btns('#glasses', ['none','round','square','shades'], 'glasses');
+btns('#state', ['default','working','sleeping'], 'state', v => ({default:'Idle',working:'Busy',sleeping:'Sleeping'})[v]);
+const ex = $('#extras'); [['headphones','Headphones'],['bowTie','Bow tie']].forEach(([k,t]) => { const b = document.createElement('button'); b.className='b'; b.textContent=t; b.dataset.k=k; b.onclick=()=>{look[k]=!look[k]; update();}; ex.append(b); });
+function swatches(id, list, key, custom) {
+  const box = $(id); list.forEach(c => { const b = document.createElement('button'); b.className='sw'; b.title=c; b.style.background=c; b.dataset.v=c; b.onclick=()=>{look[key]=c; update();}; box.append(b); });
+  if (custom) { const i = document.createElement('input'); i.type='color'; i.title='Any colour'; i.oninput=()=>{look[key]=i.value; update();}; box.append(i); }
+}
+swatches('#color', ['#C8FF3D','#A8E63A','#F4F4F0','#1A1A1C','#FFD84D','#FF8A65','#7FD6FF','#C4B5FD'], 'color', true);
+swatches('#acc', ['#1A1A1C','#F4F4F0','#C8FF3D','#C25E3A'], 'accessoryColor');
+const pk = $('#picks'); PICKS.forEach((p, i) => { const d = document.createElement('button'); d.className='pick'; const c = document.createElement('div'); d.append(c); d.append(p.name);
+  mountBot(c, {...props({...BASE, ...p}), size:84}); d.onclick = () => { look = {...BASE, ...p, state:look.state}; update(); }; pk.append(d); });
+function update() {
+  set({...props(look), size:240});
+  document.querySelectorAll('.panel .b,.stage .b').forEach(b => b.setAttribute('aria-pressed', b.dataset.k ? !!look[b.dataset.k] : ['body','type','shading','face','hat','glasses','state'].some(k => b.closest('#'+k) && look[k] === b.dataset.v)));
+  document.querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', s.closest('#color') ? look.color === s.dataset.v : look.accessoryColor === s.dataset.v));
+  document.querySelectorAll('.pick').forEach((d, i) => d.setAttribute('aria-pressed', JSON.stringify(clean({...BASE,...PICKS[i]})) === JSON.stringify(clean(look))));
+  $('#out').textContent = JSON.stringify(clean(look), null, 1);
+}
+$('#copy').onclick = () => { navigator.clipboard?.writeText($('#out').textContent); $('#copy').textContent = 'Copied. Paste it to Claude'; setTimeout(() => $('#copy').textContent = 'Copy this look', 2200); };
+update();
+</script>
+</body></html>

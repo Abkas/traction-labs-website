@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kat: new mascot ideas</title>
+<style>
+:root{--ink:#101011;--lime:#C8FF3D;--bg:#F7F7F3}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 system-ui,sans-serif;color:var(--ink);background:radial-gradient(50rem 30rem at 50% 0,#fff,#fff0 70%),var(--bg);min-height:100svh;padding:2.5rem 1.25rem}
+h1{font-size:1.6rem;text-align:center;letter-spacing:-.02em}
+.note{text-align:center;color:#5D5E61;margin:.4rem 0 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;max-width:62rem;margin:0 auto}
+.card{background:#fff;border:1px solid #E6E6E2;border-radius:1.5rem;padding:1.5rem 1.25rem 1.25rem;text-align:center;cursor:pointer}
+.card svg{width:13rem;height:13rem;margin:0 auto;overflow:visible}
+.card h2{font-size:1.15rem;margin-top:.75rem}.card p{color:#5D5E61;font-size:.93rem;margin-top:.25rem}
+.tag{display:inline-block;background:var(--lime);border-radius:99px;padding:.1rem .6rem;font-size:.8rem;font-weight:600;margin-top:.6rem}
+.foot{text-align:center;color:#5D5E61;font-size:.9rem;margin-top:1.75rem}
+/* shared motion: float, blink, wave on hover/tap */
+.bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eye{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.arm{transform-box:fill-box;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.armR{transform-origin:0% 100%}.armL{transform-origin:100% 100%}
+.card:hover .armR,.card.on .armR{animation:wave .9s ease-in-out 2}
+@keyframes wave{25%{transform:rotate(-28deg)}75%{transform:rotate(10deg)}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.ant{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
+.shadow{animation:sh 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sh{50%{transform:scaleX(.85);opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<h1>New Kat: pick a look</h1>
+<p class="note">Light, friendly and easy to brand. Hover or tap one to make him wave.</p>
+<div class="grid">
+
+<!-- A: Sprout -->
+<div class="card" tabindex="0">
+<svg viewBox="0 0 200 200" aria-label="Sprout mascot">
+  <ellipse class="shadow" cx="100" cy="186" rx="46" ry="7" fill="#10101114"/>
+  <g class="bob">
+    <g class="leaf"><path d="M100 52c0-10 0-18 2-24" stroke="#3E7A12" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M102 32c-16-4-28 4-30 16 14 3 27-3 30-16z" fill="#7BC62D"/><path d="M102 30c12-12 28-12 34-2-10 10-25 12-34 2z" fill="#9BE03A"/></g>
+    <path d="M100 50c40 0 66 30 66 70 0 38-28 60-66 60s-66-22-66-60c0-40 26-70 66-70z" fill="var(--lime)"/>
+    <path d="M100 50c40 0 66 30 66 70 0 38-28 60-66 60s-66-22-66-60c0-40 26-70 66-70z" fill="none" stroke="#10101118" stroke-width="2"/>
+    <ellipse cx="100" cy="140" rx="38" ry="30" fill="#F4FFD6"/>
+    <ellipse cx="74" cy="80" rx="14" ry="7" fill="#fff" opacity=".55" transform="rotate(-25 74 80)"/>
+    <g class="arm armL"><path d="M38 128c-12 4-18 12-16 20" stroke="var(--lime)" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+    <g class="arm armR"><path d="M162 128c12-4 18-12 16-20" stroke="var(--lime)" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+    <g class="eye"><ellipse cx="80" cy="108" rx="9" ry="11" fill="var(--ink)"/><circle cx="83" cy="104" r="3.4" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="120" cy="108" rx="9" ry="11" fill="var(--ink)"/><circle cx="123" cy="104" r="3.4" fill="#fff"/></g>
+    <ellipse cx="66" cy="126" rx="8" ry="5" fill="#FF9DB5" opacity=".7"/><ellipse cx="134" cy="126" rx="8" ry="5" fill="#FF9DB5" opacity=".7"/>
+    <path d="M90 128q10 10 20 0" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <ellipse cx="80" cy="180" rx="12" ry="6" fill="#9BD62F"/><ellipse cx="120" cy="180" rx="12" ry="6" fill="#9BD62F"/>
+  </g>
+</svg>
+<h2>A · Sprout</h2><p>A lime bean with a little sprout on his head. Growth, as in "your business grows". Soft and cute, like an app mascot.</p><span class="tag">friendly · cute</span>
+</div>
+
+<!-- B: Tread -->
+<div class="card" tabindex="0">
+<svg viewBox="0 0 200 200" aria-label="Tread mascot">
+  <ellipse class="shadow" cx="100" cy="188" rx="40" ry="7" fill="#10101114"/>
+  <g class="bob">
+    <g class="ant"><path d="M100 34v-14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="16" r="7" fill="var(--lime)" stroke="var(--ink)" stroke-width="3"/></g>
+    <rect x="50" y="32" width="100" height="148" rx="50" fill="#fff" stroke="var(--ink)" stroke-width="4"/>
+    <clipPath id="pill"><rect x="50" y="32" width="100" height="148" rx="50"/></clipPath>
+    <g clip-path="url(#pill)"><rect x="40" y="122" width="120" height="26" fill="var(--lime)"/>
+      <g fill="var(--ink)"><path d="M64 148l10-26h9l-10 26z"/><path d="M88 148l10-26h9l-10 26z"/><path d="M112 148l10-26h9l-10 26z"/><path d="M136 148l10-26h9l-10 26z"/></g></g>
+    <rect x="50" y="32" width="100" height="148" rx="50" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    <g class="eye"><ellipse cx="84" cy="80" rx="7" ry="10" fill="var(--ink)"/><circle cx="86.5" cy="76" r="2.6" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="116" cy="80" rx="7" ry="10" fill="var(--ink)"/><circle cx="118.5" cy="76" r="2.6" fill="#fff"/></g>
+    <path d="M90 100q10 9 20 0" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="70" cy="98" r="6" fill="var(--lime)"/><circle cx="130" cy="98" r="6" fill="var(--lime)"/>
+    <g class="arm armL"><path d="M50 112c-14 6-20 16-18 26" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="32" cy="140" r="6" fill="#fff" stroke="var(--ink)" stroke-width="3.5"/></g>
+    <g class="arm armR"><path d="M150 112c14-6 20-16 18-26" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="168" cy="84" r="6" fill="#fff" stroke="var(--ink)" stroke-width="3.5"/></g>
+  </g>
+</svg>
+<h2>B · Tread</h2><p>A white capsule with a lime "tyre tread" belt made of our logo's slanted bars. Traction, literally. Clean and techy.</p><span class="tag">clean · on-brand logo</span>
+</div>
+
+<!-- C: Bubble -->
+<div class="card" tabindex="0">
+<svg viewBox="0 0 200 200" aria-label="Bubble mascot">
+  <ellipse class="shadow" cx="100" cy="188" rx="48" ry="7" fill="#10101114"/>
+  <g class="bob">
+    <g class="ant"><path d="M100 44V28" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M100 26l4-10 4 10-10-4 10-4z" fill="var(--lime)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <path d="M58 44h84a32 32 0 0132 32v52a32 32 0 01-32 32H96l-26 22 4-22H58a32 32 0 01-32-32V76a32 32 0 0132-32z" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="44" y="64" width="112" height="70" rx="26" fill="var(--ink)"/>
+    <g class="eye"><rect x="70" y="82" width="16" height="22" rx="8" fill="var(--lime)"/></g>
+    <g class="eye"><rect x="114" y="82" width="16" height="22" rx="8" fill="var(--lime)"/></g>
+    <path d="M90 114q10 8 20 0" stroke="var(--lime)" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="58" cy="146" r="6" fill="var(--lime)"/><circle cx="142" cy="146" r="6" fill="var(--lime)"/>
+    <g class="arm armL"><path d="M26 110c-12 4-16 14-14 22" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="12" cy="134" r="6" fill="var(--lime)" stroke="var(--ink)" stroke-width="3"/></g>
+    <g class="arm armR"><path d="M174 108c12-4 16-14 14-22" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="188" cy="84" r="6" fill="var(--lime)" stroke="var(--ink)" stroke-width="3"/></g>
+  </g>
+</svg>
+<h2>C · Bubble</h2><p>A white chat bubble with a small screen face and a spark on top. Says "talk to me" at a glance. Fits a chat bot best.</p><span class="tag">chatty · modern</span>
+</div>
+
+</div>
+<p class="foot">Whichever you pick, I'll build his 5 moods (idle, wave, talk, think, happy) and put him on the site.</p>
+<script>document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{c.classList.remove('on');void c.offsetWidth;c.classList.add('on');setTimeout(()=>c.classList.remove('on'),1900)})</script>
+</body></html>

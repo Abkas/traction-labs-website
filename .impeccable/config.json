@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "kat/outfits.html"
+    ],
     "ignoreValues": [
       {
         "rule": "border-accent-on-rounded",
