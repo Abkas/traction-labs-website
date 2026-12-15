@@ -27,7 +27,7 @@ def page(slug, title, desc, body):
 <header class="top">
   <a class="brand" href="/" aria-label="Traction Labs home">{logo}<span>Traction Labs</span></a>
   <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="about.html"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
-  <a class="btn small" href="/">Talk to Kat</a>
+  <div class="end"><a class="cta" href="/">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
 <main class="doc">
 {body}

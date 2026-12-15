@@ -58,7 +58,7 @@ const NE = {
   fa4:'निःशुल्क', fa4l:'स्क्रिप्ट, विज्ञापन अर्डर नगरे पनि',
   endH:'के बेच्नुहुन्छ?', endP:'यहाँ लेख्नुहोस्। क्याटले तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ।',
   fAbout:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।', f1:'विज्ञापन', f2:'कम्पनी', f3:'कानुनी', base2:'© २०२६ Traction Labs, काठमाडौं',
-  askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा',
+  askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा', nCta:'क्याटलाई सोध्नुस्',
 };
 const UI = { close:['Close','बन्द गर्नुहोस्'] };
 
@@ -119,7 +119,7 @@ else document.addEventListener('kat', () => KAT.mood('wave'), {once:true});
 function setLang() {
   root.lang = L ? 'ne' : 'en'; $('#lang').textContent = L ? 'English' : 'नेपाली'; $('#lang').lang = L ? 'en' : 'ne'; $('#close').setAttribute('aria-label', UI.close[L]);
   $$('[data-t]').forEach(e => e.textContent = (L ? NE : EN)[e.dataset.t]);
-  $('#wa').href = wa(L ? 'नमस्ते Traction Labs! मलाई भिडियो विज्ञापन चाहियो।' : 'Namaste Traction Labs! I want a video ad.');
+  if ($('#wa')) $('#wa').href = wa(L ? 'नमस्ते Traction Labs! मलाई भिडियो विज्ञापन चाहियो।' : 'Namaste Traction Labs! I want a video ad.');
   document.dispatchEvent(new Event('lang'));
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
@@ -148,6 +148,7 @@ $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
   if (!calm) $$('.below h2, .below .lede, .strip, .strip-note, .how-bento, .filters, .gallery, .incl-wrap, .plans, .faq-grid, .end .wrap').forEach(n => { n.classList.add('rv'); rv.observe(n); });
   $$('.strip dt, .r-total b').forEach(n => n.dataset.count = ''); }
 $$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); watcher.observe(v); });
+const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
 $$('[data-focus]').forEach(b => b.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('#askIn').focus({preventScroll:true}); });
 document.addEventListener('kat', () => window.makeKat($('#endKat')).mood('wave'), {once:true});
 // buttons below that hand over to Kat
