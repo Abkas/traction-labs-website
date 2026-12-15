@@ -268,12 +268,11 @@ html.intro{overflow:hidden}
 .files{list-style:none;display:grid;gap:.4rem;margin-top:auto;padding-top:1.25rem}
 .files li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .9rem;border-radius:.75rem;background:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
 .files small{color:var(--dim)}.files .fin{background:var(--sky-soft);font-weight:600}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.25rem 1rem;margin-top:1.5rem;align-items:start}
+.gallery{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin-top:1.5rem}
 .gallery>*{animation:pop .45s var(--out) both;animation-delay:calc(var(--i,0)*60ms)}.gallery.rv:not(.in)>*{animation:none;opacity:0}
-.gallery .mo .frame{aspect-ratio:9/16}
-.g-script,.g-cta{aspect-ratio:9/16;display:flex;flex-direction:column;gap:.5rem;padding:1.1rem;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px #10101114}
+.g-script,.g-cta{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem;border-radius:var(--r);background:var(--white);box-shadow:0 0 0 1px #10101114}
 .g-script small{color:var(--dim);font-weight:600}.g-script .b-script{margin-top:.5rem;background:none;padding:0;grid-template-columns:2.4rem 1fr}
-.g-cta{justify-content:flex-end;background:var(--sky-soft);box-shadow:inset 0 0 0 1.5px var(--sky)}.g-cta b{font-size:1.25rem;line-height:1.25}.g-cta p{color:var(--dim)}.g-cta .btn{margin-top:.5rem}
+.g-cta{justify-content:center;align-items:flex-start;background:var(--sky-soft);box-shadow:inset 0 0 0 1.5px var(--sky)}.g-cta b{font-size:1.25rem;line-height:1.25}.g-cta p{color:var(--dim)}.g-cta .btn{margin-top:.5rem}
 .incl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center}
 .receipt{background:var(--white);border-radius:1.25rem;padding:1.75rem;box-shadow:0 0 0 1px #10101112,0 1.5rem 3rem -2rem #10101140;font-variant-numeric:tabular-nums}
 .r-head{display:flex;justify-content:space-between;padding-bottom:1rem;border-bottom:1.5px dashed var(--line);color:var(--dim)}.r-head b{color:var(--ink)}
@@ -293,7 +292,7 @@ html.intro{overflow:hidden}
 }
 @media(max-width:520px){
   .how-bento{grid-template-columns:1fr}.how-bento .t3{grid-row:auto}.how-clip{max-width:14rem}
-  .gallery{grid-template-columns:1fr 1fr;gap:1rem .75rem}
+  .gallery{grid-template-columns:1fr}
   .strip div{padding-right:.75rem}.strip div+div{padding-left:.75rem}
 }
 
@@ -400,4 +399,10 @@ html.intro{overflow:hidden}
 .pay li{counter-increment:p;display:grid;grid-template-columns:2.25rem 1fr;column-gap:.9rem}
 .pay li::before{content:counter(p);grid-row:span 2;width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft);font-weight:700}
 .pay li:first-child::before{background:var(--ink);color:var(--lime)}.pay b{font-weight:600}.pay span{color:var(--dim)}
-.methods{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--dim);font-size:.9rem}.methods i{font-style:normal;font-weight:600;color:var(--ink);padding:.3rem .8rem;border-radius:99px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.methods{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--dim);font-size:.9rem}.methods i{display:inline-flex;align-items:center;min-height:2rem;font-style:normal;font-weight:600;color:var(--ink);padding:.3rem .8rem;border-radius:99px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.25rem}
+.filters button{min-height:2.75rem;padding:.3rem 1.1rem;border-radius:99px;font-weight:500;box-shadow:inset 0 0 0 1px #10101126;transition:background .2s,color .2s}
+.filters button:hover{background:var(--sky-soft)}.filters [aria-pressed=true]{background:var(--ink);color:var(--white)}
+.reel-list{max-height:34rem;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:899px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem}.filters button{flex:none}.reel-list{max-height:none;overflow-y:visible}}
+.methods .logo img{height:18px;width:auto;display:block}
