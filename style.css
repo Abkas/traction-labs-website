@@ -311,7 +311,7 @@ html.intro{overflow:hidden}
 .strip div:nth-child(2),.plans>li:nth-child(2),.how-bento .t2,.receipt li:nth-child(2){transition-delay:.1s}
 .strip div:nth-child(3),.plans>li:nth-child(3),.how-bento .t3,.receipt li:nth-child(3){transition-delay:.2s}
 .strip div:nth-child(4),.how-bento .t4,.receipt li:nth-child(4){transition-delay:.3s}
-.receipt li:nth-child(5){transition-delay:.4s}.receipt li:nth-child(6){transition-delay:.5s}.receipt li:nth-child(7){transition-delay:.6s}
+.receipt li:nth-child(5){transition-delay:.4s}.receipt li:nth-child(6){transition-delay:.5s}.receipt li:nth-child(7){transition-delay:.6s}.receipt li:nth-child(8){transition-delay:.7s}
 .how-bento>li{transition:box-shadow .5s var(--out)}
 .how-bento>li.on{box-shadow:0 0 0 2px var(--sky),0 1.5rem 3rem -2rem #10101155}
 .how-bento .no{transition:color .5s}.how-bento .on .no{color:var(--ink)}
@@ -398,7 +398,7 @@ html.intro{overflow:hidden}
 .pay{list-style:none;counter-reset:p;margin:2rem 0 1.5rem;display:grid;gap:1rem}
 .pay li{counter-increment:p;display:grid;grid-template-columns:2.25rem 1fr;column-gap:.9rem}
 .pay li::before{content:counter(p);grid-row:span 2;width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft);font-weight:700}
-.pay li:first-child::before{background:var(--ink);color:var(--lime)}.pay b{font-weight:600}.pay span{color:var(--dim)}
+.pay li:first-child::before{background:var(--ink);color:var(--lime)}.pay b{font-weight:600}.pay li>span{color:var(--dim)}.pay b i{font-style:normal;font-size:.8rem;margin-left:.4rem;padding:.1rem .55rem;border-radius:99px;background:var(--sky-soft);white-space:nowrap}
 .methods{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--dim);font-size:.9rem}.methods i{display:inline-flex;align-items:center;min-height:2rem;font-style:normal;font-weight:600;color:var(--ink);padding:.3rem .8rem;border-radius:99px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.25rem}
 .filters button{min-height:2.75rem;padding:.3rem 1.1rem;border-radius:99px;font-weight:500;box-shadow:inset 0 0 0 1px #10101126;transition:background .2s,color .2s}
@@ -406,3 +406,4 @@ html.intro{overflow:hidden}
 .reel-list{max-height:34rem;overflow-y:auto;scrollbar-width:thin}
 @media(max-width:899px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem}.filters button{flex:none}.reel-list{max-height:none;overflow-y:visible}}
 .methods .logo img{height:18px;width:auto;display:block}
+.receipt li small{display:block;color:var(--dim);font-size:.82rem;margin-top:.1rem}
