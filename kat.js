@@ -10,8 +10,8 @@ const T = {
   story:["Our story ads: a small real moment, shot like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
   product:["Product ads show the thing itself, up close and good enough to want. Here's one.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। यो रह्यो एउटा।"],
   motion:["Motion graphics, built in code. These are running live, right here.","कोडमा बनेका मोसन ग्राफिक्स। यी यहीँ लाइभ चलिरहेका छन्।"],
-  price:["Simple prices, and the script is always included.","सजिलो मूल्य, स्क्रिप्ट सधैं समावेश।"],
-  time:["A 30-second ad takes 3 days once work starts. Longer ads take more time, and we tell you how much before you say yes.","काम सुरु भएपछि ३० सेकेन्डको विज्ञापनलाई ३ दिन लाग्छ। लामो विज्ञापनलाई बढी समय लाग्छ, कति लाग्छ पहिल्यै भन्छौं।"],
+  price:["Three packages, from Rs. 2,000. You get the exact price before we start, and it doesn't change after.","तीन प्याकेज, रु. २,००० देखि। सुरु गर्नुअघि ठ्याक्कै मूल्य भन्छौं, त्यसपछि बदलिँदैन।"],
+  time:["Your first preview comes within 48 hours of the 50% advance. Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, हो भन्नुअघि नै भन्छौं।"],
   ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","गर्छौं, दृश्यहरू एआईले बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं एडिट गर्छौं।"],
   film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।"],
   change:["You see a preview before the final file. Two rounds of small changes are included.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।"],
@@ -22,7 +22,7 @@ const T = {
   lost:["I'm not sure about that one yet. I can show our ads, tell you prices, or write a free script. Or ask the team on WhatsApp.","यो कुरा मलाई थाहा भएन। म विज्ञापन देखाउन, मूल्य बताउन, वा निःशुल्क स्क्रिप्ट लेख्न सक्छु। वा टिमलाई ह्वाट्सएपमा सोध्नुहोस्।"],
   sell:["Let's write your ad. What do you sell, and where?","तपाईंको विज्ञापन लेखौं। के बेच्नुहुन्छ, कहाँ?"],
   like:a => [`Good pick: "${a.title[0]}". Tell me about your business and I'll write you one like it. What do you sell, and where?`,`राम्रो रोजाइ: "${a.title[1]}"। तपाईंको व्यवसायबारे भन्नुहोस्, म यस्तै एउटा लेखिदिन्छु। के बेच्नुहुन्छ, कहाँ?`],
-  monthly:["Monthly plans open soon. Leave your business name and WhatsApp and you get the first slots.","मासिक प्लान छिट्टै खुल्दैछ। व्यवसायको नाम र ह्वाट्सएप नम्बर छोड्नुहोस्, पहिलो पालो तपाईंको।"],
+  monthly:["Yes: 4 Premium videos every month for Rs. 18,000 instead of Rs. 24,000, a fresh ad every week. Leave your business name and WhatsApp and the team sets it up.","छ: हरेक महिना ४ प्रिमियम भिडियो, रु. २४,००० को सट्टा रु. १८,०००, हरेक हप्ता नयाँ विज्ञापन। व्यवसायको नाम र ह्वाट्सएप छोड्नुहोस्, टिमले मिलाइदिन्छ।"],
   who:["Nice. Who buys from you most?","राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?"],
   edge:["Why should they pick you and not the shop next door?","छेउको पसल छाडेर तपाईंकहाँ किन आउने?"],
   act:["Last one: after the ad, what should people do?","अन्तिम प्रश्न: विज्ञापन हेरेपछि मान्छेले के गरून्?"],
@@ -34,7 +34,7 @@ const T = {
   oops:["I couldn't send that. Check your connection, or message us on WhatsApp.","पठाउन सकिनँ। इन्टरनेट जाँच्नुहोस्, वा ह्वाट्सएपमा म्यासेज गर्नुहोस्।"],
   badPhone:["Type a WhatsApp number (like 98XXXXXXXX) or an email.","ह्वाट्सएप नम्बर (जस्तै ९८XXXXXXXX) वा इमेल लेख्नुहोस्।"],
   needName:["Type your business name.","व्यवसायको नाम लेख्नुहोस्।"],
-  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me the demo","मलाई डेमो पठाउनुहोस्"], prebook:["Pre-book","प्रि-बुक गर्नुहोस्"],
+  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me the demo","मलाई डेमो पठाउनुहोस्"], prebook:["Set up monthly","मासिक सुरु गर्नुहोस्"],
   wa:["WhatsApp us","ह्वाट्सएप गर्नुहोस्"], copy:["Copy script","स्क्रिप्ट कपी"], copied:["Copied","कपी भयो"],
   frames:["Storyboard","स्टोरीबोर्ड"], idea:["Idea","आइडिया"], go:["Send","पठाउनुहोस्"],
   // what the input box suggests, one after another
@@ -179,9 +179,10 @@ const CARDS = {
   work:() => grid(ADS.map(adCard)), story:() => grid(ADS.filter(a => a.kind === 'story').map(adCard)), product:() => grid(ADS.filter(a => a.kind === 'product').map(adCard), 'one'),
   motion:() => { const g = el('div','motions'); MOTION.forEach(m => g.append(motionCard(m))); return g; },
   price:() => { const ul = el('ul','prices');
-    [[['Single ad','एउटा विज्ञापन'],['from Rs. 2,000','रु. २,००० देखि'],['One ad up to 40 seconds: script, scenes, voice, captions and music. Two rounds of changes.','४० सेकेन्डसम्मको एउटा विज्ञापन: स्क्रिप्ट, दृश्य, आवाज, क्याप्सन र संगीत। दुई पटक परिवर्तन।']],
-     [['Launch pack','लन्च प्याक'],['3 ads','३ विज्ञापन'],['Three ads from one idea, made to post over a month. A better price per ad.','एउटै आइडियाबाट तीनवटा विज्ञापन, एक महिनाभर पोस्ट गर्न। प्रति विज्ञापन सस्तो।'],1],
-     [['Monthly','मासिक'],['Coming soon','छिट्टै आउँदै'],['Fresh ads every month. Pre-book now for the first slots.','हरेक महिना नयाँ विज्ञापन। पहिलो पालोका लागि अहिले नै प्रि-बुक।']]]
+    [[['Basic','बेसिक'],['from Rs. 2,000','रु. २,००० देखि'],['Up to 6 scenes and 30 seconds, captions, music and sound.','६ दृश्य र ३० सेकेन्डसम्म, क्याप्सन, संगीत र साउन्ड।']],
+     [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['Up to 10 scenes and 45 seconds, plus voiceover, animated captions and your logo at the end.','१० दृश्य र ४५ सेकेन्डसम्म, साथमा आवाज, एनिमेटेड क्याप्सन र अन्त्यमा तपाईंको लोगो।'],1],
+     [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['Up to 16 scenes and 1 min 15 s, full script, the same character throughout and your real product.','१६ दृश्य र १ मिनेट १५ सेकेन्डसम्म, पूरा स्क्रिप्ट, सधैं उही पात्र र तपाईंको साँचो प्रडक्ट।']],
+     [['Monthly','मासिक'],['Rs. 18,000/mo','रु. १८,०००/महिना'],['4 Premium videos every month, a fresh ad every week.','हरेक महिना ४ प्रिमियम भिडियो, हरेक हप्ता नयाँ विज्ञापन।']]]
      .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', a[L]), el('p','', p[L])); ul.append(li); });
     return ul; },
   contact:() => { const ul = el('ul','contacts');

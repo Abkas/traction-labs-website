@@ -52,7 +52,7 @@ about = hero('About', 'We make ads for businesses that never had one.',
   'Traction Labs is a small video ad studio in Kathmandu. We write and make short vertical ads for Nepali businesses: shops, cafés, rentals, brands. The kind of ads that get people to stop scrolling and walk in.') + \
 '''<section class="wrap stats">
 <div><b>10+</b><span>businesses in Nepal so far</span></div>
-<div><b>3 days</b><span>for a 30-second ad, once work starts</span></div>
+<div><b>48 hours</b><span>to your first preview, after the advance</span></div>
 <div><b>Rs. 2,000</b><span>is where a single ad starts</span></div>
 </section>''' + \
 split('What we do', '<p>Most small businesses here know they need video, but a shoot costs too much and takes too long. So we skip the shoot. We write the script, make the scenes with AI, and finish the ad by hand: voice, captions, music and the edit.</p>') + \
@@ -68,7 +68,7 @@ split('The facts', '''<dl class="facts">
 <dt>Based in</dt><dd>Kathmandu, Nepal</dd>
 <dt>Makes</dt><dd>Short vertical video ads, scripts and motion graphics</dd>
 <dt>Languages</dt><dd>Nepali and English</dd>
-<dt>Starts from</dt><dd>Rs. 2,000 for one ad up to 40 seconds</dd>
+<dt>Starts from</dt><dd>Rs. 2,000 for a Basic ad up to 30 seconds</dd>
 </dl><p class="more">Questions? See the <a href="contact.html">contact page</a>.</p>''') + END
 
 contact = hero('Contact', 'Talk to a person.', 'Kat on the home page answers most questions and writes your free script. For anything else, we\'re one message away.') + \
@@ -180,17 +180,18 @@ terms = f'''<div class="wrap narrow">
 
 <h2>Quotes and payment</h2>
 <ul>
-<li>Prices are in Nepali rupees. A single ad up to 40 seconds starts from Rs. 2,000; your quote gives the final price.</li>
+<li>Prices are in Nepali rupees. Packages start from Rs. 2,000 (Basic), Rs. 4,000 (Advanced) and Rs. 6,000 (Premium). Your quote gives the exact price, and it doesn\'t change once you agree to it.</li>
 <li>We start work after you pay 50% of the price.</li>
 <li>The other 50% is due before we send the final file.</li>
 <li>A quote is valid for {TODO("14 days")}.</li>
 </ul>
 
 <h2>Preview and changes</h2>
-<p>You get a watermarked preview before the final file. Two rounds of small changes are included: things like wording, captions, music, timing or swapping a scene. A new idea, a new script or a different ad after we've started counts as new work, and we'll quote it first.</p>
+<p>You get a watermarked preview before the final file. Two rounds of small changes are included: things like wording, captions, music or timing. New scenes, a new idea, a new script or a different ad after we've started counts as new work, and we'll quote it first.</p>
+<p>If you don't love your first preview, we remake it from scratch once, at no extra cost.</p>
 
 <h2>Timing</h2>
-<p>A 30-second ad takes about 3 days from when work starts. Longer ads take longer, and we'll tell you before you agree. The clock pauses while we wait for your answers, materials or payment.</p>
+<p>Your first preview comes within 48 hours of the 50% advance. Bigger ads can take longer, and we'll tell you before you agree. The clock pauses while we wait for your answers, materials or payment.</p>
 
 <h2>What you give us</h2>
 <p>You may send us your logo, photos, product details, music or other material. You confirm you have the right to use it, and you allow us to use it to make your ad. You're responsible for the claims your ad makes about your business, such as prices, offers and results.</p>

@@ -61,6 +61,7 @@ const MOODS = {
   walking:  {label:'Walking', note:'off to fetch the work you asked for', jumpEvery:0, turn:0, pose:{yaw:0.75}, cls:'walk', emote:'dust', ms:2400},
   locked:   {label:'Locked in', note:'late night focus: squint, no looking round', jumpEvery:0, turn:0, lid:0.38, speed:1.3, pose:{pitch:-0.1}, emote:'focus'},
   tired:    {label:'Tired', note:'morning: slow, eyes half shut', jumpEvery:0, turn:0.4, lid:0.55, speed:0.55, pose:{pitch:-0.14}},
+  flip:     {label:'Double tap', note:'a big spin jump', jumpEvery:0.6, jumpSpin:1, jumpHeight:42, jumpStretch:1.6, jumpSquashEase:'bouncy', emote:'spark', ms:1300},
   love:     {label:'Love', note:'you sent your number', jumpEvery:1.6, jumpSpin:0, jumpHeight:12, jumpSquashEase:'soft', speed:0.8, pose:{pitch:0.18}, emote:'heart', ms:3000},
   sleep:    {label:'Asleep', note:'nods, Zzz', state:'sleeping', jumpEvery:0, speed:0.6, emote:'zzz'},
 };
@@ -105,8 +106,10 @@ const CSS = `
 @keyframes k-twinkle{50%{scale:.4;rotate:45deg;opacity:.5}}
 @keyframes k-puff{0%{opacity:.9;scale:.3;translate:60% 0}100%{opacity:0;scale:1.2;translate:-80% -40%}}
 @keyframes k-steam{50%{translate:0 -.12em;opacity:.15}}
+.kat-bot{touch-action:manipulation;-webkit-user-select:none;user-select:none}.kat-bot.boing{animation:k-boing .7s cubic-bezier(.22,1,.36,1)}
+@keyframes k-boing{0%{scale:1}15%{scale:1.12 .88}45%{translate:0 -18%;scale:.94 1.06}75%{translate:0;scale:1.06 .94}100%{scale:1}}
 @keyframes k-walk{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -5%;rotate:5deg}}
-@media (prefers-reduced-motion:reduce){.kat-bot .ke *,.kat-bot.walk .kb{animation:none!important}.e-zzz b,.e-dust i{opacity:1}}`;
+@media (prefers-reduced-motion:reduce){.kat-bot .ke *,.kat-bot.walk .kb,.kat-bot.boing{animation:none!important}.e-zzz b,.e-dust i{opacity:1}}`;
 
 function period(d = new Date()) {
   const h = +new Intl.DateTimeFormat('en-GB', {hour:'numeric', hourCycle:'h23', timeZone:'Asia/Kathmandu'}).format(d);
@@ -157,7 +160,7 @@ window.makeKat = (el, opts = {}) => {
     // change outfit only while he's idle, so a scene or a one-off mood isn't cut short
     document.addEventListener('kat-shift', () => { if (!scene && !moodT) { hop(); draw(); } });
   }
-  return {
+  const api = {
     mood(m) {
       if (fixed) return;
       if (m === 'wave') { el.classList.remove('wave'); void el.offsetWidth; el.classList.add('wave'); hop(); setTimeout(() => el.classList.remove('wave'), 1400); return; }
@@ -171,6 +174,11 @@ window.makeKat = (el, opts = {}) => {
     scene(s, ms = 20000) { if (fixed) return; clearTimeout(sceneT); scene = SCENES[s] ? s : null; draw(); if (scene) sceneT = setTimeout(() => { scene = null; draw(); }, ms); },
     look() {}, // the library follows the pointer by itself
   };
+  // double tap (mouse or finger): Kat does a spin jump
+  let lastTap = 0;
+  el.addEventListener('pointerup', () => { const t = Date.now(); if (t - lastTap > 350) { lastTap = t; return; } lastTap = 0;
+    el.classList.remove('boing'); void el.offsetWidth; el.classList.add('boing'); setTimeout(() => el.classList.remove('boing'), 750); api.mood('flip'); });
+  return api;
 };
 // self-check (localhost only): the hours land in the right outfit
 if (['localhost','127.0.0.1'].includes(location.hostname)) [[0,'late'],[1,'night'],[4,'night'],[5,'morning'],[9,'morning'],[10,'day'],[16,'day'],[17,'evening'],[20,'evening'],[21,'late'],[23,'late']]

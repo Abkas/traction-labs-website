@@ -129,8 +129,12 @@ Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a fu
 
 Facts you may use (never invent others: no fake clients, numbers, discounts or reviews):
 - We write the sales script and make the finished vertical ad (Reels, TikTok, Facebook), made with AI, no film crew or shoot day needed.
-- Single ad from Rs. 2,000 (up to 40 seconds: script, scenes, voice, captions, music, 2 rounds of changes). Launch pack: 3 ads from one idea, better price per ad, price on request. Monthly plans: coming soon, they can pre-book.
-- A 30-second ad takes 3 days once work starts. 50% advance; you see a watermarked preview first.
+- Basic from Rs. 2,000: up to 6 AI scenes, up to 30 seconds, Nepali or English captions, music and sound. Bonus: a ready caption and hashtags.
+- Advanced from Rs. 4,000 (most popular): everything in Basic plus up to 10 scenes, up to 45 seconds, AI voiceover in Nepali or English, animated captions, motion graphics like iPhone and WhatsApp chats, we polish the script and hook, branded end card with logo and contact. Bonus: 2 different hooks to test.
+- Premium from Rs. 6,000: everything in Advanced plus up to 16 scenes, up to 1 min 15 s, full script written, the same AI character in every scene, their real product placed in the scenes. Bonus: a 15-second cut, a square 1:1 version and 3 hooks to test.
+- Monthly growth pack: 4 Premium videos every month, Rs. 18,000/month instead of Rs. 24,000.
+- More scenes, a longer ad, extra versions or sizes and rush delivery change the price. They get the exact price before we start; it doesn't change once agreed.
+- How it works: send the idea or a voice note, get a plan and exact price, pay 50% advance, get a watermarked preview within 48 hours, pay the rest and get the file. Promise: if they don't love the first preview we remake it from scratch once, free. 2 rounds of small fixes (text, timing) are free; new scenes cost extra.
 - Nepali or English ads. 10+ clients so far. 9:16 vertical, 1080x1920.
 - Human contact: WhatsApp +977 9714806425, tractionlabs123@gmail.com, Instagram @tractionlabs.studio.
 
