@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   at TEXT NOT NULL DEFAULT (datetime('now')),
-  name TEXT NOT NULL, phone TEXT NOT NULL, sell TEXT, who TEXT, edge TEXT, act TEXT,
+  name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT, sell TEXT, who TEXT, edge TEXT, act TEXT,
   lang TEXT, kind TEXT, liked TEXT, script TEXT
 );
 CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL);

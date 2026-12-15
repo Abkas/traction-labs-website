@@ -13,7 +13,7 @@ Plain static HTML/CSS/JS on a Cloudflare Worker (tractionlabs.tech, ./deploy.sh)
 Owners of small and local businesses in Nepal (car rentals, cafes, gyms, shops, clinics), usually on a phone, arriving from a DM, Reel or WhatsApp message. They want to know who Traction Labs is, what they would get, and how to talk to someone.
 
 ## Product Purpose
-Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, write the sales script and make the finished vertical ad (Reels, TikTok, Facebook). Not a full marketing team. The script is always included, never sold alone. Success = a lead from Kat (business name + WhatsApp) that the owner follows up.
+Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, write the sales script and make the finished vertical ad (Reels, TikTok, Facebook). Not a full marketing team. The script is always included, never sold alone. Success = a lead from Kat (WhatsApp number or email, business name optional) that the owner follows up.
 
 ## Positioning
 We write the script and make the whole ad, without a film crew or shoot day.
@@ -23,7 +23,7 @@ We write the script and make the whole ad, without a film crew or shoot day.
 - 50% advance, watermarked preview, 2 rounds of small changes free, rest paid before the final file.
 - Vertical 9:16, 1080x1920. Nepali or English.
 - Site must work in English and Nepali (switch).
-- Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get my free ad script". Kat asks what they sell + at most 3 questions, gives a script and a 3-frame storyboard (no free video), then asks business name + WhatsApp. The owner decides per lead whether to make a demo.
+- Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get my free ad script". Kat is a Claude chat (worker /api/chat, Opus 5.5, streams word by word, English or Nepali): asks what they sell + at most 3 questions, writes a free 25-35 s script (no free video), then asks for a WhatsApp number or email for the demo. Without an API key or past the daily cap, Kat falls back to the scripted router (formula script + 3-frame storyboard). The owner decides per lead whether to make a demo.
 - Kat's brain: Claude when the worker secret ANTHROPIC_API_KEY exists, else the guided builder in kat.js (formulas from the Tanmay Bhat PLAYBOOK).
 - WhatsApp +977 9714806425 stays small (footer, FAQ, and the fallback when a lead can't be saved).
 

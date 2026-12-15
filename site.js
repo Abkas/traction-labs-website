@@ -22,30 +22,25 @@ const MOTION = [
 
 // Nepali text by data-t key; English lives in the HTML.
 const NE = {
+  s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो पटक', s4b:'दोस्रो पटक', s4c:'पोस्ट गर्न तयार',
+  fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नु पर्दैन',
+  gAll:'सबै', gClient:'ग्राहकको काम', gStory:'कथा विज्ञापन', gProduct:'प्रडक्ट विज्ञापन', gMotion:'मोसन ग्राफिक्स', gScript:'स्क्रिप्ट', gSc:'नमुना स्क्रिप्ट · मम पसल',
+  gCta:'तपाईंको व्यवसायका लागि पनि चाहियो?', gCtaP:'क्याटले पहिले स्क्रिप्ट लेख्छ। निःशुल्क।', gCtaB:'मेरो निःशुल्क स्क्रिप्ट',
+  inclE:'समावेश', inclP:'स्क्रिप्ट, आवाज वा परिवर्तनको छुट्टै पैसा लाग्दैन।', rAd:'१ × भिडियो विज्ञापन', rT:'जम्मा', rTv:'रु. २,००० देखि',
+  i1v:'समावेश', i2v:'पर्दैन', i3v:'नेपाली वा अंग्रेजी', i7:'संगीत र साउन्ड', i4v:'रिल्स र टिकटकका लागि ९:१६', i5v:'३० सेकेन्डको ३ दिनमा', i6v:'२ पटक',
+  faqMore:'अरू केही? क्याटलाई सोध्नुहोस्',
   skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, तपाईंका लागि लेखेर र बनाएर।',
-  sub:'नमस्ते, म क्याट। जे पनि सोध्नुहोस्: हाम्रा विज्ञापन हेर्नुहोस्, मूल्य बुझ्नुहोस्, वा आफ्नो व्यवसायको निःशुल्क स्क्रिप्ट लिनुहोस्।',
+  hiA:'नमस्ते, म', hiK:'क्याट', sub:'के बेच्नुहुन्छ भन्नुहोस्। म तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छु।',
   nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू',
   howE:'कसरी काम गर्छ', howH:'एउटा म्यासेजदेखि तयार विज्ञापनसम्म।',
-  s1:'क्याटलाई भेट्नुहोस्। उसले विज्ञापन लेख्छ।', s1p:'हाम्रा विज्ञापन, मूल्य वा काम कसरी हुन्छ, जे पनि सोध्नुहोस्।',
-  s2:'के बेच्नुहुन्छ भन्नुहोस्।', s2p:'तीन छोटा प्रश्न: को किन्छ, तपाईं किन, अनि के गर्ने।',
-  s3:'निःशुल्क स्क्रिप्ट लिनुहोस्।', s3p:'पूरा विज्ञापन स्क्रिप्ट र ३ फ्रेमको स्टोरीबोर्ड। तपाईंकै हो।',
-  s4:'हामी साँच्चैको विज्ञापन बनाउँछौं।', s4p:'एआई दृश्य, आवाज, क्याप्सन र संगीत। खिच्नु पर्दैन, सुटिङ दिन पर्दैन।',
-  s5:'पहिले प्रिभ्यू, अनि अन्तिम फाइल।', s5p:'अन्तिम हुनुअघि प्रिभ्यू हेरेर परिवर्तन माग्न सक्नुहुन्छ।',
+  s1:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्।', s1p:'तीन छोटा प्रश्न: को किन्छ, तपाईं किन, अनि के गर्ने।',
+  s2:'निःशुल्क स्क्रिप्ट लिनुहोस्।', s2p:'पूरा विज्ञापन स्क्रिप्ट र ३ फ्रेमको स्टोरीबोर्ड। तपाईंकै हो।',
+  s3:'हामी साँच्चैको विज्ञापन बनाउँछौं।', s3p:'एआई दृश्य, आवाज, क्याप्सन र संगीत। खिच्नु पर्दैन, सुटिङ दिन पर्दैन।',
+  s4:'प्रिभ्यू, परिवर्तन, अन्तिम फाइल।', s4p:'पहिले प्रिभ्यू हेर्नुहुन्छ। दुई पटक परिवर्तन, अनि अन्तिम फाइल।',
   workE:'हाम्रा विज्ञापन', workH:'साँच्चैका विज्ञापन, टेम्प्लेट होइन।', workP:'हरेक विज्ञापन एउटै व्यवसायका लागि लेखिएको स्क्रिप्टबाट सुरु हुन्छ। आवाजसहित हेर्न जुनसुकै थिच्नुहोस्।',
-  b1:'फिल्मजस्तै लाग्ने कथा विज्ञापन।', b1p:'सानो, साँचो पल, एआईले बनाएको, छोटो फिल्मजस्तै काटिएको।',
-  b2:'साँच्चैका ग्राहकका लागि।', b2p:'यात्रा रेन्टल, ललितपुर।',
-  b3:'सामान, नजिकबाट।', b3p:'सामान आफैं, किन्न मन लाग्ने गरी।',
-  b4:'कोडमा बनेका मोसन ग्राफिक्स।', b4p:'चल्ने मूल्य, अफर र लोगो। यो यहीँ लाइभ चलिरहेको छ।',
-  b5:'हरेक विज्ञापनसँग स्क्रिप्ट।', b5p:'बनाउनुअघि विज्ञापनले के भन्छ, हामी लेख्छौं।',
   b5a:'नजिकबाट: ममको प्लेटबाट उठ्दो बाफ।', b5b:'"२००९ देखि उही स्वाद।"', b5c:'पसलको साइनबोर्ड, बाहिर पर्खिरहेका मान्छे।',
-  inclH:'विज्ञापनलाई चाहिने सबै, हामी गर्छौं।',
-  i1:'स्क्रिप्ट, तपाईंका लागि लेखिएको', i1p:'तपाईंको व्यवसाय बुझेर विज्ञापनले के भन्ने, हामी लेख्छौं।',
-  i2:'खिच्नु पर्दैन', i2p:'कोही क्यामेरा लिएर आउँदैन। पसल र सामानको फोटोले मद्दत गर्छ।',
-  i3:'नेपाली वा अंग्रेजी', i3p:'ग्राहकले बोल्ने भाषामा आवाज र क्याप्सन।',
-  i4:'फोनका लागि बनेको', i4p:'रिल्स, टिकटक र फेसबुकका लागि ठाडो ९:१६।',
-  i5:'३० सेकेन्डको विज्ञापन ३ दिनमा', i5p:'काम सुरु भएदेखि गनिन्छ। लामो विज्ञापनलाई बढी समय, पहिल्यै भन्छौं।',
-  i6:'दुई पटक परिवर्तन', i6p:'अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ।',
-  priceE:'मूल्य', priceH:'सजिलो मूल्य। स्क्रिप्ट सधैं समावेश।',
+  inclH:'विज्ञापनलाई चाहिने सबै, एउटै बिलमा।',
+  i1:'विज्ञापन स्क्रिप्ट, तपाईंका लागि लेखिएको', i2:'भिडियो खिच्ने', i3:'आवाज र क्याप्सन', i4:'साइज', i5:'तयार हुन', i6:'परिवर्तन', priceE:'मूल्य', priceH:'सजिलो मूल्य। स्क्रिप्ट सधैं समावेश।',
   p1:'एउटा विज्ञापन', p1a:'रु. २,००० देखि', p1p:'४० सेकेन्डसम्मको एउटा विज्ञापन: स्क्रिप्ट, दृश्य, आवाज, क्याप्सन र संगीत। दुई पटक परिवर्तन।', p1b:'निःशुल्क स्क्रिप्टबाट सुरु',
   p2:'लन्च प्याक', p2a:'३ विज्ञापन', p2p:'एउटै आइडियाबाट तीनवटा विज्ञापन। मूल्यका लागि टिमलाई सोध्नुहोस्।', p2b:'टिमलाई सोध्नुहोस्',
   p3:'मासिक', p3a:'छिट्टै आउँदै', p3p:'हरेक महिना नयाँ विज्ञापन। पहिलो पालोका लागि अहिले नै प्रि-बुक।', p3b:'प्रि-बुक गर्नुहोस्',
@@ -57,7 +52,11 @@ const NE = {
   q4:'स्क्रिप्ट साँच्चै निःशुल्क हो?', a4:'हो। क्याटले लेख्छ र त्यो तपाईंकै हो, विज्ञापन अर्डर नगरे पनि।',
   q5:'परिवर्तन माग्न मिल्छ?', a5:'अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।',
   q6:'तयार विज्ञापन कसको हुन्छ?', a6:'पैसा तिरेपछि तपाईंकै। जुनसुकै पेज वा एकाउन्टमा चलाउनुहोस्।',
-  endH:'तपाईंको विज्ञापन एउटा म्यासेजबाट सुरु हुन्छ।', endP:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्। स्क्रिप्ट निःशुल्क।', endB:'मेरो निःशुल्क स्क्रिप्ट',
+  fE:'अंकमा', fH:'सानो स्टुडियो, सिधा जवाफ।', fa1:'१०+', fa1l:'व्यवसायका लागि विज्ञापन बनाइसक्यौं',
+  fa2:'३ दिन', fa2l:'३० सेकेन्डको विज्ञापन, काम सुरु भएदेखि',
+  fa3:'रु. २,०००', fa3l:'बाट एउटा विज्ञापन सुरु हुन्छ',
+  fa4:'निःशुल्क', fa4l:'स्क्रिप्ट, विज्ञापन अर्डर नगरे पनि',
+  endH:'के बेच्नुहुन्छ?', endP:'यहाँ लेख्नुहोस्। क्याटले तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ।',
   fAbout:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।', f1:'विज्ञापन', f2:'कम्पनी', f3:'कानुनी', base2:'© २०२६ Traction Labs, काठमाडौं',
   askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा',
 };
@@ -78,7 +77,7 @@ const root = document.documentElement;
 // ---- Kat's body: ?kat=2 soft, ?kat=3 3D, else flat. Calls made before it loads are dropped (he starts idle). ----
 const KAT = {mood(){}, look(){}, scene(){}};
 { const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-  load('kat/vendor/bot.js?v=7ef5cff4').then(() => load('kat/kat-bot.js?v=a77de9f7')).then(() => { Object.assign(KAT, window.makeKat($('#kat'))); document.dispatchEvent(new Event('kat')); }).catch(() => {}); }
+  load('kat/vendor/bot.js?v=a9967d9f').then(() => load('kat/kat-bot.js?v=4ec12733')).then(() => { Object.assign(KAT, window.makeKat($('#kat'))); document.dispatchEvent(new Event('kat')); }).catch(() => {}); }
 // his eyes follow the pointer
 let raf = 0;
 addEventListener('pointermove', e => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = $('#kat').getBoundingClientRect();
@@ -100,10 +99,6 @@ const near = new IntersectionObserver(es => es.forEach(e => { const f = e.target
 function motionCard(m) { const li = el('div','mo'), fr = el('span','frame'), f = el('iframe'), a = el('a','', m.name[L]);
   f.loading = 'lazy'; f.title = m.name[0]; f.tabIndex = -1; f.dataset.src = `motion/${m.slug}/live.html`; near.observe(f);
   a.href = `motion/${m.slug}/out.mp4`; a.target = '_blank'; a.rel = 'noopener'; fr.append(f); li.append(fr, a); return li; }
-
-// ---- floating ads around Kat (decor, but tap to watch) ----
-ADS.forEach((a, i) => { const b = el('button','fl'), v = loop(a.id); b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden','true'); b.style.setProperty('--i', i);
-  b.append(v); b.onclick = () => play(a.id); $('#floats').append(b); watcher.observe(v); });
 
 // ---- player ----
 const player = $('#player'), film = $('#film');
@@ -129,33 +124,31 @@ function setLang() {
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
 
-// ---- below the chat: how it works (tabs walk on by themselves), the ads bento ----
-// each step: what Kat does in the demo card, and the bubbles [who, en, ne]
-const HOW = [
-  {mood:'wave', say:[['k',"Hi, I'm Kat.",'नमस्ते, म क्याट।'],['k','I write video ads for Nepali businesses. What would you like to see?','म नेपाली व्यवसायका लागि भिडियो विज्ञापन लेख्छु। के हेर्न चाहनुहुन्छ?']]},
-  {mood:'thinking', say:[['u','Momo shop in Patan','पाटनमा मम पसल'],['k','Nice. Who buys from you most?','राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?']]},
-  {mood:'happy', scene:'think', say:[['k',"Here's your script and storyboard. It's yours, free.",'यो रह्यो तपाईंको स्क्रिप्ट र स्टोरीबोर्ड। निःशुल्क, तपाईंकै हो।'],['s','0:00  Steam rising from a plate of momos','०:००  ममको प्लेटबाट उठ्दो बाफ']]},
-  {mood:'locked', scene:'film', say:[['k','On it. A 30-second ad takes 3 days once work starts.','काममा लागेँ। काम सुरु भएपछि ३० सेकेन्डको विज्ञापनलाई ३ दिन।']]},
-  {mood:'love', say:[['k','Your preview is ready. Want any changes?','तपाईंको प्रिभ्यू तयार छ। केही परिवर्तन चाहियो?'],['u','Perfect, send the final!','एकदम राम्रो, अन्तिम पठाउनुहोस्!']]},
-];
-{ const tabs = $$('.steps [role=tab]'), box = $('#bubbles'); let howKat = null, cur = 0;
-  const show = i => { cur = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-    box.textContent = ''; HOW[i].say.forEach(([w, en, ne], k) => { const b = el('p', 'bub ' + w, L ? ne : en); b.style.animationDelay = k * .5 + 's'; box.append(b); });
-    if (howKat) { howKat.mood('idle'); howKat.scene(HOW[i].scene || '', 60000); howKat.mood(HOW[i].mood); } };
-  tabs.forEach((t, i) => { t.onclick = () => show(i);
-    t.onkeydown = e => { const d = {ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1}[e.key]; if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); } };
-    t.querySelector('i').addEventListener('animationend', () => show((i + 1) % tabs.length)); }); // the bar under the open step fills, then the next one opens
-  document.addEventListener('kat', () => { howKat = window.makeKat($('#howKat')); show(cur); }, {once:true});
-  document.addEventListener('lang', () => show(cur));
-  show(0); }
-$$('[data-ads]').forEach(box => box.dataset.ads.split(' ').forEach(id => { const a = ADS.find(x => x.id === id); if (a) box.append(adCard(a)); }));
-$$('[data-motion]').forEach(box => box.append(motionCard(MOTION.find(m => m.slug === box.dataset.motion))));
-// buttons below that hand over to Kat: back up to the chat, he takes it from there
-$$('[data-kat]').forEach(b => b.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); window.katAsk?.(b.dataset.kat); });
-
-// "handled" list: one item open at a time, moves on every 4.5 s; tap or hover picks one
-{ const L = [...document.querySelectorAll('.incl-list li')], G = [...document.querySelectorAll('.incl-grid i')];
-  let n = 0, t; const pick = k => { n = k; L.forEach((li, i) => li.classList.toggle('on', i === k)); G.forEach((g, i) => g.classList.toggle('on', i === k));
-    clearTimeout(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setTimeout(() => pick((n + 1) % L.length), 4500); };
-  L.forEach((li, i) => { li.addEventListener('click', () => pick(i)); li.addEventListener('mouseenter', () => pick(i)); });
-  if (L.length) pick(0); }
+// ---- below the chat: the ads gallery with type filters, the how-it-works clip, the end box ----
+{ const g = $('#gallery'), first = g.firstElementChild, put = (node, k, all) => { node.dataset.k = k; if (all) node.dataset.all = ''; g.insertBefore(node, first); };
+  ADS.forEach(a => put(adCard(a), a.kind + (a.tag[0] === 'Client' ? ' client' : ''), true));
+  MOTION.forEach((m, i) => put(motionCard(m), 'motion', i < 2));   // all six only under Motion: each one is a live page
+  const show = f => { $$('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    [...g.children].forEach(n => n.hidden = f === 'all' ? !('all' in n.dataset) : !n.dataset.k.split(' ').includes(f));
+    [...g.children].filter(n => !n.hidden).forEach((n, i) => n.style.setProperty('--i', Math.min(i, 8))); };
+  $$('.filters button').forEach(b => b.onclick = () => show(b.dataset.f)); show('all'); }
+// ---- scroll motion: blocks rise in as they reach the screen, numbers count up, the 4 steps play in turn ----
+{ const DEV = '०१२३४५६७८९', toA = t => t.replace(/[०-९]/g, d => DEV.indexOf(d));
+  const count = node => { const fin = node.textContent, ne = /[०-९]/.test(fin), m = toA(fin).match(/\d[\d,]*/); if (!m) return;
+    const n = +m[0].replace(/,/g, ''), t0 = performance.now(); let last = null;
+    const tick = now => { if (last !== null && node.textContent !== last) return; // language switched mid-count: leave the new text
+      const k = Math.min(1, (now - t0) / 1400), v = Math.round(n * (1 - (1 - k) ** 3)).toLocaleString('en-IN');
+      last = node.textContent = k < 1 ? fin.replace(/[\d०-९][\d०-९,]*/, ne ? v.replace(/\d/g, d => DEV[d]) : v) : fin; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  const steps = ['t1','t2','t3','t4'].map(c => $('.how-bento .' + c)); let si = -1, timer;
+  const play = () => { steps.forEach(s => s.classList.remove('on')); si = (si + 1) % 4; void steps[si].offsetWidth; steps[si].classList.add('on'); };
+  const rv = new IntersectionObserver(es => es.forEach(e => { const n = e.target;
+    if (n.classList.contains('how-bento')) { clearInterval(timer); if (e.isIntersecting) { n.classList.add('in'); if (si < 0) play(); timer = setInterval(play, 3200); } return; }
+    if (!e.isIntersecting) return; n.classList.add('in'); rv.unobserve(n); n.querySelectorAll('[data-count]').forEach(count); }), {threshold:.2});
+  if (!calm) $$('.below h2, .below .lede, .strip, .strip-note, .how-bento, .filters, .gallery, .incl-wrap, .plans, .faq-grid, .end .wrap').forEach(n => { n.classList.add('rv'); rv.observe(n); });
+  $$('.strip dt, .r-total b').forEach(n => n.dataset.count = ''); }
+$$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); watcher.observe(v); });
+$$('[data-focus]').forEach(b => b.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('#askIn').focus({preventScroll:true}); });
+document.addEventListener('kat', () => window.makeKat($('#endKat')).mood('wave'), {once:true});
+// buttons below that hand over to Kat
+$$('[data-kat]').forEach(b => b.onclick = () => window.katAsk?.(b.dataset.kat)); // katAsk scrolls to the chat box itself

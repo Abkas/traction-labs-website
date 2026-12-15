@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 rm -rf .wrangler/site
 mkdir -p .wrangler/site
 cp -r index.html about.html contact.html privacy.html terms.html style.css site.js kat.js media clips work .wrangler/site/
-# Kat = bot-avatars cloud (kat-bot.js + vendor/bot.js); the test pages in kat/ stay private
-rm -rf .wrangler/site/kat && mkdir -p .wrangler/site/kat/vendor && cp kat/kat-bot.js .wrangler/site/kat/ && cp kat/vendor/bot.js kat/vendor/LICENSE-bot-avatars .wrangler/site/kat/vendor/
+# Kat = bot-avatars cloud (kat-bot.js + vendor/bot.js) + thinking orb (vendor/orb.js); the test pages in kat/ stay private
+rm -rf .wrangler/site/kat && mkdir -p .wrangler/site/kat/vendor && cp kat/kat-bot.js .wrangler/site/kat/ && cp kat/vendor/bot.js kat/vendor/LICENSE-bot-avatars kat/vendor/orb.js kat/vendor/LICENSE-thinking-orbs .wrangler/site/kat/vendor/
 # motion pieces: only what the page loads, not their source or render logs
 for d in motion/*/; do
   [ -f "$d/live.html" ] || continue

@@ -10,7 +10,7 @@ const INK = '#1A1A1C', LIME = '#C8FF3D', CLAY = '#E07A4F', NIGHT = '#3B3F8F', PJ
 // time of day (Asia/Kathmandu). Each time has a pool of `looks`; he wears a random one per visit (user 2026-12-15:
 // "randomize it and use all of them", not headphones every time). `rest` = the mood he falls back to.
 // Library pieces: hat beanie/beret/party/crown, glasses round/square/shades, headphones, bowTie (one accessoryColor).
-// Ours, drawn on top: muffler (its own colour, so it can differ from the hat).
+// Ours, built into the library (kat/vendor/build/muffler_patch.py): muffler, its own colour, so it can differ from the hat.
 const OUTFITS = {
   morning: {label:'Morning, 5–10', note:'just woke up: droopy eyes, coffee', rest:'tired', emote:'coffee', looks:[
     {note:'lime beanie', hat:'beanie', accessoryColor:LIME},
@@ -97,9 +97,7 @@ const CSS = `
 .e-pillow{position:absolute;left:6%;right:6%;bottom:12%;height:30%;border-radius:45%;background:#F4F4F0;box-shadow:inset 0 -.4em .6em #0000000f;z-index:-1}
 .kat-bot.bed .ke{z-index:2}.kat-bot.bed .kb{z-index:auto}
 .e-blanket{position:absolute;left:8%;right:8%;bottom:4%;height:26%;border-radius:18% 18% 26% 26%/40% 40% 30% 30%;background:repeating-linear-gradient(90deg,${PJ} 0 9%,#B7B9F2 9% 18%);box-shadow:0 -.08em 0 #ffffff80 inset}
-.kat-bot.walk .kb,.kat-bot.walk .kw{animation:k-walk .5s ease-in-out infinite}
-.kat-bot .kw{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .2s}.kat-bot.jumping .kw{opacity:0}
-.w-muffler{position:absolute;width:76%;left:12%;top:58%;overflow:visible}
+.kat-bot.walk .kb{animation:k-walk .5s ease-in-out infinite}
 @keyframes k-up{0%{opacity:0;translate:0 .3em}30%{opacity:1}100%{opacity:0;translate:.25em -.6em}}
 @keyframes k-pop{from{scale:.2;opacity:0}}@keyframes k-tilt{50%{rotate:12deg}}
 @keyframes k-blink{50%{opacity:.25}}@keyframes k-throb{50%{opacity:.35;scale:1.06}}
@@ -108,7 +106,7 @@ const CSS = `
 @keyframes k-puff{0%{opacity:.9;scale:.3;translate:60% 0}100%{opacity:0;scale:1.2;translate:-80% -40%}}
 @keyframes k-steam{50%{translate:0 -.12em;opacity:.15}}
 @keyframes k-walk{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -5%;rotate:5deg}}
-@media (prefers-reduced-motion:reduce){.kat-bot .ke *,.kat-bot.walk .kb,.kat-bot.walk .kw{animation:none!important}.e-zzz b,.e-dust i{opacity:1}}`;
+@media (prefers-reduced-motion:reduce){.kat-bot .ke *,.kat-bot.walk .kb{animation:none!important}.e-zzz b,.e-dust i{opacity:1}}`;
 
 function period(d = new Date()) {
   const h = +new Intl.DateTimeFormat('en-GB', {hour:'numeric', hourCycle:'h23', timeZone:'Asia/Kathmandu'}).format(d);
@@ -124,11 +122,6 @@ const pickLook = (o, i) => o?.looks ? o.looks[(i ?? Math.floor(ROLL * 997) + shi
 // `look` = a fixed index into the pools (the preview page); otherwise the roll picks
 const lookFor = (time, scene, mood, look) => ({...BODY, ...NONE, ...strip(pickLook(OUTFITS[time], look)), ...strip(pickLook(SCENES[scene])), ...strip(MOODS[mood])});
 
-// our own muffler: a band round his lower half and a tail with fringe, in its own colour
-const MUFFLER = c => `<svg class="w-muffler" viewBox="0 0 100 40"><path d="M14 10c22 9 50 9 72 0l2 12c-25 10-51 10-76 0z" fill="${c}"/><path d="M14 10c22 9 50 9 72 0" stroke="#0000001f" stroke-width="1.4" fill="none"/>`
-  + `<path d="M24 20c9 3 7 6 9 13l-10 2c-1-6-2-10-7-13z" fill="${c}"/><path d="M19 34l1 4M23 33l1 4.5M27 33l1 4M31 32.5l1 4" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`
-  + `<path d="M30 17.5v8M42 19.5v8M54 19.6v8M66 18.8v8M78 16v8" stroke="#ffffff38" stroke-width="3"/></svg>`;
-
 window.katLooks = {OUTFITS, SCENES, MOODS, lookFor, period};
 
 // opts (for kat/outfits.html): {time, scene, mood} held fixed
@@ -138,12 +131,12 @@ window.makeKat = (el, opts = {}) => {
   let time = opts.time || (OUTFITS[q.get('time')] ? q.get('time') : period()), scene = opts.scene || null, mood = opts.mood || null;
   let sceneT, moodT, wakeT, awakeTill = 0;
   el.textContent = ''; el.classList.add('bot', 'kat-bot');
-  const kb = document.createElement('div'), ke = document.createElement('div'), kw = document.createElement('div');
-  kb.className = 'kb'; ke.className = 'ke'; kw.className = 'kw'; ke.setAttribute('aria-hidden', 'true'); kw.setAttribute('aria-hidden', 'true'); el.append(kb, kw, ke);
+  const kb = document.createElement('div'), ke = document.createElement('div');
+  kb.className = 'kb'; ke.className = 'ke'; ke.setAttribute('aria-hidden', 'true'); el.append(kb, ke);
   // what he does when nothing is going on; at night a tap keeps him groggy-awake for 20 s
   const rest = () => time === 'night' && Date.now() < awakeTill ? 'tired' : OUTFITS[time].rest || 'idle';
   const now = () => mood || rest();
-  let shown = '', worn = '', set;
+  let shown = '', set;
   const draw = () => {
     const m = now(), o = MOODS[m] || {};
     // a one-off mood beats the scene, the scene beats the time-of-day extra (coffee, bed), that beats the mood's own
@@ -151,11 +144,7 @@ window.makeKat = (el, opts = {}) => {
     const html = EMOTES[em] || '';
     if (html !== shown) { ke.innerHTML = html; shown = html; }
     el.classList.toggle('walk', o.cls === 'walk'); el.classList.toggle('bed', em === 'bed');
-    // shortcut: our muffler is drawn over the canvas and can't follow his jumps, so it hides while he jumps
-    el.classList.toggle('jumping', !!o.jumpEvery);
-    const look = lookFor(time, scene, m, opts.look), w = look.muffler ? MUFFLER(look.muffler) : '';
-    if (w !== worn) { kw.innerHTML = w; worn = w; }
-    set(look);
+    set(lookFor(time, scene, m, opts.look));
   };
   set = mountBot(kb, {...lookFor(time, scene, now(), opts.look), size:'100%', 'aria-hidden':'true'});
   draw();

@@ -30,27 +30,30 @@ const T = {
   busy:["Writing your script…","तपाईंको स्क्रिप्ट लेख्दैछु…"],
   done:["Here's your script and storyboard. It's yours, free.","यो रह्यो तपाईंको स्क्रिप्ट र स्टोरीबोर्ड। निःशुल्क, तपाईंकै हो।"],
   ask:["Want to see it as a real video? Leave your business name and WhatsApp. The team looks at your business and sends you a demo and a price.","यसलाई साँच्चैको भिडियोमा हेर्न चाहनुहुन्छ? व्यवसायको नाम र ह्वाट्सएप छोड्नुहोस्। टिमले तपाईंको व्यवसाय हेरेर डेमो र मूल्य पठाउँछ।"],
-  thanks:["Got it! We'll message you on WhatsApp within a day.","पाएँ! एक दिनभित्र ह्वाट्सएपमा म्यासेज गर्छौं।"],
+  thanks:["Got it! The team will message you within a day.","पाएँ! टिमले एक दिनभित्र सम्पर्क गर्छ।"],
   oops:["I couldn't send that. Check your connection, or message us on WhatsApp.","पठाउन सकिनँ। इन्टरनेट जाँच्नुहोस्, वा ह्वाट्सएपमा म्यासेज गर्नुहोस्।"],
-  badPhone:["That number looks short. Type your WhatsApp number, like 98XXXXXXXX.","नम्बर छोटो देखियो। ह्वाट्सएप नम्बर लेख्नुहोस्, जस्तै ९८XXXXXXXX।"],
+  badPhone:["Type a WhatsApp number (like 98XXXXXXXX) or an email.","ह्वाट्सएप नम्बर (जस्तै ९८XXXXXXXX) वा इमेल लेख्नुहोस्।"],
   needName:["Type your business name.","व्यवसायको नाम लेख्नुहोस्।"],
-  name:["Business name","व्यवसायको नाम"], phone:["WhatsApp number","ह्वाट्सएप नम्बर"], send:["Send me the demo","मलाई डेमो पठाउनुहोस्"], prebook:["Pre-book","प्रि-बुक गर्नुहोस्"],
+  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me the demo","मलाई डेमो पठाउनुहोस्"], prebook:["Pre-book","प्रि-बुक गर्नुहोस्"],
   wa:["WhatsApp us","ह्वाट्सएप गर्नुहोस्"], copy:["Copy script","स्क्रिप्ट कपी"], copied:["Copied","कपी भयो"],
   frames:["Storyboard","स्टोरीबोर्ड"], idea:["Idea","आइडिया"], go:["Send","पठाउनुहोस्"],
   // what the input box suggests, one after another
-  ph:[["Ask Kat anything…","क्याटलाई जे पनि सोध्नुहोस्…"],["Show me your cinematic ads","सिनेमाटिक विज्ञापन देखाउनुहोस्"],["How much is one ad?","एउटा विज्ञापनको कति?"],["I sell momos in Patan","म पाटनमा मम बेच्छु"]],
-  sellPh:["e.g. Momo shop in Patan","जस्तै: पाटनमा मम पसल"], answerPh:["Or type your own answer…","वा आफ्नै उत्तर लेख्नुहोस्…"],
-  samples:[["Momo shop in Patan","पाटनमा मम पसल"],["Gym in Baneshwor","बानेश्वरमा जिम"],["Thrift clothing store","पुराना लुगाको पसल"],["Bakery in Bhaktapur","भक्तपुरमा बेकरी"],["Car rental in Lalitpur","ललितपुरमा कार रेन्टल"],["Tea shop near Ratna Park","रत्नपार्क नजिक चिया पसल"]],
+  ph:[["What do you sell? e.g. momo shop in Patan","के बेच्नुहुन्छ? जस्तै: पाटनमा मम पसल"],["I run a café in Jhamsikhel","म झम्सिखेलमा क्याफे चलाउँछु"],["I have a clothing shop in Durbarmarg","मेरो दरबारमार्गमा कपडा पसल छ"],["Or ask: how much is one ad?","वा सोध्नुहोस्: एउटा विज्ञापनको कति पर्छ?"]],
+  sellPh:["e.g. Momo shop in Patan","जस्तै: पाटनमा मम पसल"], wherePh:["e.g. Himalaya Momo, Patan","जस्तै: हिमालय मम, पाटन"],
+  where:["Nice. What's it called, and where is it?","राम्रो। नाम के हो, अनि कहाँ छ?"], bizH:["What's your business?","तपाईंको व्यवसाय के हो?"], orAsk:["Or ask Kat","वा क्याटलाई सोध्नुहोस्"], endPh:["e.g. Bakery in Bhaktapur","जस्तै: भक्तपुरमा बेकरी"], answerPh:["Or type your own answer…","वा आफ्नै उत्तर लेख्नुहोस्…"],
 };
+// business types: the first thing a visitor can tap, since the free script is the point of the page
+const BIZ = [["Restaurant","रेस्टुरेन्ट"],["Clothing shop","कपडा पसल"],["Car rental","गाडी भाडा"],["Gym or salon","जिम वा सैलुन"],["Hotel","होटल"],["Product brand","प्रडक्ट ब्रान्ड"]];
 // chips: [intent, en, ne]
-const MENU = [['work','Show your work','काम देखाउनुहोस्'],['story','Cinematic ads','सिनेमाटिक विज्ञापन'],['price','Prices','मूल्य'],['script','Free ad script','निःशुल्क स्क्रिप्ट']];
+const MENU = [['script'],['work'],['price'],['film']];
 const MORE = {work:['story','product','motion','script'], story:['product','motion','price','script'], product:['story','motion','price','script'], motion:['work','price','script'],
   price:['script','monthly','time','contact'], time:['price','script','contact'], ai:['work','film','price'], film:['ai','work','script'], change:['price','time','script'],
   lang:['work','price','script'], about:['work','price','contact'], contact:['work','price','script'], free:['script','price'], lost:['work','price','script','contact'],
   hi:['work','story','price','script'], sent:['work','story','contact']};
-const LABEL = {work:['All ads','सबै विज्ञापन'], story:['Cinematic ads','सिनेमाटिक विज्ञापन'], product:['Product ads','प्रडक्ट विज्ञापन'], motion:['Motion graphics','मोसन ग्राफिक्स'],
-  price:['Prices','मूल्य'], script:['Free ad script','निःशुल्क स्क्रिप्ट'], monthly:['Monthly plan','मासिक प्लान'], time:['How long does it take?','कति दिन लाग्छ?'],
-  contact:['Talk to the team','टिमसँग कुरा'], film:['Do I need to be filmed?','भिडियो खिच्नुपर्छ?'], ai:['Do you use AI?','एआई प्रयोग गर्नुहुन्छ?'], another:['Another idea','अर्को आइडिया'], copy:['Copy script','स्क्रिप्ट कपी']};
+const LABEL = {work:['Show me your ads','तपाईंका विज्ञापन देखाउनुहोस्'], story:['Show the film-style ads','फिल्मजस्ता विज्ञापन देखाउनुहोस्'], product:['Show a product ad','प्रडक्ट विज्ञापन देखाउनुहोस्'], motion:['Show motion graphics','मोसन ग्राफिक्स देखाउनुहोस्'],
+  price:['What does one ad cost?','एउटा विज्ञापनको कति पर्छ?'], script:['Write a free ad for my business','मेरो व्यवसायको निःशुल्क विज्ञापन लेखिदिनुहोस्'], monthly:['Do you have monthly plans?','मासिक प्लान छ?'], time:['How fast is it ready?','कति दिनमा तयार हुन्छ?'],
+  contact:['Talk to a person','मान्छेसँग कुरा गर्छु'], film:['Do I need to be filmed?','मलाई खिच्नुपर्छ?'], ai:['Is it made with AI?','एआईले बनाउनुहुन्छ?'], another:['Write another idea','अर्को आइडिया लेख्नुहोस्'], copy:['Copy script','स्क्रिप्ट कपी']};
+const CHIP_ICON = {script:'pen', work:'play', story:'play', product:'play', motion:'play', price:'tag', monthly:'tag', time:'clock', contact:'chat', film:'chat', ai:'chat'};
 const WHO = [['young','Students and young people','विद्यार्थी र युवा'],['family','Families','परिवार'],['office','Office workers','अफिस जाने मान्छे'],['tourist','Tourists and visitors','पर्यटक र पाहुना'],['all','Everyone nearby','वरपरका सबै']];
 const EDGE = [['cheap','Cheaper','सस्तो'],['fast','Faster','छिटो'],['good','Better quality','राम्रो गुणस्तर'],['near','Closest','सबैभन्दा नजिक'],['only','Only one like it','यस्तो अरू छैन']];
 const ACT = [['visit','Visit us','पसलमा आउन'],['msg','Message us','म्यासेज गर्न'],['call','Call us','फोन गर्न'],['order','Order online','अनलाइन अर्डर गर्न']];
@@ -141,7 +144,35 @@ const save = () => store.set('tl_kat2', JSON.stringify(S));
 const tx = k => T[k][L];
 const FLOW = ['sell','who','edge','act'];
 const chatting = () => document.body.classList.toggle('chatting', S.log.length > 0);
-const scroll = () => requestAnimationFrame(() => scrollTo({top:document.body.scrollHeight, behavior: calm ? 'auto' : 'smooth'}));
+// the chat is one screen tall and its thread scrolls inside it; bring the chat into view, then the thread to its end
+const stick = () => { if (log.scrollHeight - log.scrollTop - log.clientHeight < 160) log.scrollTop = log.scrollHeight; };
+const scroll = () => requestAnimationFrame(() => { const st = $('#stage'); if (Math.abs(st.getBoundingClientRect().top) > 40) st.scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+  log.scrollTo({top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth'}); });
+
+// ---- while Kat thinks: a thinking orb (thinking-orbs, libraries.dev) and Claude-style words; then his reply types out word by word ----
+const VERBS = [['Discombobulating','Articulating','Brainstorming','Scheming','Percolating','Storyboarding','Chiya-brewing','Momo-folding','Plot-twisting','Punchlining','Clapperboarding','Daydreaming','Noodling','Riffing'],
+  ['सोच्दैछु','दिमाग खियाउँदै','कथा बुन्दै','चिया पकाउँदै','मम बटार्दै','ट्विस्ट खोज्दै','जोक मिलाउँदै','स्टोरीबोर्ड कोर्दै','मसला मिलाउँदै','आइडिया पकाउँदै']];
+let orbJs; const orbReady = () => orbJs ??= new Promise((ok, no) => { const s = el('script'); s.src = 'kat/vendor/orb.js?v=85ee75b0'; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => {});
+function thinker() { const li = el('li','typing thinking'), orb = el('span','orb'), w = el('span','verb'), vs = VERBS[L]; let i = Math.floor(Math.random() * vs.length);
+  const show = () => { w.textContent = vs[i] + '…'; w.style.animation = 'none'; void w.offsetWidth; w.style.animation = ''; }; show();
+  li.append(orb, w); log.append(li); chatting(); scroll();
+  orbReady().then(() => li.isConnected && window.mountOrb?.(orb, {state:'composing', size:20, theme:'light', color:'#1E9BD7', paused:calm}));
+  const t = setInterval(() => { i = (i + 1) % vs.length; show(); }, 2200);
+  return () => { clearInterval(t); window.mountOrb?.(orb, null); li.remove(); }; }
+// one line of a reply: **bold**, and script beats "0-2s | shot | line" as a row
+const fmtLine = t => { if (/^\s*\d+\s*[-–]\s*\d+\s*s\s*\|/.test(t)) { const p = el('p','ln beat'); t.split('|').slice(0, 3).forEach((x, i) => p.append(el('span', ['bt','bs','bq'][i], x.trim()))); return p; }
+  const p = el('p','ln'); t.split(/\*\*(.+?)\*\*/).forEach((x, i) => p.append(i % 2 ? el('b','', x) : x)); return p; };
+const fmt = (box, text) => { box.replaceChildren(...text.split('\n').map(l => l.trim() ? fmtLine(l) : el('i','gap'))); return box; };
+// types text into box a word at a time (faster when far behind); each finished line gets its formatting
+function typeOut(box) { let q = '', line = null, cur = '', ended = false, busy = false, done;
+  const end = new Promise(r => done = r);
+  const close = () => { if (line) line.replaceWith(fmtLine(cur)); else if (cur === '' && box.lastChild && box.lastChild.className !== 'gap') box.append(el('i','gap')); line = null; cur = ''; };
+  const tick = () => { const m = q.match(/^(\n|[^\S\n]*[^\s]+[^\S\n]*)/);
+    if (!m) { busy = false; if (ended) { if (line) close(); done(); } return; }
+    q = q.slice(m[0].length); busy = true;
+    if (m[0] === '\n') close(); else { if (!line) { line = el('p','ln'); box.append(line); } cur += m[0]; line.append(el('span','w', m[0])); stick(); }
+    setTimeout(tick, calm ? 0 : q.length > 240 ? 6 : 26); };
+  return {push(t) { q += t; if (!busy) tick(); }, end() { ended = true; if (!busy) tick(); return end; }}; }
 
 // ---- cards Kat can pull into the chat; drawn from data, so they survive a reload ----
 const CARDS = {
@@ -170,25 +201,32 @@ function scriptCard(sc) {
   picks.forEach((i, k) => { const li = el('li'); li.append(el('span','n', k+1), el('span','t', sc.beats[i].t), el('p','', sc.beats[i].shot)); fr.append(li); });
   card.append(ol, el('small','fh', tx('frames')), fr); return card;
 }
-function draw(m) { const li = el('li', m.k);
-  if (m.k === 'script') li.append(scriptCard(m.sc)); else if (m.k === 'card') li.append(CARDS[m.card]()); else li.textContent = m.text;
+function draw(m) { const li = el('li', m.k === 'ai' ? 'bot ai' : m.k);
+  if (m.k === 'script') li.append(scriptCard(m.sc)); else if (m.k === 'card') li.append(CARDS[m.card]()); else if (m.k === 'ai') li.append(fmt(el('div','msg'), m.text)); else li.textContent = m.text;
   log.append(li); }
 function add(m) { S.log.push(m); save(); draw(m); chatting(); scroll(); }
 // Kat "types" for a moment with his clapper talking, then the line appears
-const say = (text, ms = 550) => new Promise(r => { const dots = el('li','bot typing'); dots.append(el('i'), el('i'), el('i')); log.append(dots); chatting(); scroll(); KAT.mood('talk');
-  setTimeout(() => { dots.remove(); add({k:'bot', text}); KAT.mood('idle'); r(); }, calm ? 0 : ms); });
+const say = (text, ms = 550) => new Promise(r => { const stop = thinker(); KAT.mood('talk');
+  setTimeout(async () => { stop(); const li = el('li','bot'); log.append(li); const t = typeOut(li); t.push(text); await t.end();
+    S.log.push({k:'bot', text}); save(); KAT.mood('idle'); r(); }, calm ? 0 : ms); });
 const card = name => add({k:'card', card:name});
-const me = text => add({k:'me', text});
+const me = text => { chips([]); add({k:'me', text}); };   // a tapped or typed message clears the old follow-ups
 
 // ---- chips under the thread + what the input box means right now ----
+const follow = el('li','follow');
 function chips(list) { chipsBox.textContent = '';
-  list.forEach(([label, fn, cls]) => { const b = el('button','chip' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.onclick = fn; chipsBox.append(b); }); }
-const ask = key => [LABEL[key][L], () => { me(LABEL[key][L]); answer(key); }];
-const menu = (keys = MENU.map(m => m[0])) => { chips(keys.map(ask)); input.placeholder = T.ph[0][L]; };
+  list.forEach(([label, fn, cls, ic]) => { if (!fn) return chipsBox.append(el('span','hd' + (cls ? ' ' + cls : ''), label));
+    const b = el('button','chip' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.onclick = fn; if (ic) b.prepend(icon(ic)); chipsBox.append(b); });
+  if (!S.log.length) { follow.remove(); $('#ask').after(chipsBox); }
+  else if (list.length) { follow.append(chipsBox); log.append(follow); } else follow.remove(); }
+const bizChips = () => [[tx('bizH')], ...BIZ.map(b => [b[L], () => noAI ? (me(b[L]), startScript(null, null, b[L])) : talk(b[L]), 'biz'])];
+const ask = key => [LABEL[key][L], () => { me(LABEL[key][L]); answer(key); }, key === 'script' ? 'main' : '', CHIP_ICON[key]];
+const menu = (keys = MENU.map(m => m[0])) => { input.placeholder = T.ph[0][L];
+  chips(S.log.length ? keys.map(ask) : [...bizChips(), ['', null, 'br'], [tx('orAsk'), null, 'inl'], ...['work','price','film'].map(k => { const a = ask(k); a[2] = 'link'; a[3] = null; return a; })]); };
 function step() {   // show the chips the current step needs
-  input.placeholder = S.step === 'sell' ? tx('sellPh') : FLOW.includes(S.step) ? tx('answerPh') : T.ph[0][L];
+  input.placeholder = S.step === 'sell' ? tx(S.biz ? 'wherePh' : 'sellPh') : FLOW.includes(S.step) ? tx('answerPh') : T.ph[0][L];
   const opt = list => chips(list.map(c => [c[1+L], () => reply(c[0], c[1+L])]));
-  if (S.step === 'sell') chips(T.samples.slice(0, 3).map(s => [s[L], () => reply(s[L])]));
+  if (S.step === 'sell') chips(S.biz ? [] : bizChips().slice(1));
   else if (S.step === 'who') opt(WHO); else if (S.step === 'edge') opt(EDGE); else if (S.step === 'act') opt(ACT);
   else if (S.step === 'lead') { chips([]); if (!$('#log .lead')) leadForm(); }
   else if (S.step === 'done') doneChips();
@@ -200,7 +238,7 @@ async function answer(key, text) {
   S.last = key; save();
   if (key === 'sell') return startScript(text);
   if (key === 'script') return startScript();
-  if (key === 'monthly') { S.kind = 'monthly'; await say(tx('monthly')); S.step = S.phone ? null : 'lead'; save(); return step(); }
+  if (key === 'monthly') { S.kind = 'monthly'; await say(tx('monthly')); S.step = S.phone || S.email ? null : 'lead'; save(); return step(); }
   const shows = key === 'story' || key === 'work' || key === 'product';
   KAT.mood(key === 'lost' ? 'confused' : key === 'hi' ? 'wave' : shows ? 'walking' : 'talk'); // he walks off to fetch the work
   await say(tx(key));
@@ -211,42 +249,84 @@ async function answer(key, text) {
   step();
 }
 // typed or tapped answer while writing a script
-async function reply(v, shown = v) { me(shown); const k = S.step; S[k] = v; save();
+async function reply(v, shown = v) { me(shown); const k = S.step; S[k] = k === 'sell' && S.biz ? `${S.biz}: ${v}` : v; save();
   const next = FLOW[FLOW.indexOf(k) + 1];
   if (next) { S.step = next; save(); await say(tx(next)); step(); } else write(); }
 
-async function startScript(sell, like) {
-  const keep = {name:S.name, phone:S.phone}; Object.assign(S, {sell:null, who:null, edge:null, act:null, sc:null, like, kind: like ? 'like' : 'script'}, keep);
+async function startScript(sell, like, biz) {
+  const keep = {name:S.name, phone:S.phone, email:S.email}; Object.assign(S, {sell:null, who:null, edge:null, act:null, sc:null, like, biz, kind: like ? 'like' : 'script'}, keep);
   S.step = 'sell'; save();
   if (sell) { S.sell = sell; S.step = 'who'; save(); await say(tx('who')); }
-  else await say(like ? T.like(ADS.find(a => a.id === like))[L] : tx('sell'));
+  else await say(like ? T.like(ADS.find(a => a.id === like))[L] : tx(biz ? 'where' : 'sell'));
   step(); if (!phone.matches) input.focus();
 }
 
 async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000);
-  const thinking = el('li','bot typing'); thinking.append(el('i'), el('i'), el('i'), el('span','', ' ' + tx('busy'))); log.append(thinking); scroll();
+  const stop = thinker();
   S.n = again ? (S.n ?? 0) + 1 : Math.floor(Math.random() * ENGINES.length);
   let sc = null; try { const r = await fetch('/api/script', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, n:S.n, like:S.like})});
     const j = r.ok ? await r.json() : null; if (j?.beats?.length) sc = j; } catch {}
   await new Promise(r => setTimeout(r, sc || calm ? 0 : 900));   // the formulas are instant; a short think reads better
-  thinking.remove(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc}); KAT.mood('yay');
-  if (!S.phone) { await say(tx(again ? 'ask' : 'done'), 400); if (!again) await say(tx('ask')); S.step = 'lead'; } else S.step = 'done';
+  stop(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc}); KAT.mood('yay');
+  if (!S.phone && !S.email) { await say(tx(again ? 'ask' : 'done'), 400); if (!again) await say(tx('ask')); S.step = 'lead'; } else S.step = 'done';
   save(); step(); }
 
 const text = sc => `${sc.title} (${sc.engine})\n\n` + sc.beats.map(b => `${b.t}  ${b.shot}\n      ${b.line}`).join('\n') + '\n\nTraction Labs · tractionlabs.tech';
 function leadForm() { const li = el('li','bot'), f = el('form','lead'), err = el('p','err'), n = el('input'), p = el('input'), b = el('button','btn', S.kind === 'monthly' ? tx('prebook') : tx('send'));
   n.maxLength = 60; n.autocomplete = 'organization'; n.placeholder = n.ariaLabel = tx('name'); n.value = S.name || '';
-  p.type = 'tel'; p.inputMode = 'tel'; p.maxLength = 20; p.autocomplete = 'tel'; p.placeholder = p.ariaLabel = tx('phone'); b.type = 'submit'; err.setAttribute('role','alert');
-  f.onsubmit = async e => { e.preventDefault(); const name = n.value.trim(); let d = p.value.replace(/\D/g,'');
-    if (!name) { err.textContent = tx('needName'); n.focus(); return; }
-    if (d.length === 10 && d[0] === '9') d = '977' + d;   // Nepali mobile typed without the country code
-    if (d.length < 9 || d.length > 15) { err.textContent = tx('badPhone'); p.focus(); return; }
+  p.maxLength = 120; p.autocomplete = 'tel'; p.placeholder = p.ariaLabel = tx('phone'); b.type = 'submit'; err.setAttribute('role','alert');
+  f.onsubmit = async e => { e.preventDefault(); const name = n.value.trim(), c = contactIn(p.value);
+    if (!c) { err.textContent = tx('badPhone'); p.focus(); return; }
     b.disabled = true; err.textContent = '';
-    const ok = await fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, phone:d, sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, kind:S.kind || 'script', like:S.like, script:S.sc ? text(S.sc).slice(0, 3500) : ''})}).then(r => r.ok, () => false);
+    const ok = await sendLead(name, c);
     b.disabled = false;
-    if (!ok) { err.textContent = tx('oops'); const a = el('a','text', tx('wa')); a.href = wa(`Namaste Traction Labs! ${name}, ${S.sell || ''}`); a.target = '_blank'; a.rel = 'noopener'; err.append(' ', a); return; }
-    S.name = name; S.phone = d; li.remove(); me(`${name} · +${d}`); KAT.mood('love'); KAT.scene('party', 30000); await say(tx('thanks')); S.step = 'done'; S.last = 'sent'; save(); step(); };
+    if (!ok) { err.textContent = tx('oops'); const a = el('a','text', tx('wa')); a.href = wa(`Namaste Traction Labs! ${name}, ${sellOf()}`); a.target = '_blank'; a.rel = 'noopener'; err.append(' ', a); return; }
+    S.name = name; li.remove(); me([name, c.phone ? '+' + c.phone : c.email].filter(Boolean).join(' · ')); KAT.mood('love'); KAT.scene('party', 30000); await say(tx('thanks')); S.step = 'done'; S.last = 'sent'; save(); step(); };
   f.append(n, p, b, err); li.append(f); log.append(li); scroll(); }
+// a WhatsApp number or an email, from the form or typed anywhere in the chat
+const DEV = '०१२३४५६७८९';
+function contactIn(v) { v = v.replace(/[०-९]/g, d => DEV.indexOf(d));
+  const email = v.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i)?.[0]; if (email) return {email};
+  let d = (v.match(/(?:\+?\d[\s-]?){9,15}/)?.[0] || '').replace(/\D/g, '');
+  if (d.length === 10 && d[0] === '9') d = '977' + d;   // Nepali mobile typed without the country code
+  return d.length >= 9 && d.length <= 15 ? {phone:d} : null; }
+const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}] : m.k === 'bot' || m.k === 'ai' ? [{role:'assistant', text:m.text}]
+  : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
+const sellOf = () => S.sell || S.log.find(m => m.k === 'me')?.text || '';
+const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L,
+  kind:S.kind === 'monthly' ? 'monthly' : noAI ? S.kind || 'script' : 'chat', like:S.like, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
+  .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; save(); } return r.ok; }, () => false);
+
+// ---- Kat with Claude: /api/chat streams his reply; [[...]] tags at the end are things to show ----
+let noAI = false;   // no API key or daily cap: scripted Kat for the rest of this visit
+const TAG = /\[\[(\w+)(?::([^\]]*))?\]\]/g;
+async function talk(v) {
+  me(v); const c = !S.phone && !S.email && contactIn(v); if (c) sendLead(S.name || '', c);   // a number typed into the chat is a lead too
+  S.step = 'busy'; save(); KAT.mood('think'); document.body.classList.add('kat-busy');
+  const stop = thinker(); let full = '', shown = 0, li = null, out = null, res;
+  try { res = await fetch('/api/chat', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({msgs:hist(), lang:L})}); } catch {}
+  if (res?.ok && res.headers.get('content-type')?.startsWith('text/plain')) { const rd = res.body.getReader(), dec = new TextDecoder();
+    for (;;) { let r; try { r = await rd.read(); } catch { break; } if (r.done) break;
+      full += dec.decode(r.value, {stream:true});
+      let vis = full.split('[[')[0]; if (vis.endsWith('[')) vis = vis.slice(0, -1);
+      if (!li && vis.trim()) { stop(); li = el('li','bot ai'); const box = el('div','msg'); li.append(box); log.append(li); out = typeOut(box); KAT.mood('talk'); }
+      if (out && vis.length > shown) { out.push(vis.slice(shown)); shown = vis.length; } } }
+  else if (res?.ok) { const j = await res.json().catch(() => null); if (j?.fallback) noAI = true; }
+  stop(); document.body.classList.remove('kat-busy');
+  const said = full.replace(TAG, '').trim(), tags = [...full.matchAll(TAG)].map(t => [t[1], t[2] || '']);
+  if (!said) {   // no Claude (no key, daily cap or an error): Kat's own router answers instead
+    li?.remove(); S.log.pop(); [...log.querySelectorAll('.me')].pop()?.remove(); S.step = null; save(); return local(v); }
+  if (out) await out.end(); fmt(li.firstChild, said);
+  S.log.push({k:'ai', text:said}); S.step = null; S.last = null; save(); KAT.mood('yay'); setTimeout(() => KAT.mood('idle'), 1500);
+  let next = [];
+  for (const [k, a] of tags) {
+    if (k === 'show' && CARDS[a]) { card(a); if (a === 'price') KAT.scene('price'); }
+    else if (k === 'form' && !S.phone && !S.email) { S.step = 'lead'; save(); }
+    else if (k === 'chips') next = a.split('|').map(x => x.trim()).filter(Boolean).slice(0, 3); }
+  if (S.step === 'lead') return step();
+  chips(next.length ? next.map(x => [x, () => talk(x)]) : ['work','price'].map(ask));
+}
+
 function doneChips() { const list = [];
   if (S.sc) { list.push([LABEL.another[L], () => write(true)]); const c = [LABEL.copy[L], e => navigator.clipboard?.writeText(text(S.sc)).then(() => e.target.textContent = tx('copied'))]; list.push(c); }
   S.step = null; save(); chips([...list, ...(MORE.sent).map(ask)]); }
@@ -255,21 +335,27 @@ function doneChips() { const list = [];
 $('#ask').onsubmit = e => { e.preventDefault(); const v = input.value.trim();
   if (!v) { input.focus(); KAT.mood('talk'); setTimeout(() => KAT.mood('idle'), 700); return; }
   input.value = ''; if (S.step === 'busy') return;
-  const key = route(v);
+  if (noAI || FLOW.includes(S.step)) local(v); else talk(v);
+};
+function local(v) {   // Kat's own keyword router, used when Claude is off
+  let key = route(v);
+  if (key === 'lost' && !S.log.length && !v.includes('?')) key = 'sell';   // the first thing typed is most likely the business
   // mid-script, typed text is the answer unless it is clearly a question for Kat
   if (FLOW.includes(S.step) && (S.step === 'sell' || !['price','work','story','product','motion','contact','time','film','ai','monthly'].includes(key) || !/\?|show|kati|कति/.test(v.toLowerCase()))) return reply(v);
   me(v); answer(key, v);
-};
+}
 input.addEventListener('focus', () => KAT.mood('think')); input.addEventListener('blur', () => KAT.mood('idle'));
 // the placeholder walks through a few example questions while the box is empty and idle
 let phI = 0; if (!calm) setInterval(() => { if (document.activeElement !== input && !input.value && !S.step) { phI = (phI + 1) % T.ph.length; input.placeholder = T.ph[phI][L]; } }, 3200);
 
 // "I want one like this" in the player starts a script that copies that ad
 $('#pWa').onclick = () => { const id = $('#pWa').dataset.like; $('#player').close(); me(L ? 'मलाई पनि यस्तै चाहियो' : 'I want one like this'); startScript(null, id); };
-$('#newChat').onclick = () => { const keep = {name:S.name, phone:S.phone}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
+// the box at the end of the page: what you sell, straight into a script
+$('#endAsk').onsubmit = e => { e.preventDefault(); const f = $('#endIn'), v = f.value.trim(); if (!v || S.step === 'busy') return f.focus(); f.value = ''; if (noAI) { me(v); startScript(v); } else talk(v); };
+$('#newChat').onclick = () => { if (S.step === 'busy') return; const keep = {name:S.name, phone:S.phone, email:S.email}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
 
 window.katAsk = key => ask(key)[1](); // buttons on the page below start the same answers as the chips
-function start() { if (S.log.length) { S.log.forEach(draw); chatting(); if (S.step === 'busy') S.step = S.sc ? 'done' : 'act'; step(); scroll(); } else menu(); }
-document.addEventListener('lang', () => { if (!S.step) menu(MORE[S.last]); else step(); });
+function start() { if (S.log.length) { S.log.forEach(draw); chatting(); if (S.step === 'busy') S.step = noAI ? (S.sc ? 'done' : 'act') : null; step(); scroll(); } else menu(); }
+document.addEventListener('lang', () => { $('#endIn').placeholder = tx('endPh'); if (!S.step) menu(MORE[S.last]); else step(); });
 setLang(); start();
 })();

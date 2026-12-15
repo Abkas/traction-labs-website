@@ -3,7 +3,7 @@
 The layout follows companies that sell the same service: Yans Media (centred headline, service list with a preview, dark facts band, process line), Insense (row of tall ads under the headline), inBeat (client film beside a text card), Creative Zinc, Nepal (review cards, questions, WhatsApp button).
 
 ## Colour
-White page, ink `#101011`, soft `#F4F4F2`, line `#DEDEDB`, grey text `#5D5E61`. Lime `#C8FF3D` only on dark areas and on hover. Text on lime is always ink.
+White page, ink `#101011`, soft `#F4F4F2`, line `#DEDEDB`, grey text `#5D5E61`. Lime `#C8FF3D` only on dark areas and on hover. Text on lime is always ink. Sky `#7FD6FF` / sky-soft `#E3F4FF` = Kat's colour: the visitor's chat bubbles, the send button, his main chip and highlighted rows; text on sky is ink. The chat is light (white Kat bubbles), never all black.
 
 ## Type
 Host Grotesk for English, Anek Devanagari for Nepali. Headlines weight 600, tight spacing in English, none in Nepali.
