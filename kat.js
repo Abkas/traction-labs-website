@@ -42,6 +42,16 @@ const T = {
 };
 // business types: the first thing a visitor can tap, since the free script is the point of the page
 const BIZ = [["Restaurant","रेस्टुरेन्ट"],["Clothing shop","कपडा पसल"],["Car rental","गाडी भाडा"],["Gym or salon","जिम वा सैलुन"],["Hotel","होटल"],["Product brand","प्रडक्ट ब्रान्ड"]];
+// the global site (index.html): dollar prices and no Kathmandu examples; keep in step with pages.py GLOBAL and worker.js WORLD
+let gx = t => t;
+if (document.documentElement.dataset.region === 'global') {
+  const W = [['Rs. 18,000/mo','$269/mo'],['Rs. 18,000','$269'],['Rs. 24,000','$356'],['Rs. 1,000','$15'],['Rs. 2,000','$29'],['Rs. 4,000','$59'],['Rs. 6,000','$89'],
+    ['a small studio in Kathmandu','a small AI ad studio'],['for Nepali businesses','for small businesses'],['in Nepali or in English','in English'],
+    ['momo shop in Patan','coffee shop in Austin'],['Momo shop in Patan','Coffee shop in Austin'],['Himalaya Momo, Patan','Corner Bean, Austin'],
+    ['café in Jhamsikhel','bakery in Brooklyn'],['clothing shop in Durbarmarg','clothing store in Manchester'],['Bakery in Bhaktapur','Barbershop in Toronto']];
+  gx = t => W.reduce((x, [a, b]) => x.split(a).join(b), t);
+  for (const k in T) if (Array.isArray(T[k])) T[k] = Array.isArray(T[k][0]) ? T[k].map(q => [gx(q[0]), q[1]]) : [gx(T[k][0]), T[k][1]];
+}
 // chips: [intent, en, ne]
 const MENU = [['script'],['work'],['price'],['film']];
 const MORE = {work:['story','product','motion','script'], story:['product','motion','price','script'], product:['story','motion','price','script'], motion:['work','price','script'],
@@ -180,7 +190,7 @@ const CARDS = {
      [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['Up to 10 scenes and 45 seconds, plus voiceover, animated captions and your logo at the end.','१० दृश्य र ४५ सेकेन्डसम्म, साथमा आवाज, एनिमेटेड क्याप्सन र अन्त्यमा तपाईंको लोगो।'],1],
      [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['Up to 16 scenes and 1 min 15 s, full script, the same character throughout and your real product.','१६ दृश्य र १ मिनेट १५ सेकेन्डसम्म, पूरा स्क्रिप्ट, सधैं उही पात्र र तपाईंकै असली प्रडक्ट।']],
      [['Monthly','मासिक'],['Rs. 18,000/mo','रु. १८,०००/महिना'],['4 Premium videos every month, a fresh ad every week.','हरेक महिना ४ प्रिमियम भिडियो, हरेक हप्ता नयाँ विज्ञापन।']]]
-     .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', a[L]), el('p','', p[L])); ul.append(li); });
+     .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', gx(a[L])), el('p','', p[L])); ul.append(li); });
     return ul; },
   contact:() => { const ul = el('ul','contacts');
     [['wa', wa(L ? 'नमस्ते Traction Labs!' : 'Namaste Traction Labs!'), 'WhatsApp', '+977 971-4806425'], ['phone','tel:+9779714806425', L ? 'फोन' : 'Call', '+977 971-4806425'],
@@ -214,8 +224,8 @@ const me = text => { chips([]); add({k:'me', text}); };   // a tapped or typed m
 // ---- chips under the thread + what the input box means right now ----
 const follow = el('li','follow');
 function chips(list) { const had = chipsBox.contains(document.activeElement) && document.activeElement.matches(":focus-visible"); /* keyboard only: a tap must not pop the phone keyboard */ chipsBox.textContent = '';
-  list.forEach(([label, fn, cls, ic]) => { if (!fn) return chipsBox.append(el('span','hd' + (cls ? ' ' + cls : ''), label));
-    const b = el('button','chip' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.onclick = fn; if (ic) b.prepend(icon(ic)); chipsBox.append(b); });
+  list.forEach(([label, fn, cls, ic], n) => { if (!fn) { const h = el('span','hd' + (cls ? ' ' + cls : '')); h.append(el('i','', label)); h.style.setProperty('--i', n); return chipsBox.append(h); }
+    const b = el('button','chip' + (cls ? ' ' + cls : ''), label); b.style.setProperty('--i', n); b.type = 'button'; b.onclick = fn; if (ic) b.prepend(icon(ic)); chipsBox.append(b); });
   if (!S.log.length) { follow.remove(); $('#ask').after(chipsBox); }
   else if (list.length) { follow.append(chipsBox); log.append(follow); } else follow.remove();
   if (had) (chipsBox.querySelector('button') || $('#askIn')).focus({preventScroll:true}); }   // keyboard users keep their place
