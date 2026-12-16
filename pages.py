@@ -250,10 +250,10 @@ privacy, terms = legal(privacy), legal(terms)
 import json as _json
 _ads = _json.loads(_re.sub(r'([{,]\s*)(\w+):', r'\1"\2":', _re.search(r'const ADS = (\[.*?\]);', (root/'site.js').read_text(), _re.S).group(1).replace("'", '"')).replace(',\n]', ']'))
 assert _ads and all('id' in a for a in _ads), 'ADS list not parsed'
-_ads.sort(key=lambda a: a['tag'][0] != 'Client')
+_ads.sort(key=lambda a: a['tag'][0] == 'Client')
 _card = lambda a: f'''<li><video controls playsinline preload="none" poster="work/{a['id']}.jpg"><source src="work/{a['id']}-720.mp4" media="(max-width:720px)"><source src="work/{a['id']}.mp4"></video>
 <span class="tag{' client' if a['tag'][0]=='Client' else ''}">{a['tag'][0]}</span><b>{a['title'][0]}</b><small>{a['who'][0]} · {a['len']}</small></li>'''
-work = hero('Our work', 'Our ads, in one place.', 'Client ads first, then demos we made for made-up shops to show what is possible. Tap any ad to watch it with sound.') + \
+work = hero('Our work', 'Our ads, in one place.', 'Demos we made for made-up shops to show what is possible, then ads for our clients. Tap any ad to watch it with sound.') + \
   '<style>.allads{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;padding-block:2.5rem}.allads li{position:relative;display:grid;gap:.35rem}.allads video{width:100%;aspect-ratio:9/16;border-radius:1rem;background:var(--ink)}.allads small{opacity:.7}</style>' + \
   '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
 

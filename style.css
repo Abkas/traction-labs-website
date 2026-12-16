@@ -225,11 +225,6 @@ html.intro{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem 4rem;align-items:start}
-/* hero shrinks into a card as you scroll away (Foundable's signature move); plain scroll where it isn't supported */
-@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){
-  body:not(.chatting):not(.textpage) .floats,body:not(.chatting):not(.textpage) #stage{animation:shrink linear both;animation-timeline:scroll(root);animation-range:0 90svh;transform-origin:50% 0}
-  body:not(.chatting):not(.textpage) .floats{animation-name:shrink-bg}
-}}
 @keyframes shrink{to{scale:.92;opacity:.35}}
 @keyframes shrink-bg{to{scale:.92;border-radius:2.5rem;background-color:var(--white);box-shadow:0 0 0 1px var(--line)}}
 @media (max-width:899px){.faq-grid{grid-template-columns:1fr}}
@@ -448,3 +443,79 @@ form.lead label{display:grid;gap:.25rem;font-size:.9rem;font-weight:600}
 .mlang{display:none;min-height:2.75rem;padding:0 .9rem;border-radius:.6rem;text-align:left;font-weight:500;border-top:1px solid var(--line)}.mlang:hover{background:#0000000a}
 @media(max-width:520px){.top #lang{display:none}.mlang{display:block}}
 @media(max-width:400px){.top .cta .arr{display:none}.top .cta{padding:0 .9rem}}
+
+/* ---- redesign: the first screen sells with real ads; Kat waits in a bubble at the bottom right ---- */
+main.lead-hero{pointer-events:auto;width:min(100% - 2rem,76rem);min-height:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(2rem,4vw,4rem);padding:clamp(6.5rem,10vw,8.5rem) 0 clamp(3rem,6vw,5rem)}
+.lh-copy h1{max-width:14ch;font-size:clamp(2.3rem,5vw,4.1rem)}
+:lang(ne) .lh-copy h1{max-width:18ch;font-size:clamp(1.9rem,4vw,3.2rem)}
+.lh-copy .sub{margin-top:1.25rem;max-width:32rem}
+.lh-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.lh-btns .btn{width:auto;margin:0}
+.btn.ghost{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.ghost:hover{background:var(--ink);color:var(--white)}
+.btn svg{width:1.15rem;height:1.15rem}
+.lh-proof{margin-top:1.5rem;font-size:.92rem;color:var(--dim)}
+.lh-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+.lh-reels .ad:nth-child(even){margin-top:2.5rem}
+.lh-reels .ad b{font-size:.92rem}.lh-reels .ad small{font-size:.78rem}
+.lh-reels .shot{border-radius:1.1rem;box-shadow:0 1.5rem 3rem -1.5rem #10101166}
+@media(max-width:899px){
+  main.lead-hero{grid-template-columns:1fr;padding-top:6rem;gap:2rem}
+  .lh-btns .btn{flex:1 1 12rem}
+  .lh-reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-1rem;padding:0 1rem .5rem}
+  .lh-reels .ad{flex:0 0 42%;scroll-snap-align:start}.lh-reels .ad:nth-child(even){margin-top:0}
+}
+
+/* the bubble */
+.kat-fab{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:clamp(1rem,2.5vw,1.75rem);z-index:40;width:4.25rem;height:4.25rem;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft,#E6F6FF);box-shadow:0 0 0 1px #7FD6FF88,0 1rem 2rem -1rem #1010118c;transition:transform .25s var(--out)}
+.kat-fab:hover{transform:translateY(-2px) scale(1.04)}.kat-fab:active{transform:scale(.95)}
+.kat-fab #kat{width:3.4rem;margin:0}
+.kat-tease{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:calc(clamp(1rem,2.5vw,1.75rem) + 5rem);z-index:40;max-width:15rem;text-align:left;padding:.7rem 1rem;border-radius:1rem 1rem .35rem 1rem;background:var(--white);box-shadow:0 0 0 1px #10101112,0 .75rem 1.5rem -1rem #10101166;font-weight:500;line-height:1.35;animation:pop .35s var(--out) both}
+.kat-tease[hidden]{display:none}
+@media(max-width:899px){.kat-tease{display:none}}
+
+/* the panel */
+.katbox{position:fixed;z-index:45;right:clamp(1rem,2.5vw,1.75rem);bottom:calc(clamp(1rem,2.5vw,1.75rem) + 5.25rem);width:min(25rem,100vw - 2rem);height:min(40rem,100svh - 12rem);display:flex;flex-direction:column;border-radius:1.5rem;background:var(--bg);box-shadow:0 0 0 1px #10101114,0 2rem 4rem -1.5rem #10101166;overflow:hidden;transform-origin:100% 100%;transition:opacity .2s,scale .3s var(--out),visibility 0s}
+.katbox:not(.open){opacity:0;scale:.92;visibility:hidden;pointer-events:none;transition:opacity .15s,scale .2s,visibility 0s .2s}
+.kb-head{display:flex;align-items:center;gap:.6rem;padding:.6rem .6rem .6rem .9rem;border-bottom:1px solid var(--line);background:var(--white)}
+.kb-head .kat.mini{width:2.4rem;aspect-ratio:1;flex:none}
+.kb-head p{flex:1;min-width:0;line-height:1.25}.kb-head b{display:block}.kb-head small{display:block;font-size:.8rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-head #newChat{display:none;min-height:2.5rem;padding:.2rem .8rem;font-size:.85rem}.katbox.chatting #newChat{display:inline-flex}
+.kb-x{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%}.kb-x:hover{background:#0000000d}.kb-x svg{width:1.1rem;height:1.1rem}
+.kb-hello{padding:1.25rem 1.1rem 0}.kb-hello .hi{font-weight:600;font-size:1.15rem}.kb-hello p+p{color:var(--dim);margin-top:.25rem}
+.katbox.chatting .kb-hello{display:none}
+.katbox #log{display:flex;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1rem;margin:0;-webkit-mask-image:none;mask-image:none}
+.katbox #log>.bot{font-size:1rem}
+.katbox .dock{position:relative;margin:0;padding:.5rem .75rem .75rem;background:none;border-top:1px solid var(--line)}
+.katbox .chips{justify-content:flex-start;margin:0 0 .6rem}.katbox .dock .chips{margin:0 0 .6rem}
+.katbox .ask{padding-left:1rem;border-radius:1.4rem}.katbox .ask input{min-height:2.75rem;font-size:1rem}.katbox .go{width:2.75rem;height:2.75rem}
+@media(max-width:899px){
+  .katbox{inset:0;width:auto;height:auto;border-radius:0;transform-origin:50% 100%}
+  .katbox.open~.kat-fab,.kat-fab:has(~.katbox.open){visibility:hidden}
+  .katbox .ask input{font-size:16px}
+}
+/* Kat panel, first screen: Kat's hello as a bubble, business tiles, quick questions as a list, the ask box pinned at the bottom */
+.katbox:not(.chatting) #log{display:none}
+.katbox:not(.chatting) .dock{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;border-top:0;padding:0 1rem 1rem}
+.katbox:not(.chatting) .dock .chips{order:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.25rem 0 1rem}
+.katbox:not(.chatting) .ask{order:1;margin-top:auto;flex:none}
+.kb-hello{padding:1.1rem 1rem 0}
+.kb-hello>div,.katbox .kb-hello .hi,.katbox .kb-hello p+p{margin:0}
+.katbox .kb-hello{display:flex;flex-direction:column;gap:.3rem}
+.katbox .kb-hello .hi,.katbox .kb-hello p+p{width:fit-content;max-width:88%;padding:.65rem .95rem;background:var(--white);border-radius:1.1rem 1.1rem 1.1rem .3rem;box-shadow:0 0 0 1px #10101110;color:var(--ink);font-size:1rem;line-height:1.45}
+.katbox .kb-hello .hi{font-weight:600}.katbox .kb-hello mark{background:none;color:inherit;padding:0}
+.katbox .kb-hello .hi{border-radius:1.1rem 1.1rem 1.1rem .3rem}.katbox .kb-hello .hi+p{border-top-left-radius:.3rem}
+.katbox:not(.chatting) .chips .hd{grid-column:1/-1;text-align:left;margin:0;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.katbox:not(.chatting) .chips .hd.br{display:none}
+.katbox:not(.chatting) .chips .hd.inl{display:block;margin-top:.9rem}
+.katbox:not(.chatting) .chips .biz{justify-content:flex-start;min-height:3rem;padding:.4rem .9rem;border-radius:.9rem;font-size:.95rem;text-align:left}
+.katbox:not(.chatting) .chips .link{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:3rem;margin:0;padding:.4rem 1rem;border-radius:.9rem;background:var(--white);box-shadow:0 0 0 1px var(--line);text-decoration:none;font-size:.95rem;font-weight:500;color:var(--ink)}
+.katbox:not(.chatting) .chips .link::after{content:"→";color:var(--dim);transition:translate .2s}
+.katbox:not(.chatting) .chips .link:hover::after{translate:.2rem 0;color:var(--ink)}
+.katbox:not(.chatting) .chips .link+.link{margin-top:-.25rem}
+/* one hello bubble; the tiles scroll, the ask box always shows */
+.katbox .kb-hello{display:block;width:fit-content;max-width:calc(100% - 3rem);margin:1rem 1rem 0;padding:.75rem 1rem;background:var(--white);border-radius:1.1rem 1.1rem 1.1rem .3rem;box-shadow:0 0 0 1px #10101110}
+.katbox .kb-hello .hi,.katbox .kb-hello p+p{display:block;width:auto;max-width:none;padding:0;background:none;box-shadow:none;border-radius:0}
+.katbox .kb-hello p+p{color:var(--dim);margin-top:.15rem}
+.katbox:not(.chatting) .dock{overflow:visible;padding-bottom:.75rem}
+.katbox:not(.chatting) .dock .chips{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;margin:.75rem -1rem .75rem;padding:.25rem 1rem}
+.katbox:not(.chatting) .chips .biz,.katbox:not(.chatting) .chips .link{min-height:2.75rem}

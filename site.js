@@ -6,9 +6,15 @@ const PHONE = '9779714806425';
 const ADS = [
   {id:'farewell', kind:'story', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','काल्पनिक कार रेन्टलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:39'},
   {id:'shirt', kind:'story', title:['That shirt again?','फेरि त्यही शर्ट?'], who:['Demo ad for a made-up clothing shop','काल्पनिक कपडा पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:40'},
+  {id:'tea-news', kind:'story', title:['Chiya Samachar, the tea news','चिया समाचार'], who:['Demo ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:44'},
+  {id:'salon', kind:'story', title:['Wedding today','बिहे आज'], who:['Demo ad for a made-up salon','काल्पनिक सैलुनको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:28'},
+  {id:'perfume', kind:'product', title:['Himali perfume','हिमाली अत्तर'], who:['Demo product ad for a made-up perfume','काल्पनिक अत्तरको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:17'},
+  {id:'chiya', kind:'product', title:['Saathi Chiya, masala tea','साथी चिया, मसला चिया'], who:['Demo product ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:18'},
+  {id:'momo-150', kind:'story', title:['Momo Dai: Rs. 150','मम दाइ: रु. १५०'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
+  {id:'momo-reply', kind:'story', title:['Momo Dai: the comment reply','मम दाइ: कमेन्टको जवाफ'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:07'},
+  {id:'momo-5pm', kind:'story', title:['Momo Dai: 5 PM','मम दाइ: साँझ ५ बजे'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
   {id:'yatra-visit', kind:'story', title:['Flying home to Nepal?','विदेशबाट घर आउँदै?'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:28'},
   {id:'yatra-ev', kind:'story', title:['Friends, Nagarkot, one car','साथीहरू, नगरकोट, एउटा गाडी'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:33'},
-  {id:'chiya', kind:'product', title:['Saathi Chiya, masala tea','साथी चिया, मसला चिया'], who:['Demo product ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:18'},
 ];
 // Live motion graphics: motion/<slug>/live.html (runs in the page), out.mp4 (the same piece as video)
 const MOTION = [
@@ -60,6 +66,9 @@ const NE = {
   endH:'के बेच्नुहुन्छ?', endP:'यहाँ लेख्नुहोस्। क्याटले तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ।',
   fAbout:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।', f1:'विज्ञापन', f2:'कम्पनी', f3:'कानुनी', base2:'© २०२६ Traction Labs, काठमाडौं',
   askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा', nCta:'क्याटसँग कुरा',
+  hE:'एआई भिडियो विज्ञापन · काठमाडौं', hSub:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। स्क्रिप्ट हामी लेख्छौं, विज्ञापन एआईले बनाउँछौं: दृश्य, आवाज, क्याप्सन र संगीत। सुटिङ चाहिँदैन।',
+  hB1:'निःशुल्क स्क्रिप्ट लिनुहोस्', hB2:'ह्वाट्सएपमा कुरा गर्नुहोस्', hProof:'१०+ व्यवसाय · रु. २,००० देखि · ४८ घण्टामा पहिलो प्रिभ्यू',
+  kbSub:'तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ', tease:'विज्ञापन स्क्रिप्ट चाहियो? म निःशुल्क लेखिदिन्छु।',
 };
 const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['Tap for sound', NE.reelSnd], on:['Sound on', NE.reelOn], want:['I want one like this', NE.reelWant], prev:['Previous ad','अघिल्लो'], next:['Next ad','अर्को'] };
 
@@ -123,8 +132,8 @@ function setLang() {
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
 
-// ---- below the chat: the ads reel (client ads first, then demos, then motion graphics), the sample script and the end box ----
-const ORDER = [...ADS].sort((a, b) => (b.tag[0] === 'Client') - (a.tag[0] === 'Client')).concat(MOTION.map(m => ({id:m.slug, kind:'motion', title:m.name,
+// ---- below the chat: the ads reel (our demos first, client ads after, then motion graphics), the sample script and the end box ----
+const ORDER = [...ADS].sort((a, b) => (a.tag[0] === 'Client') - (b.tag[0] === 'Client')).concat(MOTION.map(m => ({id:m.slug, kind:'motion', title:m.name,
   who:['Motion graphics, made in code','कोडमा बनेको मोसन ग्राफिक्स'], tag:['Demo','नमुना'], len:'0:05', src:`motion/${m.slug}/out.mp4`, poster:`motion/${m.slug}/poster.jpg`})));
 const CATS = [['all',['All','सबै']], ['client',['Client work','ग्राहकको काम']], ['story',['Story ads','कथा विज्ञापन']], ['product',['Product ads','प्रडक्ट विज्ञापन']], ['motion',['Motion graphics','मोसन ग्राफिक्स']]];
 const inCat = (a, c) => c === 'all' || (c === 'client' ? a.tag[0] === 'Client' : a.kind === c);
@@ -175,8 +184,19 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
   $$('.strip dt, .r-total b').forEach(n => n.dataset.count = ''); }
 $$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); watcher.observe(v); });
 const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
-$$('[data-focus]').forEach(b => b.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('#askIn').focus({preventScroll:true}); });
-document.addEventListener('kat', () => window.makeKat($('#endKat')).mood('wave'), {once:true});
+// ---- Kat lives in a bubble at the bottom right: a panel on wide screens, full screen on phones ----
+{ const box = $('#stage'), fab = $('#katFab'), tease = $('#katTease');
+  const open = () => { if (box.classList.contains('open')) return; box.classList.add('open'); box.inert = false; fab.ariaExpanded = 'true'; tease.hidden = true; store.set('tl_tease', '1');
+    if (phone.matches) root.classList.add('locked'); const log = $('#log'); log.scrollTop = log.scrollHeight; if (!phone.matches) $('#askIn').focus({preventScroll:true}); };
+  const shut = () => { box.classList.remove('open'); box.inert = true; fab.ariaExpanded = 'false'; root.classList.remove('locked'); fab.focus({preventScroll:true}); };
+  window.katOpen = open;
+  fab.onclick = e => { if (e.isTrusted) box.classList.contains('open') ? shut() : open(); }; /* Kat's hop animation fires a synthetic click on his canvas; only real taps count */ $('#katClose').onclick = shut; tease.onclick = open;
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  $$('[data-focus]').forEach(b => b.onclick = open);
+  if (!store.get('tl_tease')) setTimeout(() => { if (!box.classList.contains('open')) tease.hidden = false; }, 5000); }
+// ---- the first screen: our own demo ads; client work stays in the reel below ----
+['shirt','farewell','chiya'].forEach(id => $('#heroReels').append(adCard(ADS.find(a => a.id === id))));
+document.addEventListener('kat', () => { window.makeKat($('#endKat')).mood('wave'); window.makeKat($('#kbKat')); }, {once:true});
 // buttons below that hand over to Kat
 $$('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
 { const ml = $('.mlang'), m = $('.menu');   // phones: the language switch lives in the menu

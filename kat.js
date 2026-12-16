@@ -141,11 +141,10 @@ S.log ??= [];
 const save = () => store.set('tl_kat2', JSON.stringify(S));
 const tx = k => T[k][L];
 const FLOW = ['sell','who','edge','act'];
-const chatting = () => document.body.classList.toggle('chatting', S.log.length > 0);
+const chatting = () => $('#stage').classList.toggle('chatting', S.log.length > 0);
 // the chat is one screen tall and its thread scrolls inside it; bring the chat into view, then the thread to its end
 const stick = () => { if (log.scrollHeight - log.scrollTop - log.clientHeight < 160) log.scrollTop = log.scrollHeight; };
-const scroll = () => requestAnimationFrame(() => { const st = $('#stage'); if (Math.abs(st.getBoundingClientRect().top) > 40) st.scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
-  log.scrollTo({top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth'}); });
+const scroll = () => requestAnimationFrame(() => { log.scrollTo({top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth'}); });
 
 // ---- while Kat thinks: a thinking orb (thinking-orbs, libraries.dev) and Claude-style words; then his reply types out word by word ----
 const VERBS = [['Discombobulating','Articulating','Brainstorming','Scheming','Percolating','Storyboarding','Chiya-brewing','Momo-folding','Plot-twisting','Punchlining','Clapperboarding','Daydreaming','Noodling','Riffing'],
@@ -354,10 +353,10 @@ let phI = 0; if (!calm) setInterval(() => { if (document.activeElement !== input
 // "I want one like this" in the player starts a script that copies that ad
 $('#pWa').onclick = () => { const id = $('#pWa').dataset.like; $('#player').close(); me(L ? 'मलाई पनि यस्तै चाहियो' : 'I want one like this'); startScript(null, id); };
 // the box at the end of the page: what you sell, straight into a script
-$('#endAsk').onsubmit = e => { e.preventDefault(); const f = $('#endIn'), v = f.value.trim(); if (!v || S.step === 'busy') return f.focus(); f.value = ''; if (noAI) { me(v); startScript(v); } else talk(v); };
+$('#endAsk').onsubmit = e => { e.preventDefault(); const f = $('#endIn'), v = f.value.trim(); if (!v || S.step === 'busy') return f.focus(); f.value = ''; window.katOpen?.(); if (noAI) { me(v); startScript(v); } else talk(v); };
 $('#newChat').onclick = () => { if (S.step === 'busy') return; const keep = {name:S.name, phone:S.phone, email:S.email}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
 
-window.katAsk = (key, plan) => { if (S.step === 'busy') return; if (plan) { S.plan = plan; save(); } ask(key)[1](); }; // buttons on the page below start the same answers as the chips
+window.katAsk = (key, plan) => { window.katOpen?.(); if (S.step === 'busy') return; if (plan) { S.plan = plan; save(); } ask(key)[1](); }; // buttons on the page below start the same answers as the chips
 function start() { if (S.log.length) { S.log = S.log.filter(m => { try { draw(m); return true; } catch { return false; } }); chatting(); if (S.step === 'busy') S.step = noAI ? (S.sc ? 'done' : 'act') : null; step(); scroll(); } else menu(); }
 document.addEventListener('lang', () => { $('#endIn').placeholder = tx('endPh'); if (!S.step) menu(MORE[S.last]); else step(); });
 setLang(); start();

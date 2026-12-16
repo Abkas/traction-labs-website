@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&amp;family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=8b5368e2">
+<link rel="stylesheet" href="style.css?v=6529b4e6">
 <script>try{if(!localStorage.getItem('tl_intro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
 </head>
 <body>
@@ -57,24 +57,15 @@
   <div class="end"><button type="button" id="lang" lang="ne">नेपाली</button><button type="button" class="cta" data-focus><span data-t="nCta">Ask Kat</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="#how" data-t="nHow">How it works</a><a href="#work" data-t="nWork">Our ads</a><a href="#prices" data-t="nPrices">Prices</a><a href="/about" data-t="nAbout">About</a><a href="/contact" data-t="nContact">Contact</a><button type="button" class="mlang"></button></nav></details></div>
 </header>
 <div class="floats" id="floats"></div>
-<main id="stage">
-  <div class="hero">
-    <span class="kat" id="kat"></span>
-    <p class="hi"><span data-t="hiA">Hi, I'm</span> <mark data-t="hiK">Kat</mark></p>
+<main class="lead-hero" id="top">
+  <div class="lh-copy">
+    <p class="eyebrow" data-t="hE">AI video ads · Kathmandu</p>
     <h1 data-t="h1">Ads that sell, written and made for you.</h1>
-    <p class="sub" data-t="sub">Tell me what you sell. I'll write your ad script, free.</p>
+    <p class="sub" data-t="hSub">Short video ads for Nepali businesses. We write the script and make the ad with AI: scenes, voice, captions and music. No filming.</p>
+    <div class="lh-btns"><button type="button" class="btn" data-focus data-t="hB1">Get a free script</button><a class="btn ghost" id="wa" href="https://wa.me/9779714806425" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="hB2">WhatsApp us</span></a></div>
+    <p class="lh-proof" data-t="hProof">10+ businesses so far · From Rs. 2,000 · First preview in 48 hours</p>
   </div>
-  <div class="chatbar"><button type="button" id="newChat" class="chip"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t="newChat">New chat</span></button></div>
-  <ol id="log"></ol><p class="sr" id="said" aria-live="polite"></p>
-  <div class="dock">
-    <form class="ask" id="ask">
-      <label class="sr" for="askIn" data-t="askL">Ask Kat</label>
-      <input id="askIn" maxlength="160" autocomplete="off" enterkeyhint="send">
-      <button type="submit" class="go" aria-label="Send"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
-    </form>
-    <div class="chips" id="chips"></div>
-    <p class="base"><span data-t="base">© 2026 Traction Labs, Kathmandu</span></p>
-  </div>
+  <div class="lh-reels" id="heroReels"></div>
 </main>
 <div class="below" id="below">
   <section class="numbers" aria-labelledby="factsH">
@@ -100,7 +91,7 @@
           <div class="mock" aria-hidden="true"><p class="bub k" data-t="s1a">What do you sell, and where?</p><p class="bub u" data-t="s1b">Momo shop in Patan</p><p class="bub k" data-t="s1c">Nice. Who buys from you most?</p></div></li>
         <li class="t2"><span class="no" aria-hidden="true">02</span><h3 data-t="s2">Get a free script.</h3><p data-t="s2p">A full ad script, scene by scene. Yours to keep.</p>
           <div class="b-script" aria-hidden="true"><span>0:00</span><p data-t="b5a">Close-up: steam rising from a plate of momos.</p><span>0:04</span><p data-t="b5b">"Same taste since 2009."</p><span>0:09</span><p data-t="b5c">The shop sign, people waiting outside.</p></div></li>
-        <li class="t3"><span class="no" aria-hidden="true">03</span><h3 data-t="s3">We make the real ad.</h3><p data-t="s3p">AI scenes, voice, captions and music. No filming, no shoot day.</p><div class="how-clip" data-clip="yatra-ev"></div></li>
+        <li class="t3"><span class="no" aria-hidden="true">03</span><h3 data-t="s3">We make the real ad.</h3><p data-t="s3p">AI scenes, voice, captions and music. No filming, no shoot day.</p><div class="how-clip" data-clip="salon"></div></li>
         <li class="t4"><span class="no" aria-hidden="true">04</span><h3 data-t="s4">Preview, changes, final file.</h3><p data-t="s4p">You see a preview first. Two rounds of changes, then the final file.</p>
           <ul class="files" aria-hidden="true"><li>preview-1.mp4<small data-t="s4a">round 1</small></li><li>preview-2.mp4<small data-t="s4b">round 2</small></li><li class="fin">final.mp4<small data-t="s4c">ready to post</small></li></ul></li>
       </ol>
@@ -190,6 +181,23 @@
     <p class="wrap copy" data-t="base2">© 2026 Traction Labs, Kathmandu</p>
   </footer>
 </div>
+<button type="button" class="kat-fab" id="katFab" aria-expanded="false" aria-controls="stage"><span class="kat" id="kat"></span><span class="sr" data-t="askL">Ask Kat</span></button>
+<button type="button" class="kat-tease" id="katTease" hidden><span data-t="tease">Need an ad script? I'll write one, free.</span></button>
+<section class="katbox" id="stage" role="dialog" aria-labelledby="kbName" inert>
+  <div class="kb-head"><span class="kat mini" id="kbKat"></span><p><b id="kbName">Kat</b><small data-t="kbSub">Writes your ad script, free</small></p>
+    <button type="button" id="newChat" class="chip"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t="newChat">New chat</span></button>
+    <button type="button" class="kb-x" id="katClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="kb-hello"><p class="hi"><span data-t="hiA">Hi, I'm</span> <mark data-t="hiK">Kat</mark></p><p data-t="sub">Tell me what you sell. I'll write your ad script, free.</p></div>
+  <ol id="log"></ol><p class="sr" id="said" aria-live="polite"></p>
+  <div class="dock">
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask">
+      <label class="sr" for="askIn" data-t="askL">Ask Kat</label>
+      <input id="askIn" maxlength="160" autocomplete="off" enterkeyhint="send">
+      <button type="submit" class="go" aria-label="Send"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+</section>
 <dialog id="player" aria-labelledby="pTitle">
   <video id="film" controls playsinline preload="none"></video>
   <div class="p-side">
@@ -199,7 +207,7 @@
   <button class="close" type="button" id="close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 <noscript><p class="nojs">Traction Labs makes short video ads for Nepali businesses, from Rs. 2,000. WhatsApp / phone: +977 971-4806425. Email: tractionlabs123@gmail.com. Instagram: tractionlabs.studio</p></noscript>
-<script src="site.js?v=df022f69"></script>
-<script src="kat.js?v=d0ea98a2"></script>
+<script src="site.js?v=691c258f"></script>
+<script src="kat.js?v=d43423b6"></script>
 </body>
 </html>
