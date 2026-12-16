@@ -4,21 +4,20 @@
 // Brain: a local keyword router (EN, नेपाली, romanized). Scripts come from /api/script (Claude) when the worker has a key, else the formulas below.
 (() => {
 const T = {
-  hello:["Namaste! I'm Kat from Traction Labs. We make short video ads for Nepali businesses. What would you like to see?","नमस्ते! म Traction Labs को क्याट। हामी नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन बनाउँछौं। के हेर्न चाहनुहुन्छ?"],
-  hi:["Hi! Ask me about our ads, prices, or tell me what you sell and I'll write you a free ad script.","नमस्ते! विज्ञापन, मूल्य बारे सोध्नुहोस्, वा के बेच्नुहुन्छ भन्नुहोस्, म निःशुल्क विज्ञापन स्क्रिप्ट लेखिदिन्छु।"],
+  hi:["Hi! Ask me about our ads, prices, or tell me what you sell and I'll write you a free ad script.","नमस्ते! विज्ञापन वा मूल्यबारे सोध्नुहोस्, वा के बेच्नुहुन्छ भन्नुहोस्, म निःशुल्क विज्ञापन स्क्रिप्ट लेखिदिन्छु।"],
   work:["Here are our ads. Tap one to watch it with sound.","यी हाम्रा विज्ञापन। आवाजसहित हेर्न एउटा थिच्नुहोस्।"],
-  story:["Our story ads: a small real moment, shot like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
+  story:["Our story ads: a small real moment, that looks like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
   product:["Product ads show the thing itself, up close and good enough to want. Here's one.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। यो रह्यो एउटा।"],
   motion:["Motion graphics, built in code. These are running live, right here.","कोडमा बनेका मोसन ग्राफिक्स। यी यहीँ लाइभ चलिरहेका छन्।"],
   price:["Three packages, from Rs. 2,000. You get the exact price before we start, and it doesn't change after.","तीन प्याकेज, रु. २,००० देखि। सुरु गर्नुअघि ठ्याक्कै मूल्य भन्छौं, त्यसपछि बदलिँदैन।"],
-  time:["Your first preview comes within 48 hours of the 50% advance. Need it sooner? Rush gets you a preview in 24 hours for Rs. 1,000 more (Basic and Advanced). Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। छिटो चाहिए रु. १,००० थपेर २४ घण्टामा (बेसिक र एडभान्स्ड)। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, हो भन्नुअघि नै भन्छौं।"],
-  ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","गर्छौं, दृश्यहरू एआईले बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं एडिट गर्छौं।"],
+  time:["Your first preview comes within 48 hours of the 50% advance. Need it sooner? Rush gets you a preview in 24 hours for Rs. 1,000 more (Basic and Advanced). Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। छिटो चाहिए रु. १,००० थपेर २४ घण्टामै प्रिभ्यू (बेसिक र एडभान्स्ड)। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, तपाईंले हुन्छ भन्नुअघि नै जानकारी दिन्छौं।"],
+  ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।"],
   film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।"],
   change:["You see a preview before the final file. Two rounds of small changes are included.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।"],
   lang:["Either one. We do the voice and the captions in Nepali or in English.","दुवै हुन्छ। आवाज र क्याप्सन नेपाली वा अंग्रेजीमा बनाउन सक्छौं।"],
   about:["We're Traction Labs, a small studio in Kathmandu. We write and make short video ads for Nepali businesses, from the script to the final cut.","हामी Traction Labs, काठमाडौंको सानो स्टुडियो। नेपाली व्यवसायका लागि स्क्रिप्टदेखि अन्तिम भिडियोसम्म छोटा विज्ञापन लेख्छौं र बनाउँछौं।"],
   contact:["Talk to the team any time:","टिमसँग जुनसुकै बेला कुरा गर्नुहोस्:"],
-  free:["Yes, the script is free and yours to keep. If you want us to make it, we send a short demo and a price on WhatsApp.","हो, स्क्रिप्ट निःशुल्क, तपाईंकै हो। हामीले बनाइदिऊँ भन्नुभयो भने ह्वाट्सएपमा छोटो डेमो र मूल्य पठाउँछौं।"],
+  free:["Yes, the script is free and yours to keep. If you want us to make it, the team sends you a plan and the exact price on WhatsApp.","हो, स्क्रिप्ट निःशुल्क, तपाईंकै हो। हामीले बनाइदिऊँ भन्नुभयो भने टिमले ह्वाट्सएपमा योजना र ठ्याक्कै मूल्य पठाउँछ।"],
   lost:["I'm not sure about that one yet. I can show our ads, tell you prices, or write a free script. Or ask the team on WhatsApp.","यो कुरा मलाई थाहा भएन। म विज्ञापन देखाउन, मूल्य बताउन, वा निःशुल्क स्क्रिप्ट लेख्न सक्छु। वा टिमलाई ह्वाट्सएपमा सोध्नुहोस्।"],
   sell:["Let's write your ad. What do you sell, and where?","तपाईंको विज्ञापन लेखौं। के बेच्नुहुन्छ, कहाँ?"],
   like:a => [`Good pick: "${a.title[0]}". Tell me about your business and I'll write you one like it. What do you sell, and where?`,`राम्रो रोजाइ: "${a.title[1]}"। तपाईंको व्यवसायबारे भन्नुहोस्, म यस्तै एउटा लेखिदिन्छु। के बेच्नुहुन्छ, कहाँ?`],
@@ -29,17 +28,16 @@ const T = {
   back:["Back to your script:","फेरि तपाईंको स्क्रिप्टमा:"],
   busy:["Writing your script…","तपाईंको स्क्रिप्ट लेख्दैछु…"],
   done:["Here's your script and storyboard. It's yours, free.","यो रह्यो तपाईंको स्क्रिप्ट र स्टोरीबोर्ड। निःशुल्क, तपाईंकै हो।"],
-  ask:["Want to see it as a real video? Leave your business name and WhatsApp. The team looks at your business and sends you a demo and a price.","यसलाई साँच्चैको भिडियोमा हेर्न चाहनुहुन्छ? व्यवसायको नाम र ह्वाट्सएप छोड्नुहोस्। टिमले तपाईंको व्यवसाय हेरेर डेमो र मूल्य पठाउँछ।"],
+  ask:["Want it made into a real video? Leave your WhatsApp number (and business name, if you like). The team looks at your business and sends you a plan and the exact price.","यसलाई साँच्चैको भिडियोमा हेर्न चाहनुहुन्छ? ह्वाट्सएप नम्बर छोड्नुहोस् (चाहे व्यवसायको नाम पनि)। टिमले तपाईंको व्यवसाय हेरेर डेमो र मूल्य पठाउँछ।"],
   thanks:["Got it! The team will message you within a day.","पाएँ! टिमले एक दिनभित्र सम्पर्क गर्छ।"],
   oops:["I couldn't send that. Check your connection, or message us on WhatsApp.","पठाउन सकिनँ। इन्टरनेट जाँच्नुहोस्, वा ह्वाट्सएपमा म्यासेज गर्नुहोस्।"],
   badPhone:["Type a WhatsApp number (like 98XXXXXXXX) or an email.","ह्वाट्सएप नम्बर (जस्तै ९८XXXXXXXX) वा इमेल लेख्नुहोस्।"],
-  needName:["Type your business name.","व्यवसायको नाम लेख्नुहोस्।"],
-  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me the demo","मलाई डेमो पठाउनुहोस्"], prebook:["Set up monthly","मासिक सुरु गर्नुहोस्"],
-  wa:["WhatsApp us","ह्वाट्सएप गर्नुहोस्"], copy:["Copy script","स्क्रिप्ट कपी"], copied:["Copied","कपी भयो"],
-  frames:["Storyboard","स्टोरीबोर्ड"], idea:["Idea","आइडिया"], go:["Send","पठाउनुहोस्"],
+  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me a price","मलाई मूल्य पठाउनुहोस्"], prebook:["Set up monthly","मासिक सुरु गर्नुहोस्"],
+  wa:["WhatsApp us","ह्वाट्सएप गर्नुहोस्"],  copied:["Copied","कपी भयो"],
+  frames:["Storyboard","स्टोरीबोर्ड"], idea:["Idea","आइडिया"],
   // what the input box suggests, one after another
-  ph:[["What do you sell? e.g. momo shop in Patan","के बेच्नुहुन्छ? जस्तै: पाटनमा मम पसल"],["I run a café in Jhamsikhel","म झम्सिखेलमा क्याफे चलाउँछु"],["I have a clothing shop in Durbarmarg","मेरो दरबारमार्गमा कपडा पसल छ"],["Or ask: how much is one ad?","वा सोध्नुहोस्: एउटा विज्ञापनको कति पर्छ?"]],
-  sellPh:["e.g. Momo shop in Patan","जस्तै: पाटनमा मम पसल"], wherePh:["e.g. Himalaya Momo, Patan","जस्तै: हिमालय मम, पाटन"],
+  ph:[["What do you sell? e.g. momo shop in Patan","के बेच्नुहुन्छ? जस्तै: पाटनमा मःम पसल"],["I run a café in Jhamsikhel","म झम्सिखेलमा क्याफे चलाउँछु"],["I have a clothing shop in Durbarmarg","मेरो दरबारमार्गमा कपडा पसल छ"],["Or ask: how much is one ad?","वा सोध्नुहोस्: एउटा विज्ञापनको कति पर्छ?"]],
+  sellPh:["e.g. Momo shop in Patan","जस्तै: पाटनमा मःम पसल"], wherePh:["e.g. Himalaya Momo, Patan","जस्तै: हिमालय मःम, पाटन"],
   where:["Nice. What's it called, and where is it?","राम्रो। नाम के हो, अनि कहाँ छ?"], bizH:["What's your business?","तपाईंको व्यवसाय के हो?"], orAsk:["Or ask Kat","वा क्याटलाई सोध्नुहोस्"], endPh:["e.g. Bakery in Bhaktapur","जस्तै: भक्तपुरमा बेकरी"], answerPh:["Or type your own answer…","वा आफ्नै उत्तर लेख्नुहोस्…"],
 };
 // business types: the first thing a visitor can tap, since the free script is the point of the page
@@ -68,7 +66,7 @@ const ENGINES = [
   [`The bad ${x} follows them everywhere: the bus, the office, the dinner table.`,`त्यो नराम्रो ${x} जताततै पछ्याउँछ: बसमा, अफिसमा, खाना खाँदा।`,'"Every. Single. Day."','"हरेक। दिन।"'],
   [`It turns literal: a small grey cloud now rains on them, and only them.`,`अब साँच्चै देखिन्छ: सानो कालो बादल उसैमाथि मात्र पानी पार्छ।`,'"Why only me?"','"मलाई मात्र किन?"'],
   [`A friend turns the phone around: your business, your ${x}.`,`साथीले फोन घुमाएर देखाउँछ: तपाईंको व्यवसाय, तपाईंको ${x}।`,`"Go here. ${e[0]}"`,`"यहाँ जा। ${e[1]}"`],
-  [`Smash cut: the cloud is gone. Same person, smiling, with your ${x}.`,`झट्ट कट: बादल हरायो। उही मान्छे, मुस्कुराउँदै, तपाईंको ${x}सँग।`,'(music swells)','(संगीत चर्किन्छ)']]},
+  [`Smash cut: the cloud is gone. Same person, smiling, with your ${x}.`,`झट्ट कट: बादल हरायो। उही मान्छे, मुस्कुराउँदै, तपाईंको ${x}सँग।`,'(music swells)','(संगीत ठूलो हुँदै जान्छ)']]},
  {name:['A wrong word, a big mess','एउटा गलत शब्द, ठूलो गडबड'], title:x=>[`The wrong ${x}`,`गलत ${x}`], beats:(x,p,e)=>[
   [`${cap(p[0])} calls across the room to a cousin.`,`${p[1]} कोठाबाटै भाइलाई बोलाउँछ।`,`"Get me ${x}!"`,`"${x} ल्याइदे है!"`],
   [`The cousin nods far too confidently. Hold on his face.`,`भाइ अति नै ढुक्क भएर टाउको हल्लाउँछ। अनुहारमा रोक्ने।`,'"Leave it to me."','"म छु नि।"'],
@@ -86,9 +84,9 @@ const ENGINES = [
   [`She explains it to a stunned customer with total seriousness.`,`छक्क परेका ग्राहकलाई एकदम गम्भीर भएर बुझाउनुहुन्छ।`,`"Look at it. This is serious ${x}."`,`"हेर्नुस् त। यो साधारण ${x} होइन।"`],
   [`Silent reaction from the customer. Long hold.`,`ग्राहकको चुपचाप प्रतिक्रिया। लामो होल्ड।`,'"...Didi, I came for onions."','"...दिदी, म त प्याज किन्न आएको।"'],
   [`Didi does not stop.`,`दिदी रोकिनुहुन्न।`,`"${e[0]} Onions can wait."`,`"${e[1]} प्याज पछि।"`],
-  [`Cut: the customer at your business, convinced. Didi nods from the back.`,`कट: ग्राहक तपाईंको व्यवसायमा, पूरै मनाइएको। पछाडिबाट दिदी टाउको हल्लाउनुहुन्छ।`,'(music swells)','(संगीत चर्किन्छ)']]},
+  [`Cut: the customer at your business, convinced. Didi nods from the back.`,`कट: ग्राहक तपाईंको व्यवसायमा, पूरै मनाइएको। पछाडिबाट दिदी टाउको हल्लाउनुहुन्छ।`,'(music swells)','(संगीत ठूलो हुँदै जान्छ)']]},
  {name:['Against type','स्वभावविपरीत'], title:x=>[`Even he smiled`,`उसले पनि हाँस्यो`], beats:(x,p,e)=>[
-  [`A Loksewa topper who hasn't smiled in four years. Books, glasses, a grey room.`,`चार वर्षदेखि नहाँसेको लोकसेवा टपर। किताब, चस्मा, खैरो कोठा।`,'(clock ticking)','(घडीको टिकटिक)'],
+  [`A Loksewa topper who hasn't smiled in four years. Books, glasses, a grey room.`,`चार वर्षदेखि नहाँसेको लोकसेवा टपर। किताब, चस्मा, फुस्रो कोठा।`,'(clock ticking)','(घडीको टिकटिक)'],
   [`Friends try everything: jokes, memes, a dancing uncle. Nothing.`,`साथीहरूले सबै गरे: जोक, मिम, नाच्ने अंकल। केही भएन।`,'"Nothing works on him."','"यसलाई केही लाग्दैन।"'],
   [`Someone puts your ${x} in front of him. Everyone freezes.`,`कसैले उसको अगाडि तपाईंको ${x} राख्छ। सबै रोकिन्छन्।`,'(music cuts out)','(संगीत रोकिन्छ)'],
   [`The smallest smile. Then a big one. The friends gasp.`,`सानो मुस्कान। अनि ठूलो हाँसो। साथीहरू छक्क।`,'"Is he... smiling?"','"यो... हाँसेको हो?"'],
@@ -151,7 +149,7 @@ const scroll = () => requestAnimationFrame(() => { const st = $('#stage'); if (M
 
 // ---- while Kat thinks: a thinking orb (thinking-orbs, libraries.dev) and Claude-style words; then his reply types out word by word ----
 const VERBS = [['Discombobulating','Articulating','Brainstorming','Scheming','Percolating','Storyboarding','Chiya-brewing','Momo-folding','Plot-twisting','Punchlining','Clapperboarding','Daydreaming','Noodling','Riffing'],
-  ['सोच्दैछु','दिमाग खियाउँदै','कथा बुन्दै','चिया पकाउँदै','मम बटार्दै','ट्विस्ट खोज्दै','जोक मिलाउँदै','स्टोरीबोर्ड कोर्दै','मसला मिलाउँदै','आइडिया पकाउँदै']];
+  ['सोच्दैछु','दिमाग खियाउँदै','कथा बुन्दै','चिया पकाउँदै','मःम बेर्दै','ट्विस्ट खोज्दै','जोक मिलाउँदै','स्टोरीबोर्ड कोर्दै','मसला मिलाउँदै','आइडिया पकाउँदै']];
 let orbJs; const orbReady = () => orbJs ??= new Promise((ok, no) => { const s = el('script'); s.src = 'kat/vendor/orb.js?v=85ee75b0'; s.onload = ok; s.onerror = no; document.head.append(s); }).catch(() => {});
 function thinker() { const li = el('li','typing thinking'), orb = el('span','orb'), w = el('span','verb'), vs = VERBS[L]; let i = Math.floor(Math.random() * vs.length);
   const show = () => { w.textContent = vs[i] + '…'; w.style.animation = 'none'; void w.offsetWidth; w.style.animation = ''; }; show();
@@ -181,7 +179,7 @@ const CARDS = {
   price:() => { const ul = el('ul','prices');
     [[['Basic','बेसिक'],['from Rs. 2,000','रु. २,००० देखि'],['Up to 6 scenes and 30 seconds, captions, music and sound.','६ दृश्य र ३० सेकेन्डसम्म, क्याप्सन, संगीत र साउन्ड।']],
      [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['Up to 10 scenes and 45 seconds, plus voiceover, animated captions and your logo at the end.','१० दृश्य र ४५ सेकेन्डसम्म, साथमा आवाज, एनिमेटेड क्याप्सन र अन्त्यमा तपाईंको लोगो।'],1],
-     [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['Up to 16 scenes and 1 min 15 s, full script, the same character throughout and your real product.','१६ दृश्य र १ मिनेट १५ सेकेन्डसम्म, पूरा स्क्रिप्ट, सधैं उही पात्र र तपाईंको साँचो प्रडक्ट।']],
+     [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['Up to 16 scenes and 1 min 15 s, full script, the same character throughout and your real product.','१६ दृश्य र १ मिनेट १५ सेकेन्डसम्म, पूरा स्क्रिप्ट, सधैं उही पात्र र तपाईंकै असली प्रडक्ट।']],
      [['Monthly','मासिक'],['Rs. 18,000/mo','रु. १८,०००/महिना'],['4 Premium videos every month, a fresh ad every week.','हरेक महिना ४ प्रिमियम भिडियो, हरेक हप्ता नयाँ विज्ञापन।']]]
      .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', a[L]), el('p','', p[L])); ul.append(li); });
     return ul; },
@@ -207,25 +205,27 @@ function draw(m) { const li = el('li', m.k === 'ai' ? 'bot ai' : m.k);
   log.append(li); }
 function add(m) { S.log.push(m); save(); draw(m); chatting(); scroll(); }
 // Kat "types" for a moment with his clapper talking, then the line appears
+const heard = t => { $('#said').textContent = t; };   // screen readers hear each finished reply once, not every typed word
 const say = (text, ms = 550) => new Promise(r => { const stop = thinker(); KAT.mood('talk');
   setTimeout(async () => { stop(); const li = el('li','bot'); log.append(li); const t = typeOut(li); t.push(text); await t.end();
-    S.log.push({k:'bot', text}); save(); KAT.mood('idle'); r(); }, calm ? 0 : ms); });
+    S.log.push({k:'bot', text}); save(); heard(text); KAT.mood('idle'); r(); }, calm ? 0 : ms); });
 const card = name => add({k:'card', card:name});
 const me = text => { chips([]); add({k:'me', text}); };   // a tapped or typed message clears the old follow-ups
 
 // ---- chips under the thread + what the input box means right now ----
 const follow = el('li','follow');
-function chips(list) { chipsBox.textContent = '';
+function chips(list) { const had = chipsBox.contains(document.activeElement) && document.activeElement.matches(":focus-visible"); /* keyboard only: a tap must not pop the phone keyboard */ chipsBox.textContent = '';
   list.forEach(([label, fn, cls, ic]) => { if (!fn) return chipsBox.append(el('span','hd' + (cls ? ' ' + cls : ''), label));
     const b = el('button','chip' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.onclick = fn; if (ic) b.prepend(icon(ic)); chipsBox.append(b); });
   if (!S.log.length) { follow.remove(); $('#ask').after(chipsBox); }
-  else if (list.length) { follow.append(chipsBox); log.append(follow); } else follow.remove(); }
-const bizChips = () => [[tx('bizH')], ...BIZ.map(b => [b[L], () => noAI ? (me(b[L]), startScript(null, null, b[L])) : talk(b[L]), 'biz'])];
+  else if (list.length) { follow.append(chipsBox); log.append(follow); } else follow.remove();
+  if (had) (chipsBox.querySelector('button') || $('#askIn')).focus({preventScroll:true}); }   // keyboard users keep their place
+const bizChips = () => [[tx('bizH')], ...BIZ.map(b => [b[L], () => noAI ? (me(b[L]), startScript(null, null, b[L])) : FLOW.includes(S.step) ? local(b[L]) : talk(b[L]), 'biz'])];   // mid-script a tap answers the question, like typing
 const ask = key => [LABEL[key][L], () => { me(LABEL[key][L]); answer(key); }, key === 'script' ? 'main' : '', CHIP_ICON[key]];
 const menu = (keys = MENU.map(m => m[0])) => { input.placeholder = T.ph[0][L];
   chips(S.log.length ? keys.map(ask) : [...bizChips(), ['', null, 'br'], [tx('orAsk'), null, 'inl'], ...['work','price','film'].map(k => { const a = ask(k); a[2] = 'link'; a[3] = null; return a; })]); };
 function step() {   // show the chips the current step needs
-  input.placeholder = S.step === 'sell' ? tx(S.biz ? 'wherePh' : 'sellPh') : FLOW.includes(S.step) ? tx('answerPh') : T.ph[0][L];
+  input.placeholder = S.step === 'lead' ? tx('phone') : S.step === 'sell' ? tx(S.biz ? 'wherePh' : 'sellPh') : FLOW.includes(S.step) ? tx('answerPh') : T.ph[0][L];
   const opt = list => chips(list.map(c => [c[1+L], () => reply(c[0], c[1+L])]));
   if (S.step === 'sell') chips(S.biz ? [] : bizChips().slice(1));
   else if (S.step === 'who') opt(WHO); else if (S.step === 'edge') opt(EDGE); else if (S.step === 'act') opt(ACT);
@@ -265,7 +265,7 @@ async function startScript(sell, like, biz) {
 async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000);
   const stop = thinker();
   S.n = again ? (S.n ?? 0) + 1 : Math.floor(Math.random() * ENGINES.length);
-  let sc = null; try { const r = await fetch('/api/script', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, n:S.n, like:S.like})});
+  let sc = null; try { const r = await fetch('/api/script', {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, n:S.n, like:S.like})});
     const j = r.ok ? await r.json() : null; if (j?.beats?.length) sc = j; } catch {}
   await new Promise(r => setTimeout(r, sc || calm ? 0 : 900));   // the formulas are instant; a short think reads better
   stop(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc}); KAT.mood('yay');
@@ -274,28 +274,30 @@ async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('thin
 
 const text = sc => `${sc.title} (${sc.engine})\n\n` + sc.beats.map(b => `${b.t}  ${b.shot}\n      ${b.line}`).join('\n') + '\n\nTraction Labs · tractionlabs.tech';
 function leadForm() { const li = el('li','bot'), f = el('form','lead'), err = el('p','err'), n = el('input'), p = el('input'), b = el('button','btn', S.kind === 'monthly' ? tx('prebook') : tx('send'));
-  n.maxLength = 60; n.autocomplete = 'organization'; n.placeholder = n.ariaLabel = tx('name'); n.value = S.name || '';
-  p.maxLength = 120; p.autocomplete = 'tel'; p.placeholder = p.ariaLabel = tx('phone'); b.type = 'submit'; err.setAttribute('role','alert');
+  n.maxLength = 60; n.autocomplete = 'organization'; n.placeholder = 'Himal Momo'; n.value = S.name || '';
+  p.maxLength = 120; p.autocomplete = 'tel'; p.inputMode = 'tel'; p.placeholder = '98XXXXXXXX'; p.type = 'tel'; b.type = 'submit'; err.setAttribute('role','alert');
   f.onsubmit = async e => { e.preventDefault(); const name = n.value.trim(), c = contactIn(p.value);
     if (!c) { err.textContent = tx('badPhone'); p.focus(); return; }
     b.disabled = true; err.textContent = '';
     const ok = await sendLead(name, c);
     b.disabled = false;
-    if (!ok) { err.textContent = tx('oops'); const a = el('a','text', tx('wa')); a.href = wa(`Namaste Traction Labs! ${name}, ${sellOf()}`); a.target = '_blank'; a.rel = 'noopener'; err.append(' ', a); return; }
+    if (!ok) { err.textContent = tx('oops'); const a = el('a','text', tx('wa')); a.href = wa(`Namaste Traction Labs! ${[name, sellOf()].filter(Boolean).join(', ')}`); a.target = '_blank'; a.rel = 'noopener'; err.append(' ', a); return; }
     S.name = name; li.remove(); me([name, c.phone ? '+' + c.phone : c.email].filter(Boolean).join(' · ')); KAT.mood('love'); KAT.scene('party', 30000); await say(tx('thanks')); S.step = 'done'; S.last = 'sent'; save(); step(); };
-  f.append(n, p, b, err); li.append(f); log.append(li); scroll(); }
+  const ln = el('label', '', tx('name')), lp = el('label', '', tx('phone')); ln.append(n); lp.append(p); f.append(ln, lp, b, err); /* visible labels, not just placeholders */ li.append(f); log.append(li); scroll(); }
 // a WhatsApp number or an email, from the form or typed anywhere in the chat
 const DEV = '०१२३४५६७८९';
 function contactIn(v) { v = v.replace(/[०-९]/g, d => DEV.indexOf(d));
   const email = v.match(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i)?.[0]; if (email) return {email};
-  let d = (v.match(/(?:\+?\d[\s-]?){9,15}/)?.[0] || '').replace(/\D/g, '');
-  if (d.length === 10 && d[0] === '9') d = '977' + d;   // Nepali mobile typed without the country code
-  return d.length >= 9 && d.length <= 15 ? {phone:d} : null; }
+  const m = v.match(/\+?\d[\d\s-]{8,18}\d/g) || [];
+  for (const raw of m) { let d = raw.replace(/\D/g, '');
+    if (/^9[678]\d{8}$/.test(d)) d = '977' + d;   // Nepali mobile typed without the country code
+    if (/^9779[678]\d{8}$/.test(d) || (raw[0] === '+' && !d.startsWith('977') && d.length >= 10 && d.length <= 15 && !/^(\d)\1+$/.test(d))) return {phone:d}; }
+  return null; }
 const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}] : m.k === 'bot' || m.k === 'ai' ? [{role:'assistant', text:m.text}]
   : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
 const sellOf = () => S.sell || S.log.find(m => m.k === 'me')?.text || '';
 const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L,
-  kind:S.kind === 'monthly' ? 'monthly' : noAI ? S.kind || 'script' : 'chat', like:S.like, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
+  kind:S.kind === 'monthly' ? 'monthly' : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
   .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; save(); } return r.ok; }, () => false);
 
 // ---- Kat with Claude: /api/chat streams his reply; [[...]] tags at the end are things to show ----
@@ -305,7 +307,7 @@ async function talk(v) {
   me(v); const c = !S.phone && !S.email && contactIn(v); if (c) sendLead(S.name || '', c);   // a number typed into the chat is a lead too
   S.step = 'busy'; save(); KAT.mood('think'); document.body.classList.add('kat-busy');
   const stop = thinker(); let full = '', shown = 0, li = null, out = null, res;
-  try { res = await fetch('/api/chat', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({msgs:hist(), lang:L})}); } catch {}
+  try { res = await fetch('/api/chat', {method:'POST', signal:AbortSignal.timeout(30000), headers:{'content-type':'application/json'}, body:JSON.stringify({msgs:hist(), lang:L})}); } catch {}
   if (res?.ok && res.headers.get('content-type')?.startsWith('text/plain')) { const rd = res.body.getReader(), dec = new TextDecoder();
     for (;;) { let r; try { r = await rd.read(); } catch { break; } if (r.done) break;
       full += dec.decode(r.value, {stream:true});
@@ -315,10 +317,10 @@ async function talk(v) {
   else if (res?.ok) { const j = await res.json().catch(() => null); if (j?.fallback) noAI = true; }
   stop(); document.body.classList.remove('kat-busy');
   const said = full.replace(TAG, '').trim(), tags = [...full.matchAll(TAG)].map(t => [t[1], t[2] || '']);
-  if (!said) {   // no Claude (no key, daily cap or an error): Kat's own router answers instead
+  if (!said || tags.some(t => t[0] === 'error')) {   // no Claude, or cut off mid-reply (no key, daily cap or an error): Kat's own router answers instead
     li?.remove(); S.log.pop(); [...log.querySelectorAll('.me')].pop()?.remove(); S.step = null; save(); return local(v); }
   if (out) await out.end(); fmt(li.firstChild, said);
-  S.log.push({k:'ai', text:said}); S.step = null; S.last = null; save(); KAT.mood('yay'); setTimeout(() => KAT.mood('idle'), 1500);
+  S.log.push({k:'ai', text:said}); heard(said); S.step = null; S.last = null; save(); KAT.mood('yay'); setTimeout(() => KAT.mood('idle'), 1500);
   let next = [];
   for (const [k, a] of tags) {
     if (k === 'show' && CARDS[a]) { card(a); if (a === 'price') KAT.scene('price'); }
@@ -335,7 +337,7 @@ function doneChips() { const list = [];
 // ---- the input box ----
 $('#ask').onsubmit = e => { e.preventDefault(); const v = input.value.trim();
   if (!v) { input.focus(); KAT.mood('talk'); setTimeout(() => KAT.mood('idle'), 700); return; }
-  input.value = ''; if (S.step === 'busy') return;
+  if (S.step === 'busy') return; input.value = '';
   if (noAI || FLOW.includes(S.step)) local(v); else talk(v);
 };
 function local(v) {   // Kat's own keyword router, used when Claude is off
@@ -355,8 +357,8 @@ $('#pWa').onclick = () => { const id = $('#pWa').dataset.like; $('#player').clos
 $('#endAsk').onsubmit = e => { e.preventDefault(); const f = $('#endIn'), v = f.value.trim(); if (!v || S.step === 'busy') return f.focus(); f.value = ''; if (noAI) { me(v); startScript(v); } else talk(v); };
 $('#newChat').onclick = () => { if (S.step === 'busy') return; const keep = {name:S.name, phone:S.phone, email:S.email}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
 
-window.katAsk = key => ask(key)[1](); // buttons on the page below start the same answers as the chips
-function start() { if (S.log.length) { S.log.forEach(draw); chatting(); if (S.step === 'busy') S.step = noAI ? (S.sc ? 'done' : 'act') : null; step(); scroll(); } else menu(); }
+window.katAsk = (key, plan) => { if (S.step === 'busy') return; if (plan) { S.plan = plan; save(); } ask(key)[1](); }; // buttons on the page below start the same answers as the chips
+function start() { if (S.log.length) { S.log = S.log.filter(m => { try { draw(m); return true; } catch { return false; } }); chatting(); if (S.step === 'busy') S.step = noAI ? (S.sc ? 'done' : 'act') : null; step(); scroll(); } else menu(); }
 document.addEventListener('lang', () => { $('#endIn').placeholder = tx('endPh'); if (!S.step) menu(MORE[S.last]); else step(); });
 setLang(); start();
 })();

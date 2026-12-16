@@ -59,12 +59,12 @@ const SCHEMA = {
 };
 
 const SYSTEM = `You are Kat, the ad writer of Traction Labs, a small video-ad studio in Nepal.
-Write ONE short vertical video ad script (25-35 seconds) for a Nepali small business, using what the owner told you.
+Write ONE short vertical video ad script (20-30 seconds) for a Nepali small business, using what the owner told you.
 Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a funny misunderstanding in the first 2 seconds, everyday Kathmandu life, a real twist, the product as the hero, a clear call to action at the end.
 Pick one engine and name it in "engine": "The pain", "The misunderstanding", "Breaking news", "The wrong expert", or "Against type".
 "beats": 5-7 beats. "t" is the time range like "0-2s". "shot" says what we see (one plain sentence). "line" is the spoken line, or "" for a silent shot. The last beat is the end card with the business name and the action.
 "title" is a short catchy name for the ad. "len" is the total length like "32s".
-Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari.
+Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari for EVERY field: "title", "shot" and "line" all in Nepali, and "engine" as one of: "पीडा", "गलतफहमी", "ब्रेकिङ न्युज", "गलत विज्ञ", "उल्टो पात्र".
 Never invent prices, discounts, awards or customer counts the owner did not give. Keep it kind: no jokes about caste, religion, body or gender.`;
 
 async function script(request, env) {
@@ -85,7 +85,7 @@ async function script(request, env) {
     `Language: ${b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en'}`,
   ].filter(Boolean).join('\n');
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
   let res;
   try {
     res = await client.beta.messages.create({
@@ -117,8 +117,8 @@ const CHAT = `You are Kat, the friendly ad writer of Traction Labs, a small AI v
 
 Your goal, in this order:
 1. Get to know them: what they sell, where, who buys from them, and what makes them better than the shop next door. Ask ONE short question at a time, at most 3 questions in total. If they already told you something, never ask it again.
-2. When you know enough (or they ask for it), write them a free 25-35 second vertical video ad script.
-3. Then offer the next step: "Want this made into a real demo video? Leave your WhatsApp number or email and the team will send a demo and a price." End that message with [[form]]. WhatsApp or email is required for a demo; nothing else is.
+2. When you know enough (or they ask for it), write them a free 20-30 second vertical video ad script.
+3. Then offer the next step: "Want this made into a real video? Leave your WhatsApp number or email and the team will send you a plan and the exact price." End that message with [[form]]. WhatsApp or email is required for a quote; nothing else is.
 If they ask about something else (prices, our ads, how it works), answer briefly and truthfully, then steer back to their business.
 
 Script format (keep exactly this shape, one beat per line):
@@ -132,7 +132,7 @@ Facts you may use (never invent others: no fake clients, numbers, discounts or r
 - Basic from Rs. 2,000: up to 6 AI scenes, up to 30 seconds, Nepali or English captions, music and sound. Bonus: a ready caption and hashtags.
 - Advanced from Rs. 4,000 (most popular): everything in Basic plus up to 10 scenes, up to 45 seconds, AI voiceover in Nepali or English, animated captions, motion graphics like iPhone and WhatsApp chats, we polish the script and hook, branded end card with logo and contact. Bonus: 2 different hooks to test.
 - Premium from Rs. 6,000: everything in Advanced plus up to 16 scenes, up to 1 min 15 s, full script written, the same AI character in every scene, their real product placed in the scenes. Bonus: a 15-second cut, a square 1:1 version and 3 hooks to test.
-- Monthly growth pack: 4 Premium videos every month, Rs. 18,000/month instead of Rs. 24,000.
+- Monthly growth pack: 4 Premium videos every month, Rs. 18,000/month instead of Rs. 24,000. All Premium bonuses included.
 - Rush: preview in 24 hours for Rs. 1,000 more (Basic and Advanced only).
 - Bonus values: Basic bonus worth Rs. 500, Advanced bonus worth Rs. 1,000, Premium bonus worth Rs. 2,500.
 - More scenes, a longer ad, extra versions or sizes and rush delivery change the price. They get the exact price before we start; it doesn't change once agreed.
@@ -145,7 +145,7 @@ Tone: warm, quick, a little playful, like a helpful friend. Short messages: 1-3 
 
 Actions: you may end a message with tags on their own last line. The page hides them and acts on them:
 [[show:work]] our ads, [[show:story]] film-style ads, [[show:product]] a product ad, [[show:motion]] motion graphics, [[show:price]] the price cards, [[show:contact]] our contact links. Use one only when it helps.
-[[form]] the demo form (WhatsApp or email). Use it after a script, or whenever they want a demo, a price quote or to be contacted.
+[[form]] the contact form (WhatsApp or email). Use it after a script, or whenever they want a price quote or to be contacted.
 [[chips:reply one|reply two|reply three]] 2-3 short replies the visitor might tap next, in their language, written as the visitor speaking (e.g. "Make it funnier", "How much would this cost?"). Add chips to almost every message, but not with [[form]].
 If the visitor already shared a phone number or email in the chat, thank them, say the team will reach out on WhatsApp or email, and do not ask again.
 Keep it kind: no jokes about caste, religion, body or gender.`;
@@ -165,7 +165,7 @@ async function chat(request, env) {
   if (msgs.at(-1)?.role !== 'user') return json({ error: 'bad request' }, 400);
   if (await over(env, request, 'chat', 80)) return json({ fallback: true, limited: true });
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
   const stream = client.beta.messages.stream({
     model: env.MODEL || 'claude-haiku-5-5',
     max_tokens: 8000,
@@ -197,11 +197,12 @@ async function lead(request, env) {
   const b = await body(request);
   if (!b) return json({ error: 'bad request' }, 400);
   const name = str(b.name, 60) || 'Kat chat', phone = String(b.phone ?? '').replace(/\D/g, ''), email = str(b.email, 120);
-  const okPhone = phone.length >= 9 && phone.length <= 15, okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const okPhone = /^9779[678]\d{8}$/.test(phone) || (!phone.startsWith('977') && phone.length >= 10 && phone.length <= 15 && !/^(\d)\1+$/.test(phone)),   // Nepali mobile, or a foreign number
+        okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!okPhone && !okMail) return json({ error: 'phone or email' }, 400);
   if (!env.DB) return json({ error: 'no db' }, 503);
   if (await over(env, request, 'lead', 5)) return json({ error: 'limit' }, 429);
-  const kind = ['script', 'monthly', 'like', 'chat'].includes(b.kind) ? b.kind : 'script';
+  const kind = (['script', 'monthly', 'like', 'chat'].includes(b.kind) ? b.kind : 'script') + (['Basic', 'Advanced', 'Premium'].includes(b.plan) ? ' · ' + b.plan : '');   // the package button they pressed
   const row = [name, okPhone ? phone : '', okMail ? email : '', str(b.sell, 120), str(b.who, 80), str(b.edge, 80), str(b.act, 80), b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en', kind, str(b.like, 40), str(b.script, 4000)];
   await env.DB.prepare('INSERT INTO leads (name, phone, email, sell, who, edge, act, lang, kind, liked, script) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(...row).run();
   if (env.MAIL && env.ALERT_TO) await alert(env, row).catch(e => console.error('mail', e));
@@ -247,6 +248,8 @@ async function files(request, env) {
   if (request.method !== 'GET' || res.status !== 200) return res;
   const headers = new Headers(res.headers);
   headers.set('accept-ranges', 'bytes');
+  headers.set('cache-control', 'public, max-age=604800');   // media has no ?v= hash: 7 days, not immutable
+  headers.set('x-content-type-options', 'nosniff');
   const m = /^bytes=(\d*)-(\d*)$/.exec(range || '');
   if (!m || (!m[1] && !m[2])) return new Response(res.body, { headers });
 

@@ -4,11 +4,24 @@ import pathlib, re
 root = pathlib.Path(__file__).resolve().parent
 idx = (root/'index.html').read_text()
 fonts = re.search(r'<link rel="preconnect".*?display=swap">', idx, re.S).group(0)
-icon = re.search(r'<link rel="icon".*?>', idx).group(0)
 logo = '<svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg>'
 foot = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#', 'href="/#').replace(' data-t="', ' data-x="')
 foot = re.sub(r' data-x="[^"]*"', '', foot)
 css = re.search(r'style\.css\?v=[0-9a-f]+', idx).group(0)
+
+def seo(slug, title, desc):
+    # 404 gets no canonical (it is served at whatever path was wrong) and is kept out of search
+    url = 'https://tractionlabs.tech/' + ('' if slug == 'index' else slug)
+    head = '<meta name="robots" content="noindex">' if slug == '404' else f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+    return f'''{head}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traction Labs">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://tractionlabs.tech/media/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'''
 
 def page(slug, title, desc, body):
     return f'''<!DOCTYPE html>
@@ -19,17 +32,19 @@ def page(slug, title, desc, body):
 <title>{title} · Traction Labs</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#FFFFFF">
-{icon}
+{seo(slug, title + ' · Traction Labs', desc)}
 {fonts}
-<link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="/{css}">
 </head>
 <body class="textpage">
 <header class="top">
   <a class="brand" href="/" aria-label="Traction Labs home">{logo}<span>Traction Labs</span></a>
-  <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="about.html"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
-  <div class="end"><a class="cta" href="/">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/about"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
+  <div class="end"><a class="cta" href="/">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/about">About</a><a href="/contact">Contact</a></nav></details></div>
 </header>
 <main class="doc">
+<p class="ne-note" hidden lang="ne">यो पृष्ठ अहिले अंग्रेजीमा मात्र छ। <a href="/">नेपालीमा गृहपृष्ठ</a></p>
+<script>try{{if(localStorage.getItem("lang")==="1")document.querySelector(".ne-note").hidden=false}}catch(e){{}}</script>
 {body}
 </main>
 {foot}
@@ -57,7 +72,7 @@ about = hero('About', 'We make ads for businesses that never had one.',
 </section>''' + \
 split('What we do', '<p>Most small businesses here know they need video, but a shoot costs too much and takes too long. So we skip the shoot. We write the script, make the scenes with AI, and finish the ad by hand: voice, captions, music and the edit.</p>') + \
 split('Who it\'s for', '<p>Owners who sell something real and want more people to know about it. You don\'t need a marketing team, a script or a camera. You need to tell us what you sell and who buys it.</p>') + \
-split('Why Kat', '<p>Kat is the little cloud on our home page. He asks you three questions and writes a free ad script and storyboard on the spot, before you pay anything. We\'d rather show you what your ad could say than ask you to book a call.</p>') + \
+split('Why Kat', '<p>Kat is the little cloud on our home page. He asks you three questions and writes a free ad script, scene by scene, on the spot, before you pay anything. We\'d rather show you what your ad could say than ask you to book a call.</p>') + \
 split('How we work', '''<ol class="cards">
 <li><b>Script first</b><span>Every ad is written for one business, never a template.</span></li>
 <li><b>Preview before final</b><span>Two rounds of changes are included.</span></li>
@@ -69,7 +84,7 @@ split('The facts', '''<dl class="facts">
 <dt>Makes</dt><dd>Short vertical video ads, scripts and motion graphics</dd>
 <dt>Languages</dt><dd>Nepali and English</dd>
 <dt>Starts from</dt><dd>Rs. 2,000 for a Basic ad up to 30 seconds</dd>
-</dl><p class="more">Questions? See the <a href="contact.html">contact page</a>.</p>''') + END
+</dl><p class="more">Questions? See the <a href="/contact">contact page</a>.</p>''') + END
 
 contact = hero('Contact', 'Talk to a person.', 'Kat on the home page answers most questions and writes your free script. For anything else, we\'re one message away.') + \
 f'''<section class="wrap reach">
@@ -112,11 +127,11 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>What we collect</h2>
 <h3>What you tell Kat</h3>
-<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server to write your script.</p>
+<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to Anthropic (the maker of Claude, the AI behind Kat) so Kat can reply and write your script.</p>
 <h3>Details you send us</h3>
-<p>If you fill in the form to hear back from us, we store your name, phone number, your answers, the script Kat wrote, which ads you liked and the time you sent it.</p>
+<p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
 <h3>A visit counter</h3>
-<p>To stop abuse, our server counts how many scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
+<p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
 <h3>What stays in your browser</h3>
 <p>Your browser keeps your chat, your language choice and whether you've seen the opening animation, so the page remembers you next time. This is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
 <h3>Messages</h3>
@@ -124,14 +139,14 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>How we use it</h2>
 <ul>
-<li>To write your ad script and storyboard.</li>
+<li>To write your ad script.</li>
 <li>To reply to you, quote a price and make your ad.</li>
 <li>To keep the site working and safe from abuse.</li>
 </ul>
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
 
 <h2>AI and your answers</h2>
-<p>Kat's scripts are written by Claude, an AI model made by Anthropic. Your chat answers are sent to Anthropic to write the script and are handled under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If the AI isn't available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
+<p>Kat's replies and scripts are written by Claude, an AI model made by Anthropic. Your chat answers are sent to Anthropic to write the script and are handled under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If the AI isn't available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
 
 <h2>Who else handles data</h2>
 <ul>
@@ -170,13 +185,13 @@ terms = f'''<div class="wrap narrow">
 <p class="fine">Last updated {UPDATED}</p>
 
 <h2>The agreement</h2>
-<p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}, Kathmandu. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
+<p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
 
 <h2>What we do</h2>
 <p>We write and make short video ads, mostly vertical (9:16) for Reels, TikTok and Facebook, in Nepali or English. What's included in your ad (length, number of ads, language, music) is set out in your quote.</p>
 
 <h2>The free script</h2>
-<p>The script and storyboard Kat writes are free, and you don't have to buy anything. You may use them as you like. Kat is an AI and can get things wrong, so check facts, prices and claims in any script before you use it.</p>
+<p>The script Kat writes is free, and you don't have to buy anything. You may use them as you like. Kat is an AI and can get things wrong, so check facts, prices and claims in any script before you use it.</p>
 
 <h2>Quotes and payment</h2>
 <ul>
@@ -231,10 +246,23 @@ def legal(body):
     return hero(eyebrow,h1,upd)+f'<div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol>{toc}</ol></nav><article class="legal-text">{text}</article></div>'
 privacy, terms = legal(privacy), legal(terms)
 
+# Our Work: every ad in site.js ADS (one list, so new ads show up here too), plain <video> cards, no JS
+import json as _json
+_ads = _json.loads(_re.sub(r'([{,]\s*)(\w+):', r'\1"\2":', _re.search(r'const ADS = (\[.*?\]);', (root/'site.js').read_text(), _re.S).group(1).replace("'", '"')).replace(',\n]', ']'))
+assert _ads and all('id' in a for a in _ads), 'ADS list not parsed'
+_ads.sort(key=lambda a: a['tag'][0] != 'Client')
+_card = lambda a: f'''<li><video controls playsinline preload="none" poster="work/{a['id']}.jpg"><source src="work/{a['id']}-720.mp4" media="(max-width:720px)"><source src="work/{a['id']}.mp4"></video>
+<span class="tag{' client' if a['tag'][0]=='Client' else ''}">{a['tag'][0]}</span><b>{a['title'][0]}</b><small>{a['who'][0]} · {a['len']}</small></li>'''
+work = hero('Our work', 'Our ads, in one place.', 'Client ads first, then demos we made for made-up shops to show what is possible. Tap any ad to watch it with sound.') + \
+  '<style>.allads{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;padding-block:2.5rem}.allads li{position:relative;display:grid;gap:.35rem}.allads video{width:100%;aspect-ratio:9/16;border-radius:1rem;background:var(--ink)}.allads small{opacity:.7}</style>' + \
+  '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
+
 for slug, title, desc, body in [
     ('about', 'About', 'Traction Labs is a small video ad studio in Kathmandu that writes and makes short ads for Nepali businesses.', about),
     ('contact', 'Contact', 'How to reach Traction Labs: WhatsApp, email and social.', contact),
     ('privacy', 'Privacy policy', 'What Traction Labs collects on tractionlabs.tech, why, and how to have it deleted.', privacy),
+    ('work', 'Our work', 'Every video ad Traction Labs has made: client ads and demos for Nepali businesses.', work),
+    ('404', 'Page not found', 'This page does not exist.', hero('404', 'This page does not exist.', 'The link may be old or mistyped.') + '<section class="wrap"><p><a class="btn" href="/">Go to the home page</a></p><p>Or message us: ' + WA + '</p></section>'),
     ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
 print('ok')

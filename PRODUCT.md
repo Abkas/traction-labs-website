@@ -19,7 +19,9 @@ Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, wr
 We write the script and make the whole ad, without a film crew or shoot day.
 
 ## Capabilities and Constraints
-- Prices (owner, 2026-12-15): single ad **from Rs. 2,000**; launch pack = 3 ads (price not set yet, card shows no figure); monthly = "Coming soon", pre-book through Kat.
+- Prices (owner's rate card, 2026-12-16; source of truth ~/Projects/web/video_reference/business/pricing/pricing.json): Basic **from Rs. 2,000**, Advanced from Rs. 4,000 (most popular), Premium from Rs. 6,000; Monthly growth pack 4 Premium videos Rs. 18,000/mo (was 24,000). Rush: 24 h preview + Rs. 1,000 (Basic/Advanced). Bonus values shown: 500 / 1,000 / 2,500. Free remake once if they don't love the first preview.
+- Free draft script + storyboard from Kat stays (owner OK 2026-12-16, even though the rate card doesn't list it).
+- No scarcity lines ("only N a week"): the team has no real limit. Urgency only from real dated offers. Offer plan: video_reference/business/offer/01_hormozi_offer.md.
 - 50% advance, watermarked preview, 2 rounds of small changes free, rest paid before the final file.
 - Vertical 9:16, 1080x1920. Nepali or English.
 - Site must work in English and Nepali (switch).
@@ -37,7 +39,7 @@ The user asked for a site that is unique, fun to navigate, with working hover an
 - The site shows two Yatra Rental client ads and two demo ads for made-up shops, labelled as such. No written customer review exists yet.
 - No real reviews yet. Sample reviews must be labelled "Sample" and must not go on the live site.
 - Total video count: not confirmed.
-- Confirmed by the owner 2026-12-14: "30-second ad in 3 days" holds for clients; Yatra Rental ads may be shown; meetings open every day (Cal.com 9am-5pm, all 7 days).
+- Owner 2026-12-16: first preview within **48 hours** of the advance (replaces "30-second ad in 3 days"). Confirmed 2026-12-14: Yatra Rental ads may be shown; meetings open every day (Cal.com 9am-5pm, all 7 days).
 
 ## Product Principles
 - Kat leads: tell Kat about your business, get a script free, earn the ad.

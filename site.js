@@ -22,44 +22,44 @@ const MOTION = [
 
 // Nepali text by data-t key; English lives in the HTML.
 const NE = {
-  s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो पटक', s4b:'दोस्रो पटक', s4c:'पोस्ट गर्न तयार',
-  fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नु पर्दैन',
-  gSc:'नमुना स्क्रिप्ट · मम पसल',
-  gCta:'तपाईंको व्यवसायका लागि पनि चाहियो?', gCtaP:'क्याटले पहिले स्क्रिप्ट लेख्छ। निःशुल्क।', gCtaB:'मेरो निःशुल्क स्क्रिप्ट',
+  s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मःम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो सुधार', s4b:'दोस्रो सुधार', s4c:'पोस्ट गर्न तयार',
+  fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नुपर्दैन',
+  gSc:'नमुना स्क्रिप्ट · कपडा पसल',
+  gCta:'तपाईंको व्यवसायका लागि पनि चाहियो?', gCtaP:'क्याटले पहिले स्क्रिप्ट लेख्छ। निःशुल्क।', gCtaB:'निःशुल्क स्क्रिप्ट लिनुहोस्',
   inclE:'भुक्तानी', faqMore:'अरू केही? क्याटलाई सोध्नुहोस्',
-  skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, तपाईंका लागि लेखेर र बनाएर।',
+  skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, हामी लेखिदिन्छौं र बनाइदिन्छौं।',
   hiA:'नमस्ते, म', hiK:'क्याट', sub:'के बेच्नुहुन्छ भन्नुहोस्। म तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छु।',
   nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू',
   howE:'कसरी काम गर्छ', howH:'एउटा म्यासेजदेखि तयार विज्ञापनसम्म।',
-  s1:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्।', s1p:'तीन छोटा प्रश्न: को किन्छ, तपाईं किन, अनि के गर्ने।',
+  s1:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्।', s1p:'तीन छोटा प्रश्न: को किन्छ, तपाईंकहाँ नै किन, अनि ग्राहकले के गर्ने।',
   s2:'निःशुल्क स्क्रिप्ट लिनुहोस्।', s2p:'पूरा विज्ञापन स्क्रिप्ट र ३ फ्रेमको स्टोरीबोर्ड। तपाईंकै हो।',
-  s3:'हामी साँच्चैको विज्ञापन बनाउँछौं।', s3p:'एआई दृश्य, आवाज, क्याप्सन र संगीत। खिच्नु पर्दैन, सुटिङ दिन पर्दैन।',
+  s3:'हामी साँच्चैको विज्ञापन बनाउँछौं।', s3p:'एआई दृश्य, आवाज, क्याप्सन र संगीत। खिच्नुपर्दैन, सुटिङ गर्नुपर्दैन।',
   s4:'प्रिभ्यू, परिवर्तन, अन्तिम फाइल।', s4p:'पहिले प्रिभ्यू हेर्नुहुन्छ। दुई पटक परिवर्तन, अनि अन्तिम फाइल।',
-  workE:'हाम्रा विज्ञापन', workH:'साँच्चैका विज्ञापन, टेम्प्लेट होइन।', workP:'हरेक विज्ञापन एउटै व्यवसायका लागि लेखिएको स्क्रिप्टबाट सुरु हुन्छ। आवाजसहित हेर्न जुनसुकै थिच्नुहोस्।',
-  b5a:'नजिकबाट: ममको प्लेटबाट उठ्दो बाफ।', b5b:'"२००९ देखि उही स्वाद।"', b5c:'पसलको साइनबोर्ड, बाहिर पर्खिरहेका मान्छे।',
+  workE:'हाम्रा विज्ञापन', workH:'साँच्चैका विज्ञापन, टेम्प्लेट होइन।', workP:'हरेक विज्ञापन त्यही एउटा व्यवसायका लागि मात्र लेखिएको स्क्रिप्टबाट सुरु हुन्छ। आवाजसहित हेर्न जुनसुकै थिच्नुहोस्।', workAll:'हाम्रा सबै विज्ञापन',
+  b5a:'नजिकबाट: मःमको प्लेटबाट उठिरहेको बाफ।', b5b:'"२००९ देखि उही स्वाद।"', b5c:'पसलको साइनबोर्ड, बाहिर पर्खिरहेका मान्छे।', b6a:'नजिकबाट: र्‍याकबाट पट्याइएको कुर्ता झिकिँदै।', b6b:'"काठमाडौंमै बनेको, तपाईंकै नापमा बनेजस्तो।"', b6c:'पसलको ऐनाअगाडि घुम्दै ऊ मुस्कुराउँछे।',
   inclH:'आधा तिरेर सुरु। बाँकी, मन परेपछि।',
   pay1:'आइडिया पठाउनुहोस्', pay1p:'क्याटसँग कुरा गर्नुहोस् वा भ्वाइस नोट पठाउनुहोस्। स्क्रिप्ट चाहिँदैन।', p1w:'(रु. ५०० बराबर)', p2w:'(रु. १,००० बराबर)', p3w:'(रु. २,५०० बराबर)',
-  p1l1:'६ दृश्यसम्म, ३० सेकेन्डसम्म', p1l2:'नेपाली वा अंग्रेजी क्याप्सन', p1l3:'संगीत र साउन्ड, पोस्ट गर्न तयार', bonus:'निःशुल्क बोनस', p1x:'पोस्टका लागि तयार क्याप्सन र ह्यासट्याग।', pTag:'सबैभन्दा रोजिएको', p2l0:'बेसिकका सबै, साथमा:', p2l1:'१० दृश्यसम्म, ४५ सेकेन्डसम्म', p2l2:'नेपाली वा अंग्रेजीमा आवाज', p2l3:'एनिमेटेड क्याप्सन र च्याट स्क्रिनका ग्राफिक्स', p2l4:'तपाईंको लोगो र सम्पर्कसहितको अन्तिम कार्ड', p2x:'पहिलो ३ सेकेन्डका २ फरक सुरुवात, कुनले बढी मान्छे रोक्छ जाँच्न।', p3l0:'एडभान्स्डका सबै, साथमा:', p3l1:'१६ दृश्यसम्म, १ मिनेट १५ सेकेन्डसम्म', p3l2:'पूरा स्क्रिप्ट हामी लेख्छौं', p3l3:'हरेक दृश्यमा उही पात्र', p3l4:'तपाईंको साँचो प्रडक्ट दृश्यमा', p3x:'१५ सेकेन्डको कट, वर्गाकार १:१ संस्करण र ३ फरक सुरुवात।', mE:'मासिक ग्रोथ प्याक', mH:'हरेक महिना ४ प्रिमियम भिडियो', mP:'हरेक हप्ता नयाँ विज्ञापन, तपाईंको पेज कहिल्यै सुनसान हुँदैन। प्रिमियमका सबै बोनस समावेश।', mWas:'रु. २४,०००', mNow:'रु. १८,०००/महिना', mSave:'रु. ६,००० बचत', rushB:'छिटो चाहियो? रश: २४ घण्टामा प्रिभ्यू, + रु. १,०००', priceNote:'(बेसिक र एडभान्स्ड)। बढी दृश्य, लामो विज्ञापन वा थप साइज चाहिए पनि मूल्य फरक पर्छ। सुरु गर्नुअघि ठ्याक्कै मूल्य भन्छौं, त्यसपछि बदलिँदैन।', mB:'मासिकबारे सोध्नुहोस्', k1:'२ पटक परिवर्तन', k1p:'टेक्स्ट वा टाइमिङ जस्ता साना सुधार निःशुल्क।', k2:'वाटरमार्क प्रिभ्यू', k2p:'बाँकी तिर्नुअघि पूरा भिडियो हेर्नुहोस्।', k3:'ठाडो ९:१६, HD', k3p:'रिल्स, टिकटक र स्टोरीजका लागि तयार।', k4:'तपाईंकै हुन्छ', k4p:'पूरा तिरेपछि जुनसुकै पेजमा चलाउनुहोस्।', prE:'हाम्रो वाचा', prH:'मन पराउनुहोस्, नत्र फेरि बनाउँछौं। निःशुल्क।', prP:'पहिलो प्रिभ्यू मन परेन? एक पटक सुरुदेखि फेरि बनाउँछौं, कुनै थप शुल्क बिना। बाँकी रकम खुसी भएपछि मात्र।', pay4:'मन पर्यो? बाँकी तिर्नुहोस्', pay4p:'अन्तिम फाइल तपाईंको। मन परेन भने एक पटक निःशुल्क फेरि बनाउँछौं।', pay2:'योजना र ठ्याक्कै मूल्य', pay2p:'दृश्य, लम्बाइ र इफेक्ट हेरेर। एक पटक मिलेपछि बदलिँदैन।',
+  p1l1:'६ दृश्यसम्म, ३० सेकेन्डसम्म', p1l2:'नेपाली वा अंग्रेजी क्याप्सन', p1l3:'संगीत र साउन्ड, पोस्ट गर्न तयार', bonus:'निःशुल्क बोनस', p1x:'पोस्टका लागि तयार क्याप्सन र ह्यासट्याग।', pTag:'धेरैले रोजेको', p2l0:'बेसिकमा भएका सबै, थप:', p2l1:'१० दृश्यसम्म, ४५ सेकेन्डसम्म', p2l2:'नेपाली वा अंग्रेजीमा भ्वाइसओभर', p2l3:'एनिमेटेड क्याप्सन र च्याट स्क्रिनका ग्राफिक्स', p2l4:'तपाईंको लोगो र सम्पर्कसहितको अन्तिम कार्ड', p2x:'पहिलो ३ सेकेन्डका २ फरक सुरुवात, कुनले बढी मान्छे रोक्छ जाँच्न।', p3l0:'एडभान्स्डमा भएका सबै, थप:', p3l1:'१६ दृश्यसम्म, १ मिनेट १५ सेकेन्डसम्म', p3l2:'पूरा स्क्रिप्ट हामी लेख्छौं', p3l3:'हरेक दृश्यमा उही पात्र', p3l4:'तपाईंकै असली प्रडक्ट दृश्यमा', p3x:'१५ सेकेन्डको कट, वर्गाकार १:१ संस्करण र ३ फरक सुरुवात।', mE:'मासिक ग्रोथ प्याक', mH:'हरेक महिना ४ प्रिमियम भिडियो', mP:'हरेक हप्ता नयाँ विज्ञापन, तपाईंको पेज कहिल्यै सुनसान हुँदैन। प्रिमियमका सबै बोनस समावेश।', mWas:'रु. २४,०००', mNow:'रु. १८,०००/महिना', mSave:'रु. ६,००० बचत', rushB:'छिटो चाहियो? अर्जेन्ट: २४ घण्टामा प्रिभ्यू, + रु. १,०००', priceNote:'(बेसिक र एडभान्स्ड)। बढी दृश्य, लामो विज्ञापन वा थप साइज चाहिए पनि मूल्य फरक पर्छ। सुरु गर्नुअघि ठ्याक्कै मूल्य भन्छौं, त्यसपछि बदलिँदैन।', mB:'मासिकबारे सोध्नुहोस्', k1:'२ पटक परिवर्तन', k1p:'टेक्स्ट वा टाइमिङ जस्ता साना सुधार निःशुल्क।', k2:'वाटरमार्कसहितको प्रिभ्यू', k2p:'बाँकी तिर्नुअघि पूरा भिडियो हेर्नुहोस्।', k3:'ठाडो ९:१६, HD', k3p:'रिल्स, टिकटक र स्टोरीजका लागि तयार।', k4:'तपाईंकै हुन्छ', k4p:'पूरा तिरेपछि जुनसुकै पेजमा चलाउनुहोस्।', prE:'हाम्रो वाचा', prH:'मन परेन भने फेरि बनाउँछौं, निःशुल्क।', prP:'पहिलो प्रिभ्यू मन परेन? एक पटक सुरुदेखि फेरि बनाउँछौं, कुनै थप शुल्क बिना। बाँकी रकम खुसी भएपछि मात्र।', pay4:'मन पर्‍यो? बाँकी तिर्नुहोस्', pay4p:'अन्तिम फाइल तपाईंको। मन परेन भने एक पटक निःशुल्क फेरि बनाउँछौं।', pay2:'योजना र ठ्याक्कै मूल्य', pay2p:'दृश्य, लम्बाइ र इफेक्ट हेरेर। एक पटक मिलेपछि बदलिँदैन।',
   pay3:'५०% अग्रिम, ४८ घण्टामा प्रिभ्यू', pay3p:'वाटरमार्कसहितको पूरा विज्ञापन हेर्नुहोस्।', payBy:'तिर्ने माध्यम', payBank:'बैंक ट्रान्सफर वा QR',
   reelSnd:'आवाजका लागि थिच्नुहोस्', reelOn:'आवाज खुला', reelWant:'मलाई पनि यस्तै चाहियो',
   priceE:'मूल्य', priceH:'सजिलो मूल्य। काम सुरु गर्नुअघि नै ठ्याक्कै मूल्य थाहा हुन्छ।',
   p1:'बेसिक', p1a:'रु. २,००० देखि', p1p:'साधारण प्रमोसन र अफरका लागि', p1b:'क्याटसँग सुरु गर्नुहोस्',
-  p2:'एडभान्स्ड', p2a:'रु. ४,००० देखि', p2p:'कथा शैलीका विज्ञापनका लागि', p2b:'टिमलाई सोध्नुहोस्',
-  p3:'प्रिमियम', p3a:'रु. ६,००० देखि', p3p:'लन्च र ब्रान्ड क्याम्पेनका लागि', p3b:'प्रि-बुक गर्नुहोस्',
+  p2:'एडभान्स्ड', p2a:'रु. ४,००० देखि', p2p:'कथा शैलीका विज्ञापनका लागि', 
+  p3:'प्रिमियम', p3a:'रु. ६,००० देखि', p3p:'लन्च र ब्रान्ड क्याम्पेनका लागि', 
   faqH:'प्रश्नहरू',
-  q1:'मलाई खिच्नुपर्छ?', a1:'पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।',
-  q2:'एआई प्रयोग गर्नुहुन्छ?', a2:'गर्छौं, दृश्यहरू एआईले बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं एडिट गर्छौं।',
-  q3:'कति दिन लाग्छ?', a3:'५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, हो भन्नुअघि नै भन्छौं।',
+  q1:'मेरो भिडियो खिच्नुपर्छ?', a1:'पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।',
+  q2:'एआई प्रयोग गर्नुहुन्छ?', a2:'हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।',
+  q3:'कति दिन लाग्छ?', a3:'५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, तपाईंले हुन्छ भन्नुअघि नै जानकारी दिन्छौं।',
   q4:'स्क्रिप्ट साँच्चै निःशुल्क हो?', a4:'हो। क्याटले लेख्छ र त्यो तपाईंकै हो, विज्ञापन अर्डर नगरे पनि।',
   q5:'परिवर्तन माग्न मिल्छ?', a5:'अन्तिम फाइलअघि वाटरमार्कसहितको प्रिभ्यू हेर्नुहुन्छ। टेक्स्ट वा टाइमिङ जस्ता साना सुधार दुई पटकसम्म निःशुल्क। नयाँ दृश्यको थप शुल्क लाग्छ।',
   q6:'तयार विज्ञापन कसको हुन्छ?', a6:'पैसा तिरेपछि तपाईंकै। जुनसुकै पेज वा एकाउन्टमा चलाउनुहोस्।',
   fE:'अंकमा', fH:'सानो स्टुडियो, सिधा जवाफ।', fa1:'१०+', fa1l:'व्यवसायका लागि विज्ञापन बनाइसक्यौं',
   fa2:'४८ घण्टा', fa2l:'अग्रिमपछि पहिलो प्रिभ्यूसम्म',
-  fa3:'रु. २,०००', fa3l:'बाट एउटा विज्ञापन सुरु हुन्छ',
+  fa3:'रु. २,०००', fa3l:'देखि एउटा विज्ञापन सुरु हुन्छ',
   fa4:'निःशुल्क', fa4l:'स्क्रिप्ट, विज्ञापन अर्डर नगरे पनि',
   endH:'के बेच्नुहुन्छ?', endP:'यहाँ लेख्नुहोस्। क्याटले तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ।',
   fAbout:'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।', f1:'विज्ञापन', f2:'कम्पनी', f3:'कानुनी', base2:'© २०२६ Traction Labs, काठमाडौं',
-  askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा', nCta:'क्याटलाई सोध्नुस्',
+  askL:'क्याटलाई सोध्नुहोस्', send:'पठाउनुहोस्', want:'मलाई पनि यस्तै चाहियो', base:'© २०२६ Traction Labs, काठमाडौं', newChat:'नयाँ कुरा', nCta:'क्याटसँग कुरा',
 };
 const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['Tap for sound', NE.reelSnd], on:['Sound on', NE.reelOn], want:['I want one like this', NE.reelWant], prev:['Previous ad','अघिल्लो'], next:['Next ad','अर्को'] };
 
@@ -92,6 +92,10 @@ function sync() { $$('[data-loop]').forEach(v => { const go = !calm && !$('#play
 const watcher = new IntersectionObserver(es => { es.forEach(e => onScreen[e.isIntersecting ? 'add' : 'delete'](e.target)); sync(); }, {threshold:.25});
 
 // one ad card for chat answers
+// Kat's "Show motion graphics": the live pieces, each a small page; native lazy-loading keeps off-screen ones idle
+function motionCard(m) { const li = el('div','mo'), fr = el('span','frame'), f = el('iframe'), a = el('a','', m.name[L]);
+  f.loading = 'lazy'; f.title = m.name[0]; f.tabIndex = -1; f.src = `motion/${m.slug}/live.html`;
+  a.href = `motion/${m.slug}/out.mp4`; a.target = '_blank'; a.rel = 'noopener'; fr.append(f); li.append(fr, a); return li; }
 function adCard(a) { const b = el('button','ad'), shot = el('span','shot'), pill = el('span','pill'); b.type = 'button';
   pill.append(icon('play')); shot.append(loop(a.id), el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), pill); b.append(shot, el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`));
   b.onclick = () => play(a.id); watcher.observe(shot.firstChild); return b; }
@@ -112,7 +116,7 @@ else document.addEventListener('kat', () => KAT.mood('wave'), {once:true});
 
 // ---- language ----
 function setLang() {
-  root.lang = L ? 'ne' : 'en'; $('#lang').textContent = L ? 'English' : 'नेपाली'; $('#lang').lang = L ? 'en' : 'ne'; $('#close').setAttribute('aria-label', UI.close[L]);
+  root.lang = L ? 'ne' : 'en'; $('#lang').textContent = L ? 'English' : 'नेपाली'; $('#lang').lang = L ? 'en' : 'ne'; $('#close').setAttribute('aria-label', UI.close[L]); $$('button.go[type=submit]').forEach(b => b.ariaLabel = L ? NE.send : 'Send');
   $$('[data-t]').forEach(e => e.textContent = (L ? NE : EN)[e.dataset.t]);
   if ($('#wa')) $('#wa').href = wa(L ? 'नमस्ते Traction Labs! मलाई भिडियो विज्ञापन चाहियो।' : 'Namaste Traction Labs! I want a video ad.');
   document.dispatchEvent(new Event('lang'));
@@ -129,29 +133,29 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
 {
   const box = el('div','reel'), ph = el('div','phone'), v = el('video'), snd = el('button','snd'), cap = el('div','reel-cap'), list = el('ol','reel-list'), nav = el('div','reel-nav');
   const prev = el('button','go'), next = el('button','go'); prev.append(icon('right')); next.append(icon('right')); prev.className = 'go back';
-  v.muted = v.playsInline = true; v.preload = 'metadata'; snd.type = prev.type = next.type = 'button'; snd.append(icon('sound'), el('span'));
+  v.muted = v.playsInline = true; v.preload = 'none'; snd.type = prev.type = next.type = 'button'; snd.append(icon('sound'), el('span'));
   let i = 0, seen = false, cat = 'all', pool = ORDER;
   const chips = el('div','filters'); chips.role = 'group';
   const label = () => { snd.lastChild.textContent = UI[v.muted ? 'snd' : 'on'][L]; prev.ariaLabel = UI.prev[L]; next.ariaLabel = UI.next[L]; };
   const go = n => { i = (n + pool.length) % pool.length; const a = pool[i], want = el('button','btn small', UI.want[L]);
-    v.poster = a.poster || `work/${a.id}.jpg`; v.src = a.src || `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen) v.play().catch(() => {});
-    want.type = 'button'; want.onclick = () => { if (a.src) return window.katAsk?.('script'); $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior:'smooth'}); };
+    v.poster = a.poster || `work/${a.id}.jpg`; v.src = a.src || `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen && !calm) v.play().catch(() => {});
+    want.type = 'button'; want.onclick = () => { if (a.src) return window.katAsk?.('script'); $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); };
     cap.replaceChildren(el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`), want);
     [...list.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === i)); };
   const fill = () => { pool = ORDER.filter(a => inCat(a, cat));
     chips.ariaLabel = L ? 'विज्ञापन छान्नुहोस्' : 'Filter ads';
     chips.replaceChildren(...CATS.map(([k, t]) => { const b = el('button', '', `${t[L]} ${L ? neNum(ORDER.filter(a => inCat(a, k)).length) : ORDER.filter(a => inCat(a, k)).length}`);
-      b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { cat = k; i = 0; fill(); }; return b; }));
+      b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { cat = k; i = 0; fill(); chips.querySelector('[aria-pressed=true]').focus(); }; return b; }));
     list.replaceChildren(...pool.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
-    b.type = 'button'; im.src = a.poster || `work/${a.id}.jpg`; im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
+    b.type = 'button'; im.src = (a.poster || `work/${a.id}.jpg`).replace('.jpg', '-t.jpg'); im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
     b.onclick = () => go(k); li.append(b); return li; })); label(); go(i); };
   let x0 = null;
   ph.onpointerdown = e => x0 = e.clientX;
-  ph.onpointerup = e => { const dx = e.clientX - (x0 ?? e.clientX); x0 = null; if (Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1)); v.muted = !v.muted; if (v.paused) v.play().catch(() => {}); label(); };
+  ph.onpointerup = e => { const dx = e.clientX - (x0 ?? e.clientX); x0 = null; if (Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1)); if (v.paused) { v.muted = false; v.play().catch(() => {}); } else if (v.muted) v.muted = false; else v.pause(); label(); };
   snd.onclick = e => { e.stopPropagation(); v.muted = !v.muted; label(); };
   snd.onpointerdown = snd.onpointerup = e => e.stopPropagation();
-  prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1); v.onended = () => go(i + 1);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? v.play().catch(() => {}) : v.pause(); }, {threshold:.4}).observe(ph);
+  prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1); v.onended = () => calm || go(i + 1);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen && !calm ? v.play().catch(() => {}) : v.pause(); }, {threshold:.4}).observe(ph);
   ph.append(v, snd); nav.append(prev, next); box.append(ph, el('div','reel-side'), list); box.children[1].append(cap, nav);
   $('#gallery').before(chips, box); fill(); document.addEventListener('lang', fill); }
 // ---- scroll motion: blocks rise in as they reach the screen, numbers count up, the 4 steps play in turn ----
@@ -174,4 +178,8 @@ const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY
 $$('[data-focus]').forEach(b => b.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('#askIn').focus({preventScroll:true}); });
 document.addEventListener('kat', () => window.makeKat($('#endKat')).mood('wave'), {once:true});
 // buttons below that hand over to Kat
-$$('[data-kat]').forEach(b => b.onclick = () => window.katAsk?.(b.dataset.kat)); // katAsk scrolls to the chat box itself
+$$('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+{ const ml = $('.mlang'), m = $('.menu');   // phones: the language switch lives in the menu
+  m.addEventListener('toggle', () => { ml.textContent = $('#lang').textContent; ml.lang = $('#lang').lang; });
+  ml.onclick = () => { $('#lang').click(); m.open = false; }; }
+$$('[data-kat]').forEach(b => b.onclick = () => window.katAsk?.(b.dataset.kat, b.dataset.plan)); // katAsk scrolls to the chat box itself

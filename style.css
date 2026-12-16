@@ -260,7 +260,7 @@ html.intro{overflow:hidden}
 .strip-note{margin-top:1rem;color:var(--dim);font-size:.95rem}
 .how-bento{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:3rem}
 .how-bento>li{position:relative;display:flex;flex-direction:column;gap:.3rem;background:var(--white);border-radius:1.5rem;padding:1.5rem;box-shadow:0 0 0 1px #10101112,0 1.5rem 3rem -2rem #10101140;overflow:hidden}
-.how-bento .t1{grid-column:span 2}.how-bento .t3{grid-row:span 2;grid-column:3}
+.how-bento .t1{grid-column:1/3;grid-row:1}.how-bento .t2{grid-column:1;grid-row:2}.how-bento .t3{grid-column:3;grid-row:1/3}.how-bento .t4{grid-column:2;grid-row:2}
 .how-bento h3{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.25;max-width:80%}.how-bento li>p{color:var(--dim);font-size:.95rem}
 .no{position:absolute;right:1.25rem;top:1rem;font-size:2.5rem;font-weight:650;letter-spacing:-.04em;color:#10101118;font-variant-numeric:tabular-nums}
 .mock{display:grid;gap:.5rem;margin-top:auto;padding:1.25rem 1rem 0;max-width:28rem}.mock .bub{animation:none;box-shadow:0 0 0 1px #10101112;font-size:.95rem}
@@ -281,11 +281,11 @@ html.intro{overflow:hidden}
 .end .btn.lime{background:var(--ink);color:var(--white)}.end .btn.lime:hover{background:var(--lime);color:var(--ink)}
 @media(max-width:899px){
   .strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}
-  .how-bento{grid-template-columns:1fr 1fr}.how-bento .t1{grid-column:1/-1}.how-bento .t3{grid-column:auto;grid-row:span 2}
+  .how-bento{grid-template-columns:1fr 1fr}.how-bento>li.t1,.how-bento>li.t2,.how-bento>li.t3,.how-bento>li.t4{grid-column:auto;grid-row:auto}.how-bento>li.t1{grid-column:1/-1}.how-bento>li.t3{grid-row:span 2}
   .incl-wrap{grid-template-columns:1fr}
 }
 @media(max-width:520px){
-  .how-bento{grid-template-columns:1fr}.how-bento .t3{grid-row:auto}.how-clip{max-width:14rem}
+  .how-bento{grid-template-columns:1fr}.how-bento>li.t3{grid-row:auto}.how-clip{max-width:14rem;margin-inline:auto}
   .gallery{grid-template-columns:1fr}
   .strip div{padding-right:.75rem}.strip div+div{padding-left:.75rem}
 }
@@ -412,5 +412,39 @@ html.intro{overflow:hidden}
 .promise{background:var(--white);border-radius:1.25rem;padding:1.75rem;box-shadow:0 0 0 1px #10101112,0 1.5rem 3rem -2rem #10101140}
 .promise small{color:var(--dim);font-weight:600;font-size:.85rem}.promise h3{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:.35rem 0 .5rem}.promise>p{color:var(--dim)}
 .good{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1.5px dashed var(--line)}.good b{display:block;font-weight:600;font-size:.95rem}.good span{display:block;color:var(--dim);font-size:.88rem;line-height:1.45;margin-top:.15rem}
-@media(max-width:620px){.m-price{justify-items:start}.monthly{padding:1.5rem}.good{grid-template-columns:1fr}}
+@media(max-width:899px){.m-price{justify-items:start}}
+@media(max-width:620px){.monthly{padding:1.5rem}.good{grid-template-columns:1fr}}
 .price-note b{color:var(--ink);font-weight:600}.plans .bonus i{font-style:normal;color:var(--dim)}
+#lang:lang(ne){font-family:system-ui,sans-serif}
+/* QA fixes 2026-12-16 */
+html{scroll-padding-top:5rem}
+.ask input::placeholder{color:var(--dim)}
+.monthly :focus-visible{outline-color:var(--lime)}
+.reel-list button:focus-visible,.filters button:focus-visible{outline-offset:-3px}
+.rv:focus-within,.rv :focus-within{opacity:1!important;translate:none!important}
+.end .wrap{grid-template-columns:minmax(0,1fr)}
+.top .cta{white-space:nowrap}
+.foot .copy{max-width:none}
+.chatting .base{display:none}
+.how-bento li>p{max-width:80%}
+.how-bento .no{pointer-events:none}
+.plans .tag{margin-bottom:.5rem}
+.floats{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:520px){.routes tr{display:grid}.routes th,.routes td{padding:.25rem 0}.routes tr>:last-child{padding-bottom:.9rem}}
+/* QA round 2 (2026-12-16): phone menu, 44px tap targets, lead labels, Nepali note */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:99px;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover,.menu[open] summary{background:#0000000d}
+.menu summary svg{width:1.25rem;height:1.25rem}
+.menu nav{position:absolute;right:0;top:calc(100% + .5rem);display:grid;min-width:12rem;padding:.4rem;background:var(--white);border-radius:1rem;box-shadow:0 0 0 1px var(--line),0 12px 32px #10101122}
+.menu nav a{min-height:2.75rem;display:flex;align-items:center;padding:0 .9rem;border-radius:.6rem;color:var(--ink);font-weight:500;text-decoration:none}
+.menu nav a:hover{background:#0000000a}
+@media(max-width:899px){.menu{display:block}}
+#lang,.cta,.foot nav a,.follow .chip,.dock .chips .biz,.chip.link,#newChat{min-height:2.75rem}
+.ne-note{margin:0 auto 1rem;max-width:min(64rem,100% - 2rem);padding:.6rem 1rem;border-radius:.75rem;background:var(--soft);font:1rem system-ui,sans-serif}
+form.lead label{display:grid;gap:.25rem;font-size:.9rem;font-weight:600}
+.plans>li>h3.pn{font:inherit;font-weight:600}
+.mlang{display:none;min-height:2.75rem;padding:0 .9rem;border-radius:.6rem;text-align:left;font-weight:500;border-top:1px solid var(--line)}.mlang:hover{background:#0000000a}
+@media(max-width:520px){.top #lang{display:none}.mlang{display:block}}
+@media(max-width:400px){.top .cta .arr{display:none}.top .cta{padding:0 .9rem}}
