@@ -4,12 +4,13 @@ const PHONE = '9779714806425';
 // The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .jpg (short silent loop and its still).
 // kind: story | product. Made-up shops must say "Demo".
 const ADS = [
-  {id:'farewell', kind:'story', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','काल्पनिक कार रेन्टलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:39'},
-  {id:'shirt', kind:'story', title:['That shirt again?','फेरि त्यही शर्ट?'], who:['Demo ad for a made-up clothing shop','काल्पनिक कपडा पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:40'},
   {id:'tea-news', kind:'story', title:['Chiya Samachar, the tea news','चिया समाचार'], who:['Demo ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:44'},
   {id:'salon', kind:'story', title:['Wedding today','बिहे आज'], who:['Demo ad for a made-up salon','काल्पनिक सैलुनको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:28'},
   {id:'perfume', kind:'product', title:['Himali perfume','हिमाली अत्तर'], who:['Demo product ad for a made-up perfume','काल्पनिक अत्तरको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:17'},
+  {id:'shirt', kind:'story', title:['That shirt again?','फेरि त्यही शर्ट?'], who:['Demo ad for a made-up clothing shop','काल्पनिक कपडा पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:40'},
+  {id:'farewell', kind:'story', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','काल्पनिक कार रेन्टलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:39'},
   {id:'chiya', kind:'product', title:['Saathi Chiya, masala tea','साथी चिया, मसला चिया'], who:['Demo product ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:18'},
+  {id:'galat-order', kind:'story', title:['The wrong order','गलत अर्डर'], who:['Demo ad for a made-up momo shop','काल्पनिक मम पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:35'},
   {id:'momo-150', kind:'story', title:['Momo Dai: Rs. 150','मम दाइ: रु. १५०'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
   {id:'momo-reply', kind:'story', title:['Momo Dai: the comment reply','मम दाइ: कमेन्टको जवाफ'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:07'},
   {id:'momo-5pm', kind:'story', title:['Momo Dai: 5 PM','मम दाइ: साँझ ५ बजे'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
@@ -154,7 +155,7 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
   const fill = () => { pool = ORDER.filter(a => inCat(a, cat));
     chips.ariaLabel = L ? 'विज्ञापन छान्नुहोस्' : 'Filter ads';
     chips.replaceChildren(...CATS.map(([k, t]) => { const b = el('button', '', `${t[L]} ${L ? neNum(ORDER.filter(a => inCat(a, k)).length) : ORDER.filter(a => inCat(a, k)).length}`);
-      b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { cat = k; i = 0; fill(); chips.querySelector('[aria-pressed=true]').focus(); }; return b; }));
+      b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { const cur = pool[i]; cat = k; const next = ORDER.filter(x => inCat(x, k)); i = next.length > 1 && next[0] === cur ? 1 : 0; fill();   /* a new filter never opens on the ad already playing */ chips.querySelector('[aria-pressed=true]').focus(); }; return b; }));
     list.replaceChildren(...pool.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
     b.type = 'button'; im.src = (a.poster || `work/${a.id}.jpg`).replace('.jpg', '-t.jpg'); im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
     b.onclick = () => go(k); li.append(b); return li; })); label(); go(i); };
