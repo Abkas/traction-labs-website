@@ -266,16 +266,16 @@ for slug, title, desc, body in [
     ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
 # ---- the global home (index.html) = the Nepal home (np.html) with these swaps; everything else stays the same ----
-# USD prices = Nepal rate card at about 1.3x (owner OK 2026-12-16): $19/$39/$59, $179/mo
+# USD prices = Nepal rate card at about 1.3x (owner OK 2026-12-16): $29/$59/$89, $269/mo
 GLOBAL = [
     ('<html lang="en">', '<html lang="en" data-region="global">'),
     ('<link rel="canonical" href="https://tractionlabs.tech/np">', '<link rel="canonical" href="https://tractionlabs.tech/">'),
     ('<meta property="og:url" content="https://tractionlabs.tech/np">', '<meta property="og:url" content="https://tractionlabs.tech/">'),
     ('Video ads for Nepali businesses', 'AI video ads for small businesses'),
     ('short video ads for Nepali businesses. Tell Kat', 'short video ads for small businesses anywhere. Tell Kat'),
-    ('Short video ads for Nepali businesses. Script included, from Rs. 2,000.', 'Short AI video ads for small businesses. Script included, from $19.'),
+    ('Short video ads for Nepali businesses. Script included, from Rs. 2,000.', 'Short AI video ads for small businesses. Script included, from $29.'),
     ('video ads for Nepali businesses, script included.', 'video ads for small businesses, script included.'),
-    ('"areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["ne","en"],"priceRange":"Rs. 2,000+"', '"areaServed":"Worldwide","knowsLanguage":["en"],"priceRange":"$19+"'),
+    ('"areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["ne","en"],"priceRange":"Rs. 2,000+"', '"areaServed":"Worldwide","knowsLanguage":["en"],"priceRange":"$29+"'),
     ('"price":"2000","priceCurrency":"NPR"', '"price":"99","priceCurrency":"USD"'),
     ('"price":"4000","priceCurrency":"NPR"', '"price":"199","priceCurrency":"USD"'),
     ('"price":"6000","priceCurrency":"NPR"', '"price":"299","priceCurrency":"USD"'),
@@ -293,9 +293,9 @@ GLOBAL = [
     ('"Made in Kathmandu. Fits like it was made for you."', '"Made here. Fits like it was made for you."'),
     ('Nepali or English captions', 'English captions'),
     ('Voiceover in Nepali or English', 'Voiceover in English'),
-    ('Rs. 24,000', '$236'), ('Rs. 18,000/mo', '$179/mo'), ('Save Rs. 6,000', 'Save $57'),
-    ('+ Rs. 1,000', '+ $10'), ('worth Rs. 500', 'worth $5'), ('worth Rs. 1,000', 'worth $10'), ('worth Rs. 2,500', 'worth $25'),
-    ('Rs. 2,000', '$19'), ('Rs. 4,000', '$39'), ('Rs. 6,000', '$59'),
+    ('Rs. 24,000', '$356'), ('Rs. 18,000/mo', '$269/mo'), ('Save Rs. 6,000', 'Save $87'),
+    ('+ Rs. 1,000', '+ $15'), ('worth Rs. 500', 'worth $10'), ('worth Rs. 1,000', 'worth $15'), ('worth Rs. 2,500', 'worth $35'),
+    ('Rs. 2,000', '$29'), ('Rs. 4,000', '$59'), ('Rs. 6,000', '$89'),
     ('video ads for Nepali businesses, from', 'AI video ads for small businesses, from'),
 ]
 g = idx
