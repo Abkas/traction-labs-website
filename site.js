@@ -27,7 +27,7 @@ const MOTION = [
 ];
 
 // Nepali text by data-t key; English lives in the HTML.
-const NE = {
+const NE = {toTop:'माथि जानुहोस्', 
   s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मःम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो सुधार', s4b:'दोस्रो सुधार', s4c:'पोस्ट गर्न तयार',
   fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नुपर्दैन',
   gSc:'नमुना स्क्रिप्ट · कपडा पसल',
@@ -193,7 +193,11 @@ const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY
   fab.onclick = e => { if (e.isTrusted) box.classList.contains('open') ? shut() : open(); }; /* Kat's hop animation fires a synthetic click on his canvas; only real taps count */ $('#katClose').onclick = shut; tease.onclick = open;
   box.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   $$('[data-focus]').forEach(b => b.onclick = open);
+  if (location.hash === '#kat') open();   // subpages' "Ask Kat" links to /#kat
   if (!store.get('tl_tease')) setTimeout(() => { if (!box.classList.contains('open')) tease.hidden = false; }, 5000); }
+// ---- back to top: shows once you reach the last screen of the page ----
+{ const up = $('#toTop'), end = () => { up.hidden = scrollY + innerHeight < document.documentElement.scrollHeight - innerHeight * .8 || scrollY < innerHeight; };
+  up.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('.top a').focus({preventScroll:true}); }; addEventListener('scroll', end, {passive:true}); end(); }
 // ---- the first screen: our own demo ads; client work stays in the reel below ----
 ['shirt','farewell','chiya'].forEach(id => $('#heroReels').append(adCard(ADS.find(a => a.id === id))));
 document.addEventListener('kat', () => { window.makeKat($('#endKat')).mood('wave'); window.makeKat($('#kbKat')); }, {once:true});

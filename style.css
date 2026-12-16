@@ -519,3 +519,8 @@ main.lead-hero{pointer-events:auto;width:min(100% - 2rem,76rem);min-height:auto;
 .katbox:not(.chatting) .dock{overflow:visible;padding-bottom:.75rem}
 .katbox:not(.chatting) .dock .chips{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;margin:.75rem -1rem .75rem;padding:.25rem 1rem}
 .katbox:not(.chatting) .chips .biz,.katbox:not(.chatting) .chips .link{min-height:2.75rem}
+.to-top{position:fixed;z-index:39;right:calc(clamp(1rem,2.5vw,1.75rem) + .625rem);bottom:calc(clamp(1rem,2.5vw,1.75rem) + 5.25rem);width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 .75rem 1.5rem -.75rem #10101166;animation:up-in .25s var(--out)}
+.to-top[hidden]{display:none}.to-top svg{width:1.15rem;height:1.15rem}.to-top:hover{background:var(--ink);color:var(--white)}
+.katbox.open~.to-top,body:has(.katbox.open) .to-top{display:none}
+@keyframes up-in{from{opacity:0;translate:0 .5rem}}
+@media(prefers-reduced-motion:reduce){.to-top{animation:none}}
