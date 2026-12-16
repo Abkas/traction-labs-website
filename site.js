@@ -15,7 +15,7 @@ const ADS = [
   {id:'momo-150', kind:'story', title:['Momo Dai: Rs. 150','मम दाइ: रु. १५०'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
   {id:'momo-reply', kind:'story', title:['Momo Dai: the comment reply','मम दाइ: कमेन्टको जवाफ'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:07'},
   {id:'momo-5pm', kind:'story', title:['Momo Dai: 5 PM','मम दाइ: साँझ ५ बजे'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
-  {id:'chiya-sommelier', kind:'story', title:['Chiya Sommelier','चिया सोमेलियर'], who:['Demo ad for a made-up tea shop','काल्पनिक चिया पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:25'},
+  {id:'chiya-sommelier', kind:'story', title:['Chiya Sommelier','चिया सोमेलियर'], who:['Demo ad for a made-up tea shop','काल्पनिक चिया पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:26'},
   {id:'yatra-visit', kind:'story', title:['Flying home to Nepal?','विदेशबाट घर आउँदै?'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:28'},
   {id:'yatra-ev', kind:'story', title:['Friends, Nagarkot, one car','साथीहरू, नगरकोट, एउटा गाडी'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:33'},
 ];
