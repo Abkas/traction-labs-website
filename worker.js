@@ -89,7 +89,7 @@ async function script(request, env) {
   let res;
   try {
     res = await client.beta.messages.create({
-      model: env.MODEL || 'claude-opus-5-5',
+      model: env.MODEL || 'claude-haiku-5-5',
       max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
@@ -167,7 +167,7 @@ async function chat(request, env) {
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const stream = client.beta.messages.stream({
-    model: env.MODEL || 'claude-opus-5-5',
+    model: env.MODEL || 'claude-haiku-5-5',
     max_tokens: 8000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
