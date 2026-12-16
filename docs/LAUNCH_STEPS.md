@@ -19,6 +19,6 @@ Prefix every wrangler command with `XDG_CONFIG_HOME=~/.config/cloudflare-tractio
    - Cloudflare dashboard > tractionlabs.tech > Email > Email Routing: turn it on and verify your inbox.
    - Add to wrangler.jsonc: `"send_email": [{ "name": "MAIL" }]`, plus `"ALERT_TO": "<your inbox>"` in vars.
    - Deploy again.
-6. **Launch pack price:** the card says "3 ads" with no number. Give a price and it goes in index.html (`data-t="p2a"`) and in site.js NE.p2a.
+6. **Launch pack price:** the card says "3 ads" with no number. Give a price and it goes in np.html (`data-t="p2a"`; the global index.html is built from it by pages.py) and in site.js NE.p2a.
 
 Local preview: `XDG_CONFIG_HOME=~/.config/cloudflare-tractionlabs npx wrangler dev` (local D1, password from .dev.vars).

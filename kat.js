@@ -264,7 +264,7 @@ async function startScript(sell, like, biz) {
 async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000);
   const stop = thinker();
   S.n = again ? (S.n ?? 0) + 1 : Math.floor(Math.random() * ENGINES.length);
-  let sc = null; try { const r = await fetch('/api/script', {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, n:S.n, like:S.like})});
+  let sc = null; try { const r = await fetch('/api/script', {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np', n:S.n, like:S.like})});
     const j = r.ok ? await r.json() : null; if (j?.beats?.length) sc = j; } catch {}
   await new Promise(r => setTimeout(r, sc || calm ? 0 : 900));   // the formulas are instant; a short think reads better
   stop(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc}); KAT.mood('yay');
@@ -295,7 +295,7 @@ function contactIn(v) { v = v.replace(/[०-९]/g, d => DEV.indexOf(d));
 const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}] : m.k === 'bot' || m.k === 'ai' ? [{role:'assistant', text:m.text}]
   : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
 const sellOf = () => S.sell || S.log.find(m => m.k === 'me')?.text || '';
-const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L,
+const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np',
   kind:S.kind === 'monthly' ? 'monthly' : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
   .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; save(); } return r.ok; }, () => false);
 
@@ -306,7 +306,7 @@ async function talk(v) {
   me(v); const c = !S.phone && !S.email && contactIn(v); if (c) sendLead(S.name || '', c);   // a number typed into the chat is a lead too
   S.step = 'busy'; save(); KAT.mood('think'); document.body.classList.add('kat-busy');
   const stop = thinker(); let full = '', shown = 0, li = null, out = null, res;
-  try { res = await fetch('/api/chat', {method:'POST', signal:AbortSignal.timeout(30000), headers:{'content-type':'application/json'}, body:JSON.stringify({msgs:hist(), lang:L})}); } catch {}
+  try { res = await fetch('/api/chat', {method:'POST', signal:AbortSignal.timeout(30000), headers:{'content-type':'application/json'}, body:JSON.stringify({msgs:hist(), lang:L, region:document.documentElement.dataset.region || 'np'})}); } catch {}
   if (res?.ok && res.headers.get('content-type')?.startsWith('text/plain')) { const rd = res.body.getReader(), dec = new TextDecoder();
     for (;;) { let r; try { r = await rd.read(); } catch { break; } if (r.done) break;
       full += dec.decode(r.value, {stream:true});

@@ -3,6 +3,7 @@ const PHONE = '9779714806425';
 
 // The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .jpg (short silent loop and its still).
 // kind: story | product. Made-up shops must say "Demo".
+// g:1 = an ad for the global site (tractionlabs.tech); the rest show on the Nepal site (/np).
 const ADS = [
   {id:'tea-news', kind:'story', title:['Chiya Samachar, the tea news','चिया समाचार'], who:['Demo ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:44'},
   {id:'salon', kind:'story', title:['Wedding today','बिहे आज'], who:['Demo ad for a made-up salon','काल्पनिक सैलुनको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:28'},
@@ -28,7 +29,7 @@ const MOTION = [
 ];
 
 // Nepali text by data-t key; English lives in the HTML.
-const NE = {toTop:'माथि जानुहोस्', 
+const NE = {rGo:'ग्लोबल साइट', toTop:'माथि जानुहोस्', 
   s1a:'के बेच्नुहुन्छ, कहाँ?', s1b:'पाटनमा मःम पसल', s1c:'राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?', s4a:'पहिलो सुधार', s4b:'दोस्रो सुधार', s4c:'पोस्ट गर्न तयार',
   fN:'नेपाली वा अंग्रेजी · दुई पटक परिवर्तन · खिच्नुपर्दैन',
   gSc:'नमुना स्क्रिप्ट · कपडा पसल',
@@ -77,7 +78,8 @@ const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['T
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const EN = {}; $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent);
 const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
-let L = (store.get('lang') ?? (navigator.language.startsWith('ne') ? '1' : '0')) === '1' ? 1 : 0;
+const GLOBAL = document.documentElement.dataset.region === 'global';   // index.html = global (English only), np.html = Nepal
+let L = GLOBAL ? 0 : (store.get('lang') ?? (navigator.language.startsWith('ne') ? '1' : '0')) === '1' ? 1 : 0;
 const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const neNum = n => String(n).replace(/\d/g, c => '०१२३४५६७८९'[c]);
@@ -134,7 +136,8 @@ function setLang() {
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
 
 // ---- below the chat: the ads reel (our demos first, client ads after, then motion graphics), the sample script and the end box ----
-const ORDER = [...ADS].sort((a, b) => (a.tag[0] === 'Client') - (b.tag[0] === 'Client')).concat(MOTION.map(m => ({id:m.slug, kind:'motion', title:m.name,
+const ORDER = ADS.filter(a => GLOBAL || !a.g)   // global site shows every ad; global-only (g:1) ads stay off the Nepal site
+.sort((a, b) => (a.tag[0] === 'Client') - (b.tag[0] === 'Client')).concat(MOTION.map(m => ({id:m.slug, kind:'motion', title:m.name,
   who:['Motion graphics, made in code','कोडमा बनेको मोसन ग्राफिक्स'], tag:['Demo','नमुना'], len:'0:05', src:`motion/${m.slug}/out.mp4`, poster:`motion/${m.slug}/poster.jpg`})));
 const CATS = [['all',['All','सबै']], ['client',['Client work','ग्राहकको काम']], ['story',['Story ads','कथा विज्ञापन']], ['product',['Product ads','प्रडक्ट विज्ञापन']], ['motion',['Motion graphics','मोसन ग्राफिक्स']]];
 const inCat = (a, c) => c === 'all' || (c === 'client' ? a.tag[0] === 'Client' : a.kind === c);
@@ -154,7 +157,7 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
     [...list.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === i)); };
   const fill = () => { pool = ORDER.filter(a => inCat(a, cat));
     chips.ariaLabel = L ? 'विज्ञापन छान्नुहोस्' : 'Filter ads';
-    chips.replaceChildren(...CATS.map(([k, t]) => { const b = el('button', '', `${t[L]} ${L ? neNum(ORDER.filter(a => inCat(a, k)).length) : ORDER.filter(a => inCat(a, k)).length}`);
+    chips.replaceChildren(...CATS.filter(([k]) => ORDER.some(a => inCat(a, k))).map(([k, t]) => { const b = el('button', '', `${t[L]} ${L ? neNum(ORDER.filter(a => inCat(a, k)).length) : ORDER.filter(a => inCat(a, k)).length}`);
       b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { const cur = pool[i]; cat = k; const next = ORDER.filter(x => inCat(x, k)); i = next.length > 1 && next[0] === cur ? 1 : 0; fill();   /* a new filter never opens on the ad already playing */ chips.querySelector('[aria-pressed=true]').focus(); }; return b; }));
     list.replaceChildren(...pool.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
     b.type = 'button'; im.src = (a.poster || `work/${a.id}.jpg`).replace('.jpg', '-t.jpg'); im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
@@ -200,6 +203,7 @@ const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY
 { const up = $('#toTop'), end = () => { up.hidden = scrollY + innerHeight < document.documentElement.scrollHeight - innerHeight * .8 || scrollY < innerHeight; };
   up.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('.top a').focus({preventScroll:true}); }; addEventListener('scroll', end, {passive:true}); end(); }
 // ---- the first screen: our own demo ads; client work stays in the reel below ----
+// shortcut: same hero ads on both sites, switch the global one to English ads once they are made
 ['shirt','farewell','chiya'].forEach(id => $('#heroReels').append(adCard(ADS.find(a => a.id === id))));
 document.addEventListener('kat', () => { window.makeKat($('#endKat')).mood('wave'); window.makeKat($('#kbKat')); }, {once:true});
 // buttons below that hand over to Kat
@@ -207,4 +211,5 @@ $$('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details'
 { const ml = $('.mlang'), m = $('.menu');   // phones: the language switch lives in the menu
   m.addEventListener('toggle', () => { ml.textContent = $('#lang').textContent; ml.lang = $('#lang').lang; });
   ml.onclick = () => { $('#lang').click(); m.open = false; }; }
+$$('.region').forEach(a => a.onclick = () => document.cookie = `region=${a.dataset.region};path=/;max-age=31536000;samesite=lax`);   // the worker reads it: no auto-redirect after a choice
 $$('[data-kat]').forEach(b => b.onclick = () => window.katAsk?.(b.dataset.kat, b.dataset.plan)); // katAsk scrolls to the chat box itself

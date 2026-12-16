@@ -14,9 +14,19 @@ export default {
       return json({ error: 'server' }, 500);
     }
     if (pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
+    if (pathname === '/') return home(request, env);
     return files(request, env);
   },
 };
+
+// "/" is the global site. Visitors in Nepal go to /np, unless they picked a site with the switch (region cookie). Search bots are never redirected.
+function home(request, env) {
+  const pick = /(?:^|;\s*)region=(np|global)/.exec(request.headers.get('cookie') || '')?.[1];
+  const bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i.test(request.headers.get('user-agent') || '');
+  if (pick === 'np' || (!pick && !bot && request.cf?.country === 'NP'))
+    return new Response(null, { status: 302, headers: { location: '/np', 'cache-control': 'private, no-store', vary: 'cookie' } });
+  return env.ASSETS.fetch(request);
+}
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
@@ -93,7 +103,7 @@ async function script(request, env) {
       max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      system: SYSTEM,
+      system: b.region === 'global' ? world(SYSTEM) : SYSTEM,
       output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
       messages: [{ role: 'user', content: brief }],
     });
@@ -150,6 +160,21 @@ Actions: you may end a message with tags on their own last line. The page hides 
 If the visitor already shared a phone number or email in the chat, thank them, say the team will reach out on WhatsApp or email, and do not ask again.
 Keep it kind: no jokes about caste, religion, body or gender.`;
 
+// Kat on the global site: same brain, US-dollar prices, no Nepal-only style. USD prices (owner OK 2026-12-16) must stay in step with pages.py GLOBAL
+const WORLD = [
+  ['Nepali comedy sketch ads (like Tanmay Bhat ads)', 'short comedy sketch ads (like the best TikTok and Super Bowl ads)'],
+  ['everyday Kathmandu life', 'everyday life where the business is'],
+  ['for a Nepali small business', 'for a small business'],
+  ['simple English with a few natural Nepali words', 'simple, natural English'],
+  ['Rs. 18,000/month instead of Rs. 24,000', '$179/month instead of $236'],
+  ['Rs. 1,000 more', '$10 more'], ['worth Rs. 500', 'worth $5'], ['worth Rs. 1,000', 'worth $10'], ['worth Rs. 2,500', 'worth $25'],
+  ['Rs. 2,000', '$19'], ['Rs. 4,000', '$39'], ['Rs. 6,000', '$59'],
+  ['Nepali or English captions', 'English captions'], ['AI voiceover in Nepali or English', 'AI voiceover in English'],
+  ['- Nepali or English ads.', '- Ads in English.'],
+  ['English gets simple, warm English with a natural Nepali word now and then.', 'English gets simple, warm English.'],
+];
+const world = s => WORLD.reduce((t, [a, b]) => t.split(a).join(b), s) + '\nThis visitor is on the global site (outside Nepal): prices are in US dollars, and the payment details come with the quote.';
+
 async function chat(request, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
   const b = await body(request, 64000);
@@ -171,7 +196,7 @@ async function chat(request, env) {
     max_tokens: 8000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: CHAT + `\n\nPage language: ${b.lang === 1 || b.lang === 'ne' ? 'Nepali' : 'English'}.`,
+    system: (b.region === 'global' ? world(CHAT) : CHAT) + `\n\nPage language: ${b.lang === 1 || b.lang === 'ne' ? 'Nepali' : 'English'}.`,
     thinking: { type: 'adaptive' },
     output_config: { effort: 'medium' },
     messages: msgs,

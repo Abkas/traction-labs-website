@@ -2,7 +2,7 @@
 # run: python3 pages.py after any style.css change, so the pages pick up the new ?v=
 import pathlib, re
 root = pathlib.Path(__file__).resolve().parent
-idx = (root/'index.html').read_text()
+idx = (root/'np.html').read_text()   # Nepal home; the global index.html is built from it at the end
 fonts = re.search(r'<link rel="preconnect".*?display=swap">', idx, re.S).group(0)
 logo = '<svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg>'
 foot = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#', 'href="/#').replace(' data-t="', ' data-x="')
@@ -265,4 +265,44 @@ for slug, title, desc, body in [
     ('404', 'Page not found', 'This page does not exist.', hero('404', 'This page does not exist.', 'The link may be old or mistyped.') + '<section class="wrap"><p><a class="btn" href="/">Go to the home page</a></p><p>Or message us: ' + WA + '</p></section>'),
     ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
+# ---- the global home (index.html) = the Nepal home (np.html) with these swaps; everything else stays the same ----
+# USD prices = Nepal rate card at about 1.3x (owner OK 2026-12-16): $19/$39/$59, $179/mo
+GLOBAL = [
+    ('<html lang="en">', '<html lang="en" data-region="global">'),
+    ('<link rel="canonical" href="https://tractionlabs.tech/np">', '<link rel="canonical" href="https://tractionlabs.tech/">'),
+    ('<meta property="og:url" content="https://tractionlabs.tech/np">', '<meta property="og:url" content="https://tractionlabs.tech/">'),
+    ('Video ads for Nepali businesses', 'AI video ads for small businesses'),
+    ('short video ads for Nepali businesses. Tell Kat', 'short video ads for small businesses anywhere. Tell Kat'),
+    ('Short video ads for Nepali businesses. Script included, from Rs. 2,000.', 'Short AI video ads for small businesses. Script included, from $19.'),
+    ('video ads for Nepali businesses, script included.', 'video ads for small businesses, script included.'),
+    ('"areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["ne","en"],"priceRange":"Rs. 2,000+"', '"areaServed":"Worldwide","knowsLanguage":["en"],"priceRange":"$19+"'),
+    ('"price":"2000","priceCurrency":"NPR"', '"price":"99","priceCurrency":"USD"'),
+    ('"price":"4000","priceCurrency":"NPR"', '"price":"199","priceCurrency":"USD"'),
+    ('"price":"6000","priceCurrency":"NPR"', '"price":"299","priceCurrency":"USD"'),
+    ('<button type="button" id="lang" lang="ne">', '<button type="button" id="lang" lang="ne" hidden>'),   # English only
+    ('<button type="button" class="mlang"></button>', '<button type="button" class="mlang" hidden></button>'),
+    ('href="/" class="region" data-region="global" data-t="rGo">Global site', 'href="/np" class="region" data-region="np" data-t="rNp">Nepal site'),
+    ('<a class="brand" href="/np"', '<a class="brand" href="/"'),
+    ('AI video ads · Kathmandu', 'AI video ads · Worldwide'),
+    ('Short video ads for Nepali businesses. We write', 'Short video ads for small businesses, anywhere. We write'),
+    ('Nepali or English · Two rounds', 'Ads in English · Two rounds'),
+    ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'Short AI video ads for small businesses. Made in Kathmandu, Nepal.'),
+    ('Momo shop in Patan', 'Coffee shop in Melbourne'),
+    ('steam rising from a plate of momos.', 'steam rising from a fresh flat white.'),
+    ('a folded kurta off the shelf.', 'a folded linen shirt off the shelf.'),
+    ('"Made in Kathmandu. Fits like it was made for you."', '"Made here. Fits like it was made for you."'),
+    ('Nepali or English captions', 'English captions'),
+    ('Voiceover in Nepali or English', 'Voiceover in English'),
+    ('Rs. 24,000', '$236'), ('Rs. 18,000/mo', '$179/mo'), ('Save Rs. 6,000', 'Save $57'),
+    ('+ Rs. 1,000', '+ $10'), ('worth Rs. 500', 'worth $5'), ('worth Rs. 1,000', 'worth $10'), ('worth Rs. 2,500', 'worth $25'),
+    ('Rs. 2,000', '$19'), ('Rs. 4,000', '$39'), ('Rs. 6,000', '$59'),
+    ('video ads for Nepali businesses, from', 'AI video ads for small businesses, from'),
+]
+g = idx
+for a, b in GLOBAL:
+    assert a in g, a
+    g = g.replace(a, b)
+g = re.sub(r'<p class="methods">.*?</p>', '<p class="methods" data-t="payG">We send the payment details with your quote.</p>', g, count=1, flags=re.S)
+assert 'Rs.' not in g and 'Nepali' not in g.replace('नेपाली', ''), 'Nepal-only text left in the global page'
+(root/'index.html').write_text(g)
 print('ok')

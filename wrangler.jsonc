@@ -8,7 +8,7 @@
     "directory": ".wrangler/site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/work/*", "/clips/*", "/motion/*", "/api/*", "/leads"]
+    "run_worker_first": ["/", "/work/*", "/clips/*", "/motion/*", "/api/*", "/leads"]
   },
   // Leads. No database_id: wrangler creates the database on first deploy (needs a login with D1 rights).
   "d1_databases": [{ "binding": "DB", "database_name": "tractionlabs-leads" }],

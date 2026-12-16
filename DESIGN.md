@@ -24,4 +24,4 @@ The four ads deal out once on load. Loops run only while visible and stop behind
 - Prices only as in PRODUCT.md. No big phone number.
 - Real reviews go in `REVIEWS` in site.js; the section is hidden until there is one. Samples show on localhost only.
 - All text in both languages: English in the HTML (`data-t`), Nepali in `NE`, pairs in `ADS`, `PRODS`, `MOTION`, `UI`; Kat's text in `T` in kat.js.
-- After changing style.css, site.js or kat.js, change its `?v=` in index.html, or returning visitors get the old file.
+- After changing style.css, site.js or kat.js, change its `?v=` in np.html and run `python3 pages.py` (it builds the global index.html from np.html), or returning visitors get the old file.
