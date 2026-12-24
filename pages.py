@@ -39,8 +39,8 @@ def page(slug, title, desc, body):
 <body class="textpage">
 <header class="top">
   <a class="brand" href="/" aria-label="Traction Labs home">{logo}<span>Traction Labs</span></a>
-  <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/about"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
-  <div class="end"><a class="cta" href="/#kat">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/about">About</a><a href="/contact">Contact</a></nav></details></div>
+  <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/guides"{' aria-current="page"' if slug.startswith('guides') else ''}>Guides</a><a href="/about"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
+  <div class="end"><a class="cta" href="/#kat">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav></details></div>
 </header>
 <main class="doc">
 <p class="ne-note" hidden lang="ne">यो पृष्ठ अहिले अंग्रेजीमा मात्र छ। <a href="/">नेपालीमा गृहपृष्ठ</a></p>
@@ -63,28 +63,58 @@ END = '''<section class="end"><div class="wrap"><h2>Your ad starts with one mess
 def split(title, body):
     return f'<section class="split wrap"><h2>{title}</h2><div>{body}</div></section>'
 
-about = hero('About', 'We make ads for businesses that never had one.',
-  'Traction Labs is a small video ad studio in Kathmandu. We write and make short vertical ads for Nepali businesses: shops, cafés, rentals, brands. The kind of ads that get people to stop scrolling and walk in.') + \
-'''<section class="wrap stats">
-<div><b>10+</b><span>businesses in Nepal so far</span></div>
-<div><b>48 hours</b><span>to your first preview, after the advance</span></div>
-<div><b>Rs. 2,000</b><span>is where a single ad starts</span></div>
-</section>''' + \
-split('What we do', '<p>Most small businesses here know they need video, but a shoot costs too much and takes too long. So we skip the shoot. We write the script, make the scenes with AI, and finish the ad by hand: voice, captions, music and the edit.</p>') + \
-split('Who it\'s for', '<p>Owners who sell something real and want more people to know about it. You don\'t need a marketing team, a script or a camera. You need to tell us what you sell and who buys it.</p>') + \
-split('Why Kat', '<p>Kat is the little cloud on our home page. He asks you three questions and writes a free ad script, scene by scene, on the spot, before you pay anything. We\'d rather show you what your ad could say than ask you to book a call.</p>') + \
-split('How we work', '''<ol class="cards">
-<li><b>Script first</b><span>Every ad is written for one business, never a template.</span></li>
-<li><b>Preview before final</b><span>Two rounds of changes are included.</span></li>
-<li><b>50% to start</b><span>The rest before the final file.</span></li>
-<li><b>Made for phones</b><span>Nepali or English, 9:16 for Reels, TikTok and Facebook.</span></li>
+# About = problem -> what we do -> what it changes. The example shops and their numbers are made up and the section intro must keep saying so (cards carry no label, user 2026-12-19);
+# real clients get real facts only (no result until the client gives one).
+def case(ad, tag, shop, problem, rows):
+    dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows)
+    label = f'<span class="tag client">{tag}</span>' if tag else ''
+    return f'''<li><video controls playsinline preload="none" aria-label="Ad for {shop}" poster="work/{ad}.jpg"><source src="work/{ad}-720.mp4" media="(max-width:720px)"><source src="work/{ad}.mp4"></video>
+<div>{label}<p class="shop">{shop}</p><h3>{problem}</h3><dl class="facts">{dl}</dl></div></li>'''
+
+about = hero('What we fix', 'Good shops stay empty because nobody sees them.',
+  'You make good momo, cut good hair or rent good cars. But people scroll past, and the shop with the louder ad gets the customer. We fix that part: we find what is stopping people, write an ad about it, and make the whole thing without a shoot.') + \
+'<style>.cases{list-style:none;display:grid;gap:1.25rem;padding-block:1.5rem 2.5rem}.cases li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem 2.5rem;align-items:center;padding:1.5rem;border-radius:1.5rem;background:var(--white);box-shadow:0 0 0 1px #10101112}.cases video{width:100%;aspect-ratio:9/16;border-radius:1rem;background:var(--ink)}.cases .tag{position:static;display:inline-block;box-shadow:inset 0 0 0 1px var(--line)}.cases .tag.client{box-shadow:none}.cases .shop{color:var(--dim);margin-top:.75rem}.cases h3{font-weight:650;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.15;letter-spacing:-.025em;text-wrap:balance;margin:.2rem 0 1.25rem}.cases-h{padding-top:3rem}.cases-h h2{font-weight:650;font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-.035em}@media(max-width:699px){.cases li{grid-template-columns:1fr;padding:1.1rem}.cases video{max-width:17rem;margin-inline:auto}}</style>' + \
+split('The problems we hear', '''<ol class="cards">
+<li><b>"A shoot costs too much."</b><span>So we skip it. Scenes are made with AI, and one ad starts from Rs. 2,000.</span></li>
+<li><b>"I don't know what to say."</b><span>We write the script. Kat gives you a first one free.</span></li>
+<li><b>"I post, but nobody stops."</b><span>We open with a story or a joke, not a logo and a phone number.</span></li>
+<li><b>"I have no time for this."</b><span>You answer a few questions. Your first preview comes within 48 hours of the advance.</span></li>
 </ol>''') + \
-split('The facts', '''<dl class="facts">
-<dt>Based in</dt><dd>Kathmandu, Nepal</dd>
-<dt>Makes</dt><dd>Short vertical video ads, scripts and motion graphics</dd>
-<dt>Languages</dt><dd>Nepali and English</dd>
-<dt>Starts from</dt><dd>Rs. 2,000 for a Basic ad up to 30 seconds</dd>
-</dl><p class="more">Questions? See the <a href="/contact">contact page</a>.</p>''') + END
+split('Why we do it', '<p>Big brands have agencies, crews and budgets. The shop on your street has a phone and a busy owner. We think a good shop should not lose just because it can\'t pay for a shoot, so we make that kind of ad at a price a small shop can pay.</p>') + \
+split('How we fix it', '''<ol class="cards">
+<li><b>Find the real problem</b><span>Who should be buying, and what stops them?</span></li>
+<li><b>Turn it into one idea</b><span>One ad, one problem, one thing to do next.</span></li>
+<li><b>Make the whole ad</b><span>Scenes, voice, captions, music and the edit.</span></li>
+<li><b>Fix it with you</b><span>You see a preview first. Two rounds of small changes are included.</span></li>
+</ol>''') + \
+'''<section class="wrap cases-h"><h2>Problem in, ad out.</h2><p class="lede">The first four shops are made up, and so are their numbers. They show how we think. The ads are real: we made them, so press play. The last one is a real client.</p></section>
+<section class="wrap"><ul class="cases">''' + \
+case('galat-order', '', 'Dhuwa Momo, a momo shop', 'People think it only sells one kind of momo.', [
+  ('Problem', '7 in 10 customers order the same plain plate. The jhol and kothey barely sell.'),
+  ('Our idea', 'A waiter guesses every order by how people look, and gets every one wrong. The tables quietly swap plates.'),
+  ('It tells people', 'Whatever you like, we\'ve got it.'),
+  ('Goal', 'Jhol and kothey go from 3 in 10 orders to 5 in 10.')]) + \
+case('salon', '', 'Kesh Salon, a hair salon', 'Brides think it is too late to book.', [
+  ('Problem', 'In wedding season, 4 chairs sit empty every morning.'),
+  ('Our idea', 'Open on the finished look, then rewind the day back to 7 am, bed hair and a shouting mother.'),
+  ('It tells people', 'Even on the day, we can get you ready.'),
+  ('Goal', 'Fill 3 of the 4 empty morning chairs.')]) + \
+case('shirt', '', 'Kapda Studio, a clothing shop', 'Men only buy clothes when someone makes them.', [
+  ('Problem', '8 in 10 buyers are women. Men walk past.'),
+  ('Our idea', 'A mother and an aunt investigate the son like a crime show: one shirt, every wedding.'),
+  ('It tells people', 'Something new for every wedding.'),
+  ('Goal', 'Men go from 2 in 10 buyers to 4 in 10.')]) + \
+case('farewell', '', 'Ghumante Rentals, a car rental', 'Renting a car feels like a big worry.', [
+  ('Problem', '20 people ask the price each week. Only 5 book.'),
+  ('Our idea', 'A family cries over a two-day Pokhara trip as if it were a wedding farewell. The car just turns up, calm and on time.'),
+  ('It tells people', 'Car ready. No need to cry.'),
+  ('Goal', 'Go from 5 bookings a week to 8.')]) + \
+case('yatra-visit', 'Client', 'Yatra Rental, Lalitpur', 'Flying home to Nepal, and no car waiting.', [
+  ('Problem', 'People coming home from abroad need a way to get around.'),
+  ('What we made', 'A 28-second ad that speaks straight to them.')]) + \
+'''</ul></section>''' + \
+split('What we can\'t promise', '<p>No honest studio can promise you a number of sales. What we can promise: a script written for your business, a preview before you pay the rest, and one free remake if you don\'t love that first preview.</p><p class="more">Based in Kathmandu. Ads in Nepali or English. Questions? See the <a href="/contact">contact page</a>.</p>') + \
+END.replace('Your ad starts with one message.', 'What is stopping your customers?').replace('Tell Kat what you sell. The script is free.', 'Tell Kat. You get a free ad script back.')
 
 contact = hero('Contact', 'Talk to a person.', 'Kat on the home page answers most questions and writes your free script. For anything else, we\'re one message away.') + \
 f'''<section class="wrap reach">
@@ -134,7 +164,7 @@ privacy = f'''<div class="wrap narrow">
 <h3>A visit counter</h3>
 <p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
 <h3>What stays in your browser</h3>
-<p>Your browser keeps your chat, your language choice and whether you've seen the opening animation, so the page remembers you next time. This is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
+<p>Your browser keeps your chat, your language choice, the ads you tap the heart on and whether you've seen the opening animation, so the page remembers you next time. This is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
 <h3>Messages</h3>
 <p>If you write to us on WhatsApp, Instagram, Facebook or email, we get whatever you send there, under that service's own privacy rules.</p>
 
@@ -159,7 +189,7 @@ privacy = f'''<div class="wrap narrow">
 <p>We may share information if the law requires it.</p>
 
 <h2>Cookies</h2>
-<p>We don't set cookies for tracking or ads. The only things stored on your device are the chat, language and animation settings above.</p>
+<p>We don't set cookies for tracking or ads. The only things stored on your device are the chat, language, hearts and animation settings above.</p>
 
 <h2>How long we keep it</h2>
 <p>We keep the details you send us for as long as we're talking or working together, and {TODO("up to 2 years after that")}, unless you ask us to delete them sooner. The daily abuse counters hold no personal details.</p>
@@ -259,13 +289,68 @@ work = hero('Our work', 'Our ads, in one place.', 'Demos we made for made-up sho
   '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
 
 for slug, title, desc, body in [
-    ('about', 'About', 'Traction Labs is a small video ad studio in Kathmandu that writes and makes short ads for Nepali businesses.', about),
+    ('about', 'About', 'The problems small businesses in Nepal have with ads, and how Traction Labs fixes them: example shops, our ideas and the finished ads.', about),
     ('contact', 'Contact', 'How to reach Traction Labs: WhatsApp, email and social.', contact),
     ('privacy', 'Privacy policy', 'What Traction Labs collects on tractionlabs.tech, why, and how to have it deleted.', privacy),
     ('work', 'Our work', 'Every video ad Traction Labs has made: client ads and demos for Nepali businesses.', work),
     ('404', 'Page not found', 'This page does not exist.', hero('404', 'This page does not exist.', 'The link may be old or mistyped.') + '<section class="wrap"><p><a class="btn" href="/">Go to the home page</a></p><p>Or message us: ' + WA + '</p></section>'),
     ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
+# ---- guides (the blog): text in guides.py, English and Nepali pages that point at each other ----
+from guides import GUIDES
+import guide_art
+_T = dict(en=dict(all='All guides', eye='Guides', by='By Traction Labs', mins='{} min read', toc='On this page', next='Read next', base='/guides',
+                  h1='Sell more with the phone you have.', lede='Short guides for shop owners in Nepal: boosting, replies, prices and scripts. Free, no sign-up.', title='Guides for shop owners'),
+          ne=dict(all='सबै गाइड', eye='गाइड', by='Traction Labs', mins='{} मिनेट', toc='यो पेजमा', next='अब यो पढ्नुस्', base='/guides/ne',
+                  h1='हातको फोनले नै धेरै बेच्नुस्।', lede='नेपाली पसलेका लागि छोटा गाइड: बुस्टिङ, जवाफ, मूल्य र स्क्रिप्ट। सित्तैमा, साइन अप चाहिँदैन।', title='पसलेका लागि गाइड'))
+_NE = [('<html lang="en"', '<html lang="ne"'), ('>How it works<', '>कसरी काम गर्छ<'), ('>Our ads<', '>हाम्रा विज्ञापन<'), ('>Prices<', '>मूल्य<'), ('>About<', '>हाम्रोबारे<'), ('>Guides<', '>गाइड<'),
+       ('>Contact<', '>सम्पर्क<'), ('>Ads<', '>विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
+       ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।'),
+       ('Your ad starts with one message.', 'तपाईंको विज्ञापन एउटा मेसेजबाट सुरु हुन्छ।'), ('Tell Kat what you sell. The script is free.', 'Kat लाई के बेच्नुहुन्छ भन्नुस्। स्क्रिप्ट सित्तैमा।'), ('>Get my free ad script<', '>सित्तैमा स्क्रिप्ट लिनुस्<')]
+_bn = lambda n: str(n).translate(str.maketrans('0123456789', '०१२३४५६७८९'))
+
+def guide_page(slug, l, title, desc, body, other):
+    art = slug.split('/')[-1]
+    body = body.replace('</div></section>', guide_art.top('index' if art in ('guides', 'ne') else art, l) + '</div></section>', 1) + guide_art.JS
+    en, ne = (slug, other) if l == 'en' else (other, slug)
+    sw = ''.join(f'<a href="/{u}" lang="{k}" hreflang="{k}"{" aria-current=page" if k == l else ""}>{n}</a>' for k, u, n in (('en', en, 'English'), ('ne', ne, 'नेपाली')))
+    body = body.replace('<div class="wrap">', f'<div class="wrap g-hero"><nav class="langsw" aria-label="Language">{sw}</nav>', 1)
+    h = page(slug, title, desc, body + END.replace('href="/"', 'href="/np#kat"'))
+    h = re.sub(r'<p class="ne-note".*?</script>\n', '', h, flags=re.S)   # these pages do have a Nepali version
+    h = h.replace('<link rel="canonical"', f'<link rel="alternate" hreflang="en" href="https://tractionlabs.tech/{en}">\n<link rel="alternate" hreflang="ne" href="https://tractionlabs.tech/{ne}">\n<link rel="canonical"', 1)
+    if l == 'ne':
+        for a, b in _NE:
+            assert a in h, a
+            h = h.replace(a, b)
+        h = re.sub(r'<a href="/guides"( aria-current="page")?>गाइड<', r'<a href="/guides/ne"\1>गाइड<', h)   # a Nepali reader stays in Nepali
+    (root/f'{slug}.html').write_text(h)
+
+(root/'guides/ne').mkdir(parents=True, exist_ok=True)
+for l in ('en', 'ne'):
+    t, base = _T[l], _T[l]['base']
+    o = 'ne' if l == 'en' else 'en'
+    card = lambda g: f'''<li><a href="{base}/{g['slug']}"><img src="/clips/{g['img']}.jpg" alt="" loading="lazy"><span><b>{g[l]['title']}</b><span>{g[l]['short']}</span><small>{t['mins'].format(_bn(g['mins']) if l == 'ne' else g['mins'])}</small></span></a></li>'''
+    guide_page(base[1:], l, t['title'], t['lede'], hero(t['eye'], t['h1'], t['lede']) +
+               f'<section class="wrap"><ul class="guides">{"".join(map(card, GUIDES))}</ul></section>', _T[o]['base'][1:])
+    for i, g in enumerate(GUIDES):
+        a, n = g[l], [0]
+        def h2(m, n=n): n[0] += 1; return f'<h2 id="s{n[0]}">{m.group(1)}</h2>'
+        heads = re.findall(r'<h2>(.*?)</h2>', a['body'])
+        text = re.sub(r'<h2>(.*?)</h2>', h2, a['body'])
+        toc = ''.join(f'<li><a href="#s{k}">{x}</a></li>' for k, x in enumerate(heads, 1))
+        meta = f'{t["by"]} · <time datetime="{g["date"]}">{g["date"]}</time> · {t["mins"].format(_bn(g["mins"]) if l == "ne" else g["mins"])}'
+        ld = _json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['desc'], 'datePublished': g['date'], 'inLanguage': l,
+                          'image': f'https://tractionlabs.tech/work/{g["img"]}.jpg', 'author': {'@type': 'Organization', 'name': 'Traction Labs', 'url': 'https://tractionlabs.tech/'}}, ensure_ascii=False)
+        more = ''.join(card(GUIDES[(i + k) % len(GUIDES)]) for k in (1, 2))
+        guide_page(f'{base[1:]}/{g["slug"]}', l, a['title'].replace('"', '&quot;'), a['desc'].replace('"', '&quot;'),
+                   hero(f'<a href="{base}">{t["all"]}</a>', a['title'].replace('30-second', '30\u2011second'), meta) +
+                   f'<div class="wrap legal"><nav class="toc" aria-label="{t["toc"]}"><p>{t["toc"]}</p><ol>{toc}</ol></nav><article class="legal-text guide">{guide_art.dress(g["slug"], l, text)}</article></div>'
+                   f'<section class="wrap"><h2 class="next">{t["next"]}</h2><ul class="guides">{more}</ul></section><script type="application/ld+json">{ld}</script>',
+                   f'{_T[o]["base"][1:]}/{g["slug"]}')
+_urls = ['guides', 'guides/ne'] + [f'guides/{p}{g["slug"]}' for p in ('', 'ne/') for g in GUIDES]
+_map = re.sub(r'  <url><loc>https://tractionlabs\.tech/guides.*?</url>\n', '', (root/'sitemap.xml').read_text())
+(root/'sitemap.xml').write_text(_map.replace('</urlset>', ''.join(f'  <url><loc>https://tractionlabs.tech/{u}</loc><lastmod>{max(g["date"] for g in GUIDES)}</lastmod></url>\n' for u in _urls) + '</urlset>'))
+
 # ---- the global home (index.html) = the Nepal home (np.html) with these swaps; everything else stays the same ----
 # USD prices = Nepal rate card at about 1.3x (owner OK 2026-12-16): $29/$59/$89, $269/mo
 GLOBAL = [

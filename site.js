@@ -38,7 +38,7 @@ const NE = {rGo:'ग्लोबल साइट', toTop:'माथि जान
   inclE:'भुक्तानी', faqMore:'अरू केही? क्याटलाई सोध्नुहोस्',
   skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, हामी लेखिदिन्छौं र बनाइदिन्छौं।',
   hiA:'नमस्ते, म', hiK:'क्याट', sub:'के बेच्नुहुन्छ भन्नुहोस्। म तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छु।',
-  nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू',
+  nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nGuides:'गाइड', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू',
   howE:'कसरी काम गर्छ', howH:'एउटा म्यासेजदेखि तयार विज्ञापनसम्म।',
   s1:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्।', s1p:'तीन छोटा प्रश्न: को किन्छ, तपाईंकहाँ नै किन, अनि ग्राहकले के गर्ने।',
   s2:'निःशुल्क स्क्रिप्ट लिनुहोस्।', s2p:'पूरा विज्ञापन स्क्रिप्ट र ३ फ्रेमको स्टोरीबोर्ड। तपाईंकै हो।',
@@ -73,7 +73,7 @@ const NE = {rGo:'ग्लोबल साइट', toTop:'माथि जान
   hB1:'निःशुल्क स्क्रिप्ट लिनुहोस्', hB2:'ह्वाट्सएपमा कुरा गर्नुहोस्', hProof:'१०+ व्यवसाय · रु. २,००० देखि · ४८ घण्टामा पहिलो प्रिभ्यू',
   kbSub:'तपाईंको विज्ञापन स्क्रिप्ट निःशुल्क लेखिदिन्छ', tease:'विज्ञापन स्क्रिप्ट चाहियो? म निःशुल्क लेखिदिन्छु।',
 };
-const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['Tap for sound', NE.reelSnd], on:['Sound on', NE.reelOn], want:['I want one like this', NE.reelWant], prev:['Previous ad','अघिल्लो'], next:['Next ad','अर्को'] };
+const UI = { close:['Close','बन्द गर्नुहोस्'], snd:['Tap for sound', NE.reelSnd], on:['Sound on', NE.reelOn], want:['I want one like this', NE.reelWant], prev:['Previous ad','अघिल्लो'], next:['Next ad','अर्को'], like:['Like this ad','यो विज्ञापन मन पर्‍यो'] };
 
 // ---- helpers ----
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -87,6 +87,20 @@ const neNum = n => String(n).replace(/\d/g, c => '०१२३४५६७८९
 const phone = matchMedia('(max-width:899px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData;
 const icon = id => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'), u = document.createElementNS(s.namespaceURI,'use'); u.setAttribute('href','#i-'+id); s.setAttribute('aria-hidden','true'); s.append(u); return s; };
 const root = document.documentElement;
+const clamp = (v, m) => Math.max(-m, Math.min(m, v)), EASE = 'cubic-bezier(.16,1,.3,1)';
+// toggle squash: a switch gives like rubber when it flips
+const squash = n => calm || n.animate({scale:['1 1','1.1 .84','.95 1.07','1 1']}, {duration:340, easing:'ease-out'});
+// liquid heart: fills like a bucket, splashes when full. Likes stay in this browser only.
+let likes = []; try { likes = JSON.parse(store.get('tl_likes')) || []; } catch {}
+function heart() { const b = el('button','heart'); let id; b.type = 'button';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g clip-path="url(#heartClip)"><path class="liq" d="M-24 0q6-3 12 0t12 0 12 0 12 0V30H-24Z"/></g><use href="#i-heart"/></svg>';
+  const show = () => { b.setAttribute('aria-pressed', likes.includes(id)); b.ariaLabel = UI.like[L]; };
+  b.onpointerdown = b.onpointerup = e => e.stopPropagation();
+  b.onclick = e => { e.stopPropagation(); const on = !likes.includes(id); likes = on ? [...likes, id] : likes.filter(x => x !== id); store.set('tl_likes', JSON.stringify(likes)); document.dispatchEvent(new Event('like')); squash(b);
+    if (on && !calm) for (let k = 0; k < 7; k++) { const d = el('i','drop'), r = Math.PI * (1.1 + k * .8 / 6); b.append(d);
+      d.animate([{transform:'none', opacity:1}, {transform:`translate(${Math.cos(r) * 34}px,${Math.sin(r) * 34}px) scale(.3)`, opacity:0}], {duration:520, delay:420, easing:'ease-out', fill:'backwards'}).onfinish = () => d.remove(); } };
+  ['like','lang'].forEach(t => document.addEventListener(t, show));
+  return {b, set(x) { id = x; show(); }}; }
 
 // ---- Kat's body: ?kat=2 soft, ?kat=3 3D, else flat. Calls made before it loads are dropped (he starts idle). ----
 const KAT = {mood(){}, look(){}, scene(){}};
@@ -111,15 +125,24 @@ function motionCard(m) { const li = el('div','mo'), fr = el('span','frame'), f =
   a.href = `motion/${m.slug}/out.mp4`; a.target = '_blank'; a.rel = 'noopener'; fr.append(f); li.append(fr, a); return li; }
 function adCard(a) { const b = el('button','ad'), shot = el('span','shot'), pill = el('span','pill'); b.type = 'button';
   pill.append(icon('play')); shot.append(loop(a.id), el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), pill); b.append(shot, el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`));
-  b.onclick = () => play(a.id); watcher.observe(shot.firstChild); return b; }
+  b.onclick = () => play(a.id, shot); watcher.observe(shot.firstChild); return b; }
 // ---- player ----
-const player = $('#player'), film = $('#film');
-function play(id) { const a = ADS.find(x => x.id === id); if (!a) return;
+// shared expand: the tapped card itself grows into the player, and goes back to its place on close
+const player = $('#player'), film = $('#film'), pHeart = heart(); $('#pWho').after(pHeart.b);
+let from = null;
+const fromCard = () => { const a = from.getBoundingClientRect(), b = film.getBoundingClientRect(); return {transformOrigin:'0 0', transform:`translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`}; };
+const flat = {transformOrigin:'0 0', transform:'none'};
+function shutPlayer() { if (player.classList.contains('closing')) return;
+  const r = from?.isConnected && from.getBoundingClientRect(); if (calm || !r || !r.width || r.bottom < 0 || r.top > innerHeight) return player.close();
+  player.classList.add('closing'); film.animate([flat, fromCard()], {duration:280, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'}).onfinish = () => player.close(); }
+function play(id, card) { const a = ADS.find(x => x.id === id); if (!a) return;
   $('#pTitle').textContent = a.title[L]; $('#pWho').textContent = `${a.who[L]}, ${L ? neNum(a.len) : a.len}`; $('#pWa').dataset.like = a.id;
-  film.poster = `work/${a.id}.jpg`; film.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; player.showModal(); root.classList.add('locked'); sync(); film.play().catch(() => {}); }
-$('#close').onclick = () => player.close();
-player.onclick = e => { if (e.target === player) player.close(); };
-player.onclose = () => { film.pause(); film.removeAttribute('src'); film.load(); root.classList.remove('locked'); sync(); };
+  pHeart.set(a.id); from = calm ? null : card; player.classList.toggle('shared', !!from);
+  film.poster = from ? `clips/${a.id}.jpg` : `work/${a.id}.jpg`; film.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; player.showModal(); if (from) { film.animate([fromCard(), flat], {duration:460, easing:EASE}); from.style.visibility = 'hidden'; } root.classList.add('locked'); sync(); film.play().catch(() => {}); }
+$('#close').onclick = shutPlayer;
+player.onclick = e => { if (e.target === player) shutPlayer(); };
+player.oncancel = e => { if (e.target === player) { e.preventDefault(); shutPlayer(); } };
+player.onclose = () => { player.classList.remove('closing'); film.getAnimations().forEach(a => a.cancel()); if (from) from.style.visibility = ''; from = null; film.pause(); film.removeAttribute('src'); film.load(); root.classList.remove('locked'); sync(); };
 phone.addEventListener('change', sync);
 
 // ---- shutter intro: first visit only (index.html adds .intro), tap skips, Kat waves when it lifts ----
@@ -134,7 +157,7 @@ function setLang() {
   if ($('#wa')) $('#wa').href = wa(L ? 'नमस्ते Traction Labs! मलाई भिडियो विज्ञापन चाहियो।' : 'Namaste Traction Labs! I want a video ad.');
   document.dispatchEvent(new Event('lang'));
 }
-$('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); };
+$('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); squash($('#lang')); };
 
 // ---- below the chat: the ads reel (our demos first, client ads after, then motion graphics), the sample script and the end box ----
 const ORDER = ADS.filter(a => GLOBAL || !a.g)   // global site shows every ad; global-only (g:1) ads stay off the Nepal site
@@ -149,28 +172,37 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
   const prev = el('button','go'), next = el('button','go'); prev.append(icon('right')); next.append(icon('right')); prev.className = 'go back';
   v.muted = v.playsInline = true; v.preload = 'none'; snd.type = prev.type = next.type = 'button'; snd.append(icon('sound'), el('span'));
   let i = 0, seen = false, cat = 'all', pool = ORDER;
-  const chips = el('div','filters'); chips.role = 'group';
+  const chips = el('div','filters'), glide = el('i','glide'), like = heart(); chips.role = 'group';
   const label = () => { snd.lastChild.textContent = UI[v.muted ? 'snd' : 'on'][L]; prev.ariaLabel = UI.prev[L]; next.ariaLabel = UI.next[L]; };
-  const go = n => { i = (n + pool.length) % pool.length; const a = pool[i], want = el('button','btn small', UI.want[L]);
+  const go = n => { i = (n + pool.length) % pool.length; like.set(pool[i].id); const a = pool[i], want = el('button','btn small', UI.want[L]);
     v.poster = a.poster || `work/${a.id}.jpg`; v.src = a.src || `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen && !calm) v.play().catch(() => {});
     want.type = 'button'; want.onclick = () => { if (a.src) return window.katAsk?.('script'); $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); };
     cap.replaceChildren(el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`), want);
     [...list.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === i)); };
   const fill = () => { pool = ORDER.filter(a => inCat(a, cat));
+    const was = glide.isConnected && glide.getBoundingClientRect(), sl = chips.scrollLeft;
     chips.ariaLabel = L ? 'विज्ञापन छान्नुहोस्' : 'Filter ads';
     chips.replaceChildren(...CATS.filter(([k]) => ORDER.some(a => inCat(a, k))).map(([k, t]) => { const b = el('button', '', `${t[L]} ${L ? neNum(ORDER.filter(a => inCat(a, k)).length) : ORDER.filter(a => inCat(a, k)).length}`);
       b.type = 'button'; b.setAttribute('aria-pressed', k === cat); b.onclick = () => { const cur = pool[i]; cat = k; const next = ORDER.filter(x => inCat(x, k)); i = next.length > 1 && next[0] === cur ? 1 : 0; fill();   /* a new filter never opens on the ad already playing */ chips.querySelector('[aria-pressed=true]').focus(); }; return b; }));
+    chips.scrollLeft = sl; chips.querySelector('[aria-pressed=true]').append(glide);   // tab glide: the dark pill slides from the old tab to the new one
+    if (was && !calm) { const now = glide.getBoundingClientRect(); glide.animate([{transformOrigin:'0 0', transform:`translate(${was.left - now.left}px,${was.top - now.top}px) scale(${was.width / now.width},${was.height / now.height})`}, flat], {duration:380, easing:EASE}); }
     list.replaceChildren(...pool.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
     b.type = 'button'; im.src = (a.poster || `work/${a.id}.jpg`).replace('.jpg', '-t.jpg'); im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
     b.onclick = () => go(k); li.append(b); return li; })); label(); go(i); };
-  let x0 = null;
-  ph.onpointerdown = e => x0 = e.clientX;
-  ph.onpointerup = e => { const dx = e.clientX - (x0 ?? e.clientX); x0 = null; if (Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1)); if (v.paused) { v.muted = false; v.play().catch(() => {}); } else if (v.muted) v.muted = false; else v.pause(); label(); };
-  snd.onclick = e => { e.stopPropagation(); v.muted = !v.muted; label(); };
+  // velocity tilt: the phone follows the swipe and leans more the faster you go
+  let x0 = null, lastX = 0, lastT = 0, vel = 0, dragX = 0, x = 0, tilt = 0, moving = 0;
+  const lean = () => { x += (dragX - x) * .22; tilt += (clamp(vel * 7, 8) - tilt) * .18; vel *= .88;
+    if (x0 === null && Math.abs(x) + Math.abs(tilt) < .1) { moving = x = tilt = 0; ph.style.transform = ''; return; }
+    ph.style.transform = `translateX(${x}px) rotate(${tilt}deg)`; moving = requestAnimationFrame(lean); };
+  ph.onpointerdown = e => { if (e.target.closest('button')) return; x0 = lastX = e.clientX; lastT = e.timeStamp; ph.setPointerCapture(e.pointerId); };
+  ph.onpointermove = e => { if (x0 === null || calm) return; vel = vel * .6 + (e.clientX - lastX) / Math.max(8, e.timeStamp - lastT) * .4; lastX = e.clientX; lastT = e.timeStamp; dragX = clamp((e.clientX - x0) * .4, 70); moving ||= requestAnimationFrame(lean); };
+  ph.onpointercancel = () => { x0 = null; dragX = 0; };
+  ph.onpointerup = e => { const dx = e.clientX - (x0 ?? e.clientX); x0 = null; dragX = 0; if (Math.abs(dx) > 40) return go(i + (dx < 0 ? 1 : -1)); if (v.paused) { v.muted = false; v.play().catch(() => {}); } else if (v.muted) v.muted = false; else v.pause(); label(); };
+  snd.onclick = e => { e.stopPropagation(); v.muted = !v.muted; label(); squash(snd); };
   snd.onpointerdown = snd.onpointerup = e => e.stopPropagation();
   prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1); v.onended = () => calm || go(i + 1);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen && !calm ? v.play().catch(() => {}) : v.pause(); }, {threshold:.4}).observe(ph);
-  ph.append(v, snd); nav.append(prev, next); box.append(ph, el('div','reel-side'), list); box.children[1].append(cap, nav);
+  ph.append(v, snd, like.b); nav.append(prev, next); box.append(ph, el('div','reel-side'), list); box.children[1].append(cap, nav);
   $('#gallery').before(chips, box); fill(); document.addEventListener('lang', fill); }
 // ---- scroll motion: blocks rise in as they reach the screen, numbers count up, the 4 steps play in turn ----
 { const DEV = '०१२३४५६७८९', toA = t => t.replace(/[०-९]/g, d => DEV.indexOf(d));
@@ -200,6 +232,12 @@ const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY
   $$('[data-focus]').forEach(b => b.onclick = open);
   if (location.hash === '#kat') open();   // subpages' "Ask Kat" links to /#kat
   if (!store.get('tl_tease')) setTimeout(() => { if (!box.classList.contains('open')) tease.hidden = false; }, 5000); }
+// ---- magnetic button: the two main buttons lean towards a mouse that comes close (never on touch) ----
+if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) { const mags = $$('.lh-btns .btn:first-child, .monthly .btn').map(b => ({b, x:0, y:0})); let f = 0;
+  mags.forEach(m => m.b.classList.add('mag'));
+  addEventListener('pointermove', e => { f ||= requestAnimationFrame(() => { f = 0; mags.forEach(m => { const r = m.b.getBoundingClientRect(), dx = e.clientX - (r.left - m.x + r.width / 2), dy = e.clientY - (r.top - m.y + r.height / 2);
+    const near = Math.abs(dx) < r.width / 2 + 50 && Math.abs(dy) < r.height / 2 + 50, x = near ? clamp(dx * .22, 14) : 0, y = near ? clamp(dy * .3, 10) : 0;
+    if (x !== m.x || y !== m.y) { m.x = x; m.y = y; m.b.style.translate = `${x}px ${y}px`; } }); }); }, {passive:true}); }
 // ---- back to top: shows once you reach the last screen of the page ----
 { const up = $('#toTop'), end = () => { up.hidden = scrollY + innerHeight < document.documentElement.scrollHeight - innerHeight * .8 || scrollY < innerHeight; };
   up.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('.top a').focus({preventScroll:true}); }; addEventListener('scroll', end, {passive:true}); end(); }

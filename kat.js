@@ -273,12 +273,15 @@ async function startScript(sell, like, biz) {
 }
 
 async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000);
+  // skeleton handoff: the empty script card waits in place, then the real one fades in exactly there
+  const ghost = el('li','bot bonewait'), bones = el('div','script bones'); bones.ariaHidden = 'true'; for (let k = 0; k < 11; k++) bones.append(el('i')); ghost.append(bones); log.append(ghost);
   const stop = thinker();
   S.n = again ? (S.n ?? 0) + 1 : Math.floor(Math.random() * ENGINES.length);
   let sc = null; try { const r = await fetch('/api/script', {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np', n:S.n, like:S.like})});
     const j = r.ok ? await r.json() : null; if (j?.beats?.length) sc = j; } catch {}
   await new Promise(r => setTimeout(r, sc || calm ? 0 : 900));   // the formulas are instant; a short think reads better
-  stop(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc}); KAT.mood('yay');
+  stop(); ghost.remove(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc});
+  if (!calm) { const li = log.lastChild; li.classList.add('handoff'); li.firstChild.append(bones); setTimeout(() => bones.remove(), 450); } KAT.mood('yay');
   if (!S.phone && !S.email) { await say(tx(again ? 'ask' : 'done'), 400); if (!again) await say(tx('ask')); S.step = 'lead'; } else S.step = 'done';
   save(); step(); }
 
@@ -288,9 +291,11 @@ function leadForm() { const li = el('li','bot'), f = el('form','lead'), err = el
   p.maxLength = 120; p.autocomplete = 'tel'; p.inputMode = 'tel'; p.placeholder = '98XXXXXXXX'; p.type = 'tel'; b.type = 'submit'; err.setAttribute('role','alert');
   f.onsubmit = async e => { e.preventDefault(); const name = n.value.trim(), c = contactIn(p.value);
     if (!c) { err.textContent = tx('badPhone'); p.focus(); return; }
-    b.disabled = true; err.textContent = '';
+    // button to progress: the button shrinks to a ring while it sends, then shows a tick (or turns back on an error)
+    b.disabled = true; b.ariaBusy = 'true'; err.textContent = ''; b.style.width = b.offsetWidth + 'px'; void b.offsetWidth; b.classList.add('prog');
     const ok = await sendLead(name, c);
-    b.disabled = false;
+    if (ok) { b.classList.add('ok'); await new Promise(r => setTimeout(r, calm ? 0 : 750)); } else { b.classList.remove('prog'); setTimeout(() => b.style.width = '', 350); }
+    b.disabled = false; b.ariaBusy = 'false';
     if (!ok) { err.textContent = tx('oops'); const a = el('a','text', tx('wa')); a.href = wa(`Namaste Traction Labs! ${[name, sellOf()].filter(Boolean).join(', ')}`); a.target = '_blank'; a.rel = 'noopener'; err.append(' ', a); return; }
     S.name = name; li.remove(); me([name, c.phone ? '+' + c.phone : c.email].filter(Boolean).join(' · ')); KAT.mood('love'); KAT.scene('party', 30000); await say(tx('thanks')); S.step = 'done'; S.last = 'sent'; save(); step(); };
   const ln = el('label', '', tx('name')), lp = el('label', '', tx('phone')); ln.append(n); lp.append(p); f.append(ln, lp, b, err); /* visible labels, not just placeholders */ li.append(f); log.append(li); scroll(); }
@@ -365,7 +370,17 @@ let phI = 0; if (!calm) setInterval(() => { if (document.activeElement !== input
 $('#pWa').onclick = () => { const id = $('#pWa').dataset.like; $('#player').close(); me(L ? 'मलाई पनि यस्तै चाहियो' : 'I want one like this'); startScript(null, id); };
 // the box at the end of the page: what you sell, straight into a script
 $('#endAsk').onsubmit = e => { e.preventDefault(); const f = $('#endIn'), v = f.value.trim(); if (!v || S.step === 'busy') return f.focus(); f.value = ''; window.katOpen?.(); if (noAI) { me(v); startScript(v); } else talk(v); };
-$('#newChat').onclick = () => { if (S.step === 'busy') return; const keep = {name:S.name, phone:S.phone, email:S.email}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
+// hold to confirm: New chat deletes the conversation, so it takes a 0.9 s hold (mouse, touch, Enter or Space).
+// Screen readers send a plain click: the first one explains, a second one clears.
+{ const b = $('#newChat'), lbl = b.querySelector('span'); let hold = 0, back, armed = false;
+  const name = on => lbl.textContent = on ? (L ? 'मेटाउन थिचिराख्नुहोस्' : 'Hold to clear') : (L ? NE : EN).newChat;
+  const up = () => { if (!hold) return false; clearTimeout(hold); hold = 0; b.classList.remove('holding'); armed = true; clearTimeout(back); back = setTimeout(() => { armed = false; name(0); }, 2000); return true; };
+  const wipe = () => { clearTimeout(back); armed = false; name(0); newChat(); if (!phone.matches) input.focus(); };
+  const down = () => { if (hold || S.step === 'busy') return; clearTimeout(back); name(1); b.classList.add('holding'); hold = setTimeout(() => { up(); wipe(); }, 900); };
+  b.onpointerdown = e => { if (e.button === 0) down(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = b.onblur = up; b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) down(); } }; b.onkeyup = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up(); } };
+  b.onclick = e => { if (e.detail || S.step === 'busy') return; if (armed) wipe(); else { name(1); heard(L ? 'मेटाउन फेरि थिच्नुहोस्' : 'This clears the chat. Press again to confirm.'); hold = 1; up(); } }; }
+const newChat = () => { if (S.step === 'busy') return; const keep = {name:S.name, phone:S.phone, email:S.email}; S = {log:[], ...keep}; save(); log.textContent = ''; chatting(); start(); };
 
 window.katAsk = (key, plan) => { window.katOpen?.(); if (S.step === 'busy') return; if (plan) { S.plan = plan; save(); } ask(key)[1](); }; // buttons on the page below start the same answers as the chips
 function start() { if (S.log.length) { S.log = S.log.filter(m => { try { draw(m); return true; } catch { return false; } }); chatting(); if (S.step === 'busy') S.step = noAI ? (S.sc ? 'done' : 'act') : null; step(); scroll(); } else menu(); }
