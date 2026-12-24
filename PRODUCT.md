@@ -27,7 +27,7 @@ We write the script and make the whole ad, without a film crew or shoot day.
 - Site must work in English and Nepali (switch).
 - Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get my free ad script". Kat is a Claude chat (worker /api/chat, Opus 5.5, streams word by word, English or Nepali): asks what they sell + at most 3 questions, writes a free 25-35 s script (no free video), then asks for a WhatsApp number or email for the demo. Without an API key or past the daily cap, Kat falls back to the scripted router (formula script + 3-frame storyboard). The owner decides per lead whether to make a demo.
 - Kat's brain: Claude when the worker secret ANTHROPIC_API_KEY exists, else the guided builder in kat.js (formulas from the Tanmay Bhat PLAYBOOK).
-- WhatsApp +977 9714806425 stays small (footer, FAQ, and the fallback when a lead can't be saved).
+- WhatsApp +977 9714806425 (second number +977 9717904580) stays small (footer, FAQ, and the fallback when a lead can't be saved).
 
 ## Brand Commitments
 Name "Traction Labs", logo in video_reference/business/brand/logo. Instagram @tractionlabs.studio.

@@ -52,7 +52,7 @@ def page(slug, title, desc, body):
 </html>
 '''
 
-WA = '<a href="https://wa.me/9779714806425">WhatsApp +977 971-4806425</a>'
+WA = '<a href="https://wa.me/9779714806425">WhatsApp +977 971-4806425</a> or <a href="https://wa.me/9779717904580">+977 971-7904580</a>'
 MAIL = '<a href="mailto:tractionlabs123@gmail.com">tractionlabs123@gmail.com</a>'
 
 def hero(eyebrow, h1, lede):
@@ -89,6 +89,7 @@ split('The facts', '''<dl class="facts">
 contact = hero('Contact', 'Talk to a person.', 'Kat on the home page answers most questions and writes your free script. For anything else, we\'re one message away.') + \
 f'''<section class="wrap reach">
 <a class="r-card main" href="https://wa.me/9779714806425" target="_blank" rel="noopener"><small>Fastest</small><b>WhatsApp</b><span>+977 971-4806425</span><i aria-hidden="true">→</i></a>
+<a class="r-card main" href="https://wa.me/9779717904580" target="_blank" rel="noopener"><small>Second number</small><b>WhatsApp</b><span>+977 971-7904580</span><i aria-hidden="true">→</i></a>
 <a class="r-card" href="mailto:tractionlabs123@gmail.com"><small>Invoices, privacy, work with us</small><b>Email</b><span>tractionlabs123@gmail.com</span><i aria-hidden="true">→</i></a>
 <a class="r-card" href="https://www.instagram.com/tractionlabs.studio/" target="_blank" rel="noopener"><small>See new ads first</small><b>Instagram</b><span>@tractionlabs.studio</span><i aria-hidden="true">→</i></a>
 <a class="r-card" href="https://www.facebook.com/profile.php?id=61597248477298" target="_blank" rel="noopener"><small>Message or follow</small><b>Facebook</b><span>Traction Labs</span><i aria-hidden="true">→</i></a>
@@ -96,7 +97,7 @@ f'''<section class="wrap reach">
 split('Who to ask', f'''<table class="routes">
 <thead><tr><th scope="col">For</th><th scope="col">Best way</th></tr></thead>
 <tbody>
-<tr><td>A new ad, prices or a quote</td><td>{WA} or <a href="/">ask Kat</a></td></tr>
+<tr><td>A new ad, prices or a quote</td><td>{WA}, or <a href="/">ask Kat</a></td></tr>
 <tr><td>An ad we're making for you</td><td>{WA}</td></tr>
 <tr><td>Invoices and payments</td><td>{MAIL}</td></tr>
 <tr><td>Your data and privacy</td><td>{MAIL}, subject "Privacy"</td></tr>

@@ -194,6 +194,7 @@ const CARDS = {
     return ul; },
   contact:() => { const ul = el('ul','contacts');
     [['wa', wa(L ? 'नमस्ते Traction Labs!' : 'Namaste Traction Labs!'), 'WhatsApp', '+977 971-4806425'], ['phone','tel:+9779714806425', L ? 'फोन' : 'Call', '+977 971-4806425'],
+     ['wa','https://wa.me/9779717904580','WhatsApp 2','+977 971-7904580'], ['phone','tel:+9779717904580', L ? 'फोन २' : 'Call 2', '+977 971-7904580'],
      ['mail','mailto:tractionlabs123@gmail.com','Email','tractionlabs123@gmail.com'], ['ig','https://www.instagram.com/tractionlabs.studio/','Instagram','@tractionlabs.studio'],
      ['fb','https://www.facebook.com/profile.php?id=61597248477298','Facebook','Traction Labs']]
      .forEach(([k, href, name, sub]) => { const li = el('li'), a = el('a'); a.href = href; if (!href.startsWith('tel') && !href.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
