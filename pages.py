@@ -138,7 +138,7 @@ split('Where we are', '<p>Kathmandu, Nepal. We work online, so there\'s no need 
 
 # shortcut: items the owner hasn't decided are shown with class "todo" (highlighted); remove before going live
 TODO = lambda t: f'{t}'
-UPDATED = '15 December 2026'
+UPDATED = '26 December 2026'
 
 privacy = f'''<div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -158,7 +158,7 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>What we collect</h2>
 <h3>What you tell Kat</h3>
-<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to Anthropic (the maker of Claude, the AI behind Kat) so Kat can reply and write your script.</p>
+<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to the AI that writes for Kat: Google Gemini, or Claude by Anthropic. More under "AI and your answers".</p>
 <h3>Details you send us</h3>
 <p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
 <h3>A visit counter</h3>
@@ -177,12 +177,13 @@ privacy = f'''<div class="wrap narrow">
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
 
 <h2>AI and your answers</h2>
-<p>Kat's replies and scripts are written by Claude, an AI model made by Anthropic. Your chat answers are sent to Anthropic to write the script and are handled under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If the AI isn't available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
+<p>Kat's replies and scripts are written by Gemini, an AI model made by Google. We use Google's free service, so Google may use what you type to Kat to improve its products, and people at Google may read it (<a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Google's terms</a>). We take out phone numbers and email addresses before we send it.</p>
+<p>If Gemini isn't available, or you are in the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein, your answers go to Claude, an AI model made by Anthropic, under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If no AI is available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
 
 <h2>Who else handles data</h2>
 <ul>
 <li><b>Cloudflare</b> hosts this site and stores the details you send us.</li>
-<li><b>Anthropic</b> writes Kat's scripts.</li>
+<li><b>Google</b> (Gemini) and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
 <li><b>Google Fonts</b> serves our fonts, so Google sees your browser's request for them.</li>
 <li><b>Meta</b> (WhatsApp, Instagram, Facebook), only if you message us there.</li>
 </ul>

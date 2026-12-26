@@ -12,7 +12,7 @@
   },
   // Leads. No database_id: wrangler creates the database on first deploy (needs a login with D1 rights).
   "d1_databases": [{ "binding": "DB", "database_name": "tractionlabs-leads" }],
-  // Kat's model (owner's choice 2026-12-16: Haiku, cheap). This beats the default in worker.js. Secrets: ANTHROPIC_API_KEY, LEADS_PASS.
+  // Kat's model (owner's choice 2026-12-16: Haiku, cheap). This beats the default in worker.js. Since 2026-12-26 Gemini writes first and Claude is the backup. Secrets: GEMINI_API_KEY, ANTHROPIC_API_KEY, LEADS_PASS.
   "vars": { "MODEL": "claude-haiku-5-5" },
   "routes": [
     { "pattern": "tractionlabs.tech", "custom_domain": true },

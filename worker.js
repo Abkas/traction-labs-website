@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 
-// Routes: /api/chat (Kat talks, streamed), /api/ideas and /api/script (Kat writes with Claude), /api/lead (save a lead), /leads (private list). Everything else is static files.
+// Routes: /api/chat (Kat talks, streamed), /api/ideas and /api/script (Kat writes with Gemini, Claude is the backup), /api/lead (save a lead), /leads (private list). Everything else is static files.
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -46,6 +46,44 @@ async function over(env, request, what, max) {
   const k = `${day}:${what}:${hash}`;
   const row = await env.DB.prepare('INSERT INTO hits (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind(k).first();
   return row.n > max;
+}
+
+/* ---------- Gemini writes for Kat (owner, 2026-12-26: one of our free keys), Claude is the backup ---------- */
+// Rules of the free key (ai.google.dev/gemini-api/terms): no visitors in the EEA, the UK or Switzerland, and no personal details. With a paid key both can go.
+const NO_GEMINI = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH GB'.split(' '));
+const hide = s => s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').replace(/[\d०-९](?:[\s().-]{0,2}[\d०-९]){8,14}/g, '[phone number]');
+const noAI = env => !env.GEMINI_API_KEY && !env.ANTHROPIC_API_KEY;
+
+async function gemini(env, request, system, msgs, schema) {
+  if (!env.GEMINI_API_KEY || NO_GEMINI.has(request.cf?.country)) return null;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL || 'gemini-3.5-flash-lite'}:streamGenerateContent?alt=sse`, {
+      method: 'POST', signal: AbortSignal.timeout(15000),
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: hide(m.content) }] })),
+        generationConfig: { thinkingConfig: { thinkingLevel: 'medium' }, ...(schema && { responseMimeType: 'application/json', responseJsonSchema: schema }) },
+      }),
+    });
+    if (res.ok) return res;
+    console.error('gemini', res.status, (await res.text()).slice(0, 300));
+  } catch (e) { console.error('gemini', e.message); }
+  return null;
+}
+
+async function* words(res) {
+  let buf = '';
+  for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+    const lines = (buf + chunk).split('\n'); buf = lines.pop();
+    for (const l of lines) {
+      if (!l.startsWith('data:')) continue;
+      const d = JSON.parse(l.slice(5)), c = d.candidates?.[0];
+      for (const p of c?.content?.parts || []) if (p.text && !p.thought) yield p.text;
+      const stop = d.promptFeedback?.blockReason || c?.finishReason;
+      if (stop && stop !== 'STOP') throw new Error('stopped: ' + stop);
+    }
+  }
 }
 
 /* ---------- /api/ideas, then /api/script for the one they pick ---------- */
@@ -104,8 +142,8 @@ Idea 3 has kind "presenter": one friendly person talks straight to the camera an
 Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari for "title" and "idea".
 Never invent prices, discounts, awards or customer counts the owner did not give. Keep it kind: no jokes about caste, religion, body or gender.`;
 
-// One call to Claude that must answer in the given shape. null = the page writes it from its own formulas.
-async function write(env, b, system, schema, extra) {
+// One call that must answer in the given shape. null = the page writes it from its own formulas.
+async function write(env, request, b, system, schema, extra) {
   const brief = [
     `Business: ${str(b.sell, 120)}`,
     b.who && `Main customers: ${str(b.who, 80)}`,
@@ -115,6 +153,10 @@ async function write(env, b, system, schema, extra) {
     ...extra,
     `Language: ${b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en'}`,
   ].filter(Boolean).join('\n');
+  if (b.region === 'global') system = world(system);
+  const g = await gemini(env, request, system, [{ role: 'user', content: brief }], schema);
+  if (g) try { let t = ''; for await (const w of words(g)) t += w; return JSON.parse(t); } catch (e) { console.error('gemini', e.message); }
+  if (!env.ANTHROPIC_API_KEY) return null;
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
   try {
     const res = await client.beta.messages.create({
@@ -122,7 +164,7 @@ async function write(env, b, system, schema, extra) {
       max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      system: b.region === 'global' ? world(system) : system,
+      system,
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
       messages: [{ role: 'user', content: brief }],
     });
@@ -136,23 +178,23 @@ async function write(env, b, system, schema, extra) {
 }
 
 async function ideas(request, env) {
-  if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
+  if (noAI(env)) return json({ fallback: true });
   const b = await body(request);
   if (!b) return json({ error: 'bad request' }, 400);
   if (!str(b.sell, 120)) return json({ error: 'sell' }, 400);
   if (await over(env, request, 'ideas', 20)) return json({ fallback: true, limited: true });
-  const out = await write(env, b, IDEAS, IDEA_SCHEMA, [Number.isInteger(b.n) && b.n > 4 && 'They have seen our first ideas and want other ones: avoid the most obvious jokes.']);
+  const out = await write(env, request, b, IDEAS, IDEA_SCHEMA, [Number.isInteger(b.n) && b.n > 4 && 'They have seen our first ideas and want other ones: avoid the most obvious jokes.']);
   return json(out?.ideas?.length === 3 ? out : { fallback: true });
 }
 
 async function script(request, env) {
-  if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
+  if (noAI(env)) return json({ fallback: true });
   const b = await body(request);
   if (!b) return json({ error: 'bad request' }, 400);
   if (!str(b.sell, 120)) return json({ error: 'sell' }, 400);
   if (await over(env, request, 'script', 20)) return json({ fallback: true, limited: true });
   const pick = b.idea && str(b.idea.title, 120);
-  const out = await write(env, b, SYSTEM, SCHEMA, [pick && `The owner picked this idea, write exactly this one: "${pick}" (${b.idea.kind === 'presenter' ? 'presenter' : 'story'}): ${str(b.idea.idea, 400)}`]);
+  const out = await write(env, request, b, SYSTEM, SCHEMA, [pick && `The owner picked this idea, write exactly this one: "${pick}" (${b.idea.kind === 'presenter' ? 'presenter' : 'story'}): ${str(b.idea.idea, 400)}`]);
   return json(out?.beats?.length ? out : { fallback: true });
 }
 
@@ -183,7 +225,7 @@ Facts you may use (never invent others: no fake clients, numbers, discounts or r
 - Basic from Rs. 2,000: a simple ad for one offer. Pictures, text and music, Nepali or English captions, no voice. About 6 scenes.
 - Advanced from Rs. 4,000 (we recommend this one; never say "most popular" or "most people take it"): a full ad, ready to post. A funny story or a presenter who explains, same price. Voice in Nepali or English, people, captions and their logo. About 12 scenes.
 - Premium from Rs. 6,000: a bigger story for a launch, with more places and people, plus an extra 15-second short version. 18 scenes or more.
-- The price depends on the number of scenes in the storyboard, not on seconds. If they ask how long an ad is: it depends on the idea, the storyboard shows it.
+- The price depends on the number of scenes in the storyboard, not on seconds. If they ask how long an ad is or how many seconds: say it depends on the idea and the storyboard shows it. Never answer with a number of seconds.
 - Monthly plan: 4 Advanced ads every month, Rs. 14,000/month instead of Rs. 16,000. A new ad every week, new ideas every month and they pick. No long contract, they can stop any month.
 - Motion graphics from their own clips or product photos: from Rs. 2,000.
 - 8 or more ads a month, or a pack of ads for one season: we make a plan with them on WhatsApp. Never say a price for these.
@@ -219,7 +261,7 @@ const WORLD = [
 const world = s => WORLD.reduce((t, [a, b]) => t.split(a).join(b), s) + '\nThis visitor is on the global site (outside Nepal): prices are in US dollars, and the payment details come with the quote.';
 
 async function chat(request, env) {
-  if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
+  if (noAI(env)) return json({ fallback: true });
   const b = await body(request, 64000);
   if (!b || !Array.isArray(b.msgs)) return json({ error: 'bad request' }, 400);
   // the page sends the chat as [{role, text}]; keep the last 20, merge same-role runs, start and end with the visitor
@@ -233,13 +275,14 @@ async function chat(request, env) {
   if (msgs.at(-1)?.role !== 'user') return json({ error: 'bad request' }, 400);
   if (await over(env, request, 'chat', 80)) return json({ fallback: true, limited: true });
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
-  const stream = client.beta.messages.stream({
+  const system = (b.region === 'global' ? world(CHAT) : CHAT) + `\n\nPage language: ${b.lang === 1 || b.lang === 'ne' ? 'Nepali' : 'English'}.`;
+  const g = await gemini(env, request, system, msgs);
+  const claude = () => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 }).beta.messages.stream({
     model: env.MODEL || 'claude-haiku-5-5',
     max_tokens: 8000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: (b.region === 'global' ? world(CHAT) : CHAT) + `\n\nPage language: ${b.lang === 1 || b.lang === 'ne' ? 'Nepali' : 'English'}.`,
+    system,
     thinking: { type: 'adaptive' },
     output_config: { effort: 'medium' },
     messages: msgs,
@@ -247,7 +290,11 @@ async function chat(request, env) {
   const enc = new TextEncoder();
   return new Response(new ReadableStream({
     async start(ctl) {
+      let said = false;
       try {
+        if (g) try { for await (const w of words(g)) { ctl.enqueue(enc.encode(w)); said = true; } } catch (e) { if (said) throw e; console.error('gemini', e.message); }
+        if (said) return ctl.close();
+        const stream = claude();
         for await (const ev of stream) if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') ctl.enqueue(enc.encode(ev.delta.text));
         const fin = await stream.finalMessage();
         if (fin.stop_reason === 'refusal') ctl.enqueue(enc.encode('\n[[error]]'));
