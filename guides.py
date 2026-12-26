@@ -116,19 +116,20 @@ dict(slug='video-ad-cost-nepal', date='2026-12-20', img='galat-order', mins=3,
 <table class="routes"><thead><tr><th scope="col">What you buy</th><th scope="col">Price shown</th></tr></thead><tbody>
 <tr><td>Editing a reel you filmed</td><td>Rs. 1,500 to 2,500 a reel</td></tr>
 <tr><td>One AI video ad</td><td>Rs. 2,000 to 8,000</td></tr>
-<tr><td>Monthly video packages</td><td>Rs. 15,000 to 60,000 a month</td></tr>
+<tr><td>Monthly video packages</td><td>Rs. 14,000 to 60,000 a month</td></tr>
 <tr><td>Someone to run your Facebook ads</td><td>About Rs. 25,000 a month</td></tr>
 </tbody></table>
 <p>The packages are not equal: the number of videos, the length and the voice all differ. We found no fixed public price for a full shoot with a crew, so ask for a written quote. The money you give Facebook to show the ad is usually extra.</p>
 <h2>What we charge</h2>
 <table class="routes"><thead><tr><th scope="col">Our package</th><th scope="col">Price</th></tr></thead><tbody>
-<tr><td>Basic, up to 30 seconds, captions and music</td><td>From Rs. 2,000</td></tr>
-<tr><td>Advanced, up to 45 seconds, with a voice</td><td>From Rs. 4,000</td></tr>
-<tr><td>Premium, up to 1 min 15 sec, with your real product in the scenes</td><td>From Rs. 6,000</td></tr>
-<tr><td>Four Premium videos a month</td><td>Rs. 18,000 a month</td></tr>
+<tr><td>Basic, a simple ad for one offer: pictures, text and music</td><td>From Rs. 2,000</td></tr>
+<tr><td>Advanced, a full ad with people and a voice: a funny story or a presenter</td><td>From Rs. 4,000</td></tr>
+<tr><td>Premium, a bigger story with more places and people</td><td>From Rs. 6,000</td></tr>
+<tr><td>Four Advanced ads a month</td><td>Rs. 14,000 a month</td></tr>
 </tbody></table>
+<p>We count scenes, not seconds. You pick one of three free ideas, then you get a storyboard with every scene as a picture and one exact price.</p>
 <h2>What makes a video cost more</h2>
-<ul class="ticks"><li>More scenes, or a longer video</li><li>A voice and people who speak</li><li>Your real product inside the scenes</li><li>Extra sizes and versions</li><li>Needing it tomorrow</li></ul>
+<ul class="ticks"><li>More scenes</li><li>A voice and people who speak</li><li>Your real product inside the scenes</li><li>Extra sizes and versions</li><li>Needing it tomorrow</li></ul>
 <h2>When you should film it yourself</h2>
 <p>If people buy because of you, your hands or your shop, take out your phone and film that. A short real clip by a window can beat a polished ad. An AI ad fits better when you have a story to show but no crew, no actors and no time.</p>
 <h2>Ask these before you pay anyone</h2>
@@ -142,19 +143,20 @@ dict(slug='video-ad-cost-nepal', date='2026-12-20', img='galat-order', mins=3,
 <table class="routes"><thead><tr><th scope="col">के किन्ने</th><th scope="col">देखाइएको मूल्य</th></tr></thead><tbody>
 <tr><td>आफैंले खिचेको रिलको एडिटिङ</td><td>एउटाको रु. १,५०० देखि २,५००</td></tr>
 <tr><td>एउटा AI भिडियो विज्ञापन</td><td>रु. २,००० देखि ८,०००</td></tr>
-<tr><td>महिनाको भिडियो प्याकेज</td><td>महिनाको रु. १५,००० देखि ६०,०००</td></tr>
+<tr><td>महिनाको भिडियो प्याकेज</td><td>महिनाको रु. १४,००० देखि ६०,०००</td></tr>
 <tr><td>फेसबुक विज्ञापन चलाइदिने मान्छे</td><td>महिनाको रु. २५,००० जति</td></tr>
 </tbody></table>
 <p>सबै प्याकेज एउटै होइनन्: भिडियो कतिवटा, कति लामो, आवाज छ कि छैन, सबै फरक हुन्छ। टिमसहित सुटिङ गर्ने तोकिएको सार्वजनिक मूल्य भेटिएन, त्यसैले लिखित कोटेसन माग्नुस्। विज्ञापन देखाउन फेसबुकलाई तिर्ने पैसा प्राय: छुट्टै हुन्छ।</p>
 <h2>हाम्रो मूल्य</h2>
 <table class="routes"><thead><tr><th scope="col">प्याकेज</th><th scope="col">मूल्य</th></tr></thead><tbody>
-<tr><td>Basic, ३० सेकेन्डसम्म, क्याप्सन र म्युजिक</td><td>रु. २,००० बाट</td></tr>
-<tr><td>Advanced, ४५ सेकेन्डसम्म, आवाजसहित</td><td>रु. ४,००० बाट</td></tr>
-<tr><td>Premium, १ मिनेट १५ सेकेन्डसम्म, दृश्यमा तपाईंकै सामान</td><td>रु. ६,००० बाट</td></tr>
-<tr><td>महिनाको चारवटा Premium भिडियो</td><td>महिनाको रु. १८,०००</td></tr>
+<tr><td>Basic, एउटा अफरको साधारण विज्ञापन: तस्बिर, टेक्स्ट र म्युजिक</td><td>रु. २,००० बाट</td></tr>
+<tr><td>Advanced, पात्र र आवाजसहितको पूरा विज्ञापन: रमाइलो कथा वा प्रस्तुतकर्ता</td><td>रु. ४,००० बाट</td></tr>
+<tr><td>Premium, धेरै ठाउँ र पात्र भएको ठूलो कथा</td><td>रु. ६,००० बाट</td></tr>
+<tr><td>महिनाको चारवटा Advanced विज्ञापन</td><td>महिनाको रु. १४,०००</td></tr>
 </tbody></table>
+<p>हामी सेकेन्ड होइन, दृश्य गन्छौं। सित्तैका तीन आइडियाबाट एउटा रोज्नुस्, अनि हरेक दृश्यको तस्बिर भएको स्टोरीबोर्ड र एउटै ठ्याक्कै मूल्य पाउनुहुन्छ।</p>
 <h2>मूल्य केले बढ्छ?</h2>
-<ul class="ticks"><li>धेरै दृश्य, वा लामो भिडियो</li><li>आवाज र बोल्ने पात्र</li><li>दृश्यभित्र तपाईंको साँचो सामान</li><li>थप साइज र थप भर्सन</li><li>भोलि नै चाहियो भने</li></ul>
+<ul class="ticks"><li>धेरै दृश्य</li><li>आवाज र बोल्ने पात्र</li><li>दृश्यभित्र तपाईंको साँचो सामान</li><li>थप साइज र थप भर्सन</li><li>भोलि नै चाहियो भने</li></ul>
 <h2>आफैं खिच्नु कहिले राम्रो?</h2>
 <p>मान्छे तपाईंलाई, तपाईंको हातको कामलाई वा पसललाई हेरेर किन्छन् भने फोन निकाल्नुस् र त्यही खिच्नुस्। झ्यालको उज्यालोमा खिचेको छोटो साँचो भिडियोले महँगो विज्ञापनलाई पनि जित्न सक्छ। देखाउने कथा छ तर टिम, कलाकार र समय छैन भने AI विज्ञापन ठीक हुन्छ।</p>
 <h2>कसैलाई पैसा दिनुअघि सोध्नुस्</h2>

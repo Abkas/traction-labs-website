@@ -19,13 +19,14 @@ Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, wr
 We write the script and make the whole ad, without a film crew or shoot day.
 
 ## Capabilities and Constraints
-- Prices (owner's rate card, 2026-12-16; source of truth ~/Projects/web/video_reference/business/pricing/pricing.json): Basic **from Rs. 2,000**, Advanced from Rs. 4,000 (most popular), Premium from Rs. 6,000; Monthly growth pack 4 Premium videos Rs. 18,000/mo (was 24,000). Rush: 24 h preview + Rs. 1,000 (Basic/Advanced). Bonus values shown: 500 / 1,000 / 2,500. Free remake once if they don't love the first preview.
-- Free draft script + storyboard from Kat stays (owner OK 2026-12-16, even though the rate card doesn't list it).
+- Prices (new plan, live since 2026-12-26; source of truth ~/Projects/web/video_reference/business/pricing/pricing.json, reasons in new_plan_2026-12/README.md there): Basic **from Rs. 2,000** (about 6 scenes, no voice), Advanced from Rs. 4,000 (recommended; a funny story **or** a presenter, about 12 scenes), Premium from Rs. 6,000 (18 scenes or more + a 15 s short version). Monthly plan 4 Advanced ads Rs. 14,000/mo (instead of 16,000), stop any time. Motion graphics from Rs. 2,000. 8+ ads a month or a season pack: no price on the site, talk on WhatsApp. Rush: 24 h preview + Rs. 1,000 (Basic/Advanced). Dollar page: $29/$59/$89, $199/mo. Free remake once if they don't love the first preview.
+- **Price by scenes, never by seconds.** No bonuses with a "worth Rs." any more.
+- **The way an ad is sold:** 3 free ideas (A, B, C) > they pick one > storyboard with pictures and one exact price > 50% > preview in 48 h. Kat does the ideas and a free script for the picked one (`/api/ideas`, then `/api/script`); the team makes the storyboard and sends it on WhatsApp.
 - No scarcity lines ("only N a week"): the team has no real limit. Urgency only from real dated offers. Offer plan: video_reference/business/offer/01_hormozi_offer.md.
 - 50% advance, watermarked preview, 2 rounds of small changes free, rest paid before the final file.
 - Vertical 9:16, 1080x1920. Nepali or English.
 - Site must work in English and Nepali (switch).
-- Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get my free ad script". Kat is a Claude chat (worker /api/chat, Opus 5.5, streams word by word, English or Nepali): asks what they sell + at most 3 questions, writes a free 25-35 s script (no free video), then asks for a WhatsApp number or email for the demo. Without an API key or past the daily cap, Kat falls back to the scripted router (formula script + 3-frame storyboard). The owner decides per lead whether to make a demo.
+- Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get 3 free ideas" (2026-12-26, was "Get my free ad script"). Kat is a Claude chat (worker /api/chat, Opus 5.5, streams word by word, English or Nepali): asks what they sell + at most 3 questions, gives 3 ideas (two funny stories and a presenter), writes a free script for the picked one (no free video), then asks for a WhatsApp number or email for the storyboard and price. Without an API key or past the daily cap, Kat falls back to the scripted router (formula ideas + script). The owner decides per lead whether to make a demo.
 - Kat's brain: Claude when the worker secret ANTHROPIC_API_KEY exists, else the guided builder in kat.js (formulas from the Tanmay Bhat PLAYBOOK).
 - WhatsApp +977 9714806425 (second number +977 9717904580) stays small (footer, FAQ, and the fallback when a lead can't be saved).
 
@@ -42,7 +43,7 @@ The user asked for a site that is unique, fun to navigate, with working hover an
 - Owner 2026-12-16: first preview within **48 hours** of the advance (replaces "30-second ad in 3 days"). Confirmed 2026-12-14: Yatra Rental ads may be shown; meetings open every day (Cal.com 9am-5pm, all 7 days).
 
 ## Product Principles
-- Kat leads: tell Kat about your business, get a script free, earn the ad.
+- Kat leads: tell Kat about your business, get 3 ideas and a script free, earn the ad.
 - Show the work right under the ask box.
 - One tap to Kat from anywhere (the floating Kat button).
 - Never present a demo or sample as a real client.

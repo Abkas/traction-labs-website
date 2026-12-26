@@ -58,7 +58,7 @@ MAIL = '<a href="mailto:tractionlabs123@gmail.com">tractionlabs123@gmail.com</a>
 def hero(eyebrow, h1, lede):
     return f'''<section class="doc-hero"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="lede">{lede}</p></div></section>'''
 
-END = '''<section class="end"><div class="wrap"><h2>Your ad starts with one message.</h2><p>Tell Kat what you sell. The script is free.</p><a class="btn lime" href="/">Get my free ad script</a></div></section>'''
+END = '''<section class="end"><div class="wrap"><h2>Your ad starts with one message.</h2><p>Tell Kat what you sell. You get 3 ad ideas, free.</p><a class="btn lime" href="/">Get 3 free ideas</a></div></section>'''
 
 def split(title, body):
     return f'<section class="split wrap"><h2>{title}</h2><div>{body}</div></section>'
@@ -114,7 +114,7 @@ case('yatra-visit', 'Client', 'Yatra Rental, Lalitpur', 'Flying home to Nepal, a
   ('What we made', 'A 28-second ad that speaks straight to them.')]) + \
 '''</ul></section>''' + \
 split('What we can\'t promise', '<p>No honest studio can promise you a number of sales. What we can promise: a script written for your business, a preview before you pay the rest, and one free remake if you don\'t love that first preview.</p><p class="more">Based in Kathmandu. Ads in Nepali or English. Questions? See the <a href="/contact">contact page</a>.</p>') + \
-END.replace('Your ad starts with one message.', 'What is stopping your customers?').replace('Tell Kat what you sell. The script is free.', 'Tell Kat. You get a free ad script back.')
+END.replace('Your ad starts with one message.', 'What is stopping your customers?').replace('Tell Kat what you sell. You get 3 ad ideas, free.', 'Tell Kat. You get 3 free ad ideas back.')
 
 contact = hero('Contact', 'Talk to a person.', 'Kat on the home page answers most questions and writes your free script. For anything else, we\'re one message away.') + \
 f'''<section class="wrap reach">
@@ -213,27 +213,27 @@ privacy = f'''<div class="wrap narrow">
 terms = f'''<div class="wrap narrow">
 <p class="eyebrow">Terms</p>
 <h1>Terms of service</h1>
-<p class="fine">Last updated {UPDATED}</p>
+<p class="fine">Last updated 26 December 2026</p>
 
 <h2>The agreement</h2>
 <p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
 
 <h2>What we do</h2>
-<p>We write and make short video ads, mostly vertical (9:16) for Reels, TikTok and Facebook, in Nepali or English. What's included in your ad (length, number of ads, language, music) is set out in your quote.</p>
+<p>We write and make short video ads, mostly vertical (9:16) for Reels, TikTok and Facebook, in Nepali or English. What's included in your ad (scenes, number of ads, language, music) is set out in your storyboard and quote.</p>
 
-<h2>The free script</h2>
-<p>The script Kat writes is free, and you don't have to buy anything. You may use them as you like. Kat is an AI and can get things wrong, so check facts, prices and claims in any script before you use it.</p>
+<h2>The free ideas and script</h2>
+<p>The ideas and the script Kat writes are free, and you don't have to buy anything. You may use them as you like. Kat is an AI and can get things wrong, so check facts, prices and claims before you use them.</p>
 
 <h2>Quotes and payment</h2>
 <ul>
-<li>Prices are in Nepali rupees. Packages start from Rs. 2,000 (Basic), Rs. 4,000 (Advanced) and Rs. 6,000 (Premium). Your quote gives the exact price, and it doesn\'t change once you agree to it.</li>
+<li>Prices are in Nepali rupees. Packages start from Rs. 2,000 (Basic), Rs. 4,000 (Advanced) and Rs. 6,000 (Premium). The price depends on the scenes in your ad. You see them in a storyboard together with the exact price, and that price doesn\'t change once you agree to it.</li>
 <li>We start work after you pay 50% of the price.</li>
 <li>The other 50% is due before we send the final file.</li>
 <li>A quote is valid for {TODO("14 days")}.</li>
 </ul>
 
 <h2>Preview and changes</h2>
-<p>You get a watermarked preview before the final file. Two rounds of small changes are included: things like wording, captions, music or timing. New scenes, a new idea, a new script or a different ad after we've started counts as new work, and we'll quote it first.</p>
+<p>You get a watermarked preview before the final file. Two rounds of small changes are included (three with Premium): things like wording, captions, music or timing. New scenes, a new idea, a new script or a different ad after we've started counts as new work, and we'll quote it first.</p>
 <p>If you don't love your first preview, we remake it from scratch once, at no extra cost.</p>
 
 <h2>Timing</h2>
@@ -306,7 +306,7 @@ _T = dict(en=dict(all='All guides', eye='Guides', by='By Traction Labs', mins='{
 _NE = [('<html lang="en"', '<html lang="ne"'), ('>How it works<', '>कसरी काम गर्छ<'), ('>Our ads<', '>हाम्रा विज्ञापन<'), ('>Prices<', '>मूल्य<'), ('>About<', '>हाम्रोबारे<'), ('>Guides<', '>गाइड<'),
        ('>Contact<', '>सम्पर्क<'), ('>Ads<', '>विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
        ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।'),
-       ('Your ad starts with one message.', 'तपाईंको विज्ञापन एउटा मेसेजबाट सुरु हुन्छ।'), ('Tell Kat what you sell. The script is free.', 'Kat लाई के बेच्नुहुन्छ भन्नुस्। स्क्रिप्ट सित्तैमा।'), ('>Get my free ad script<', '>सित्तैमा स्क्रिप्ट लिनुस्<')]
+       ('Your ad starts with one message.', 'तपाईंको विज्ञापन एउटा मेसेजबाट सुरु हुन्छ।'), ('Tell Kat what you sell. You get 3 ad ideas, free.', 'Kat लाई के बेच्नुहुन्छ भन्नुस्। ३ वटा विज्ञापन आइडिया सित्तैमा।'), ('>Get 3 free ideas<', '>सित्तैमा ३ आइडिया लिनुस्<')]
 _bn = lambda n: str(n).translate(str.maketrans('0123456789', '०१२३४५६७८९'))
 
 def guide_page(slug, l, title, desc, body, other):
@@ -352,19 +352,19 @@ _map = re.sub(r'  <url><loc>https://tractionlabs\.tech/guides.*?</url>\n', '', (
 (root/'sitemap.xml').write_text(_map.replace('</urlset>', ''.join(f'  <url><loc>https://tractionlabs.tech/{u}</loc><lastmod>{max(g["date"] for g in GUIDES)}</lastmod></url>\n' for u in _urls) + '</urlset>'))
 
 # ---- the global home (index.html) = the Nepal home (np.html) with these swaps; everything else stays the same ----
-# USD prices = Nepal rate card at about 1.3x (owner OK 2026-12-16): $29/$59/$89, $269/mo
+# USD prices: $29/$59/$89 (owner OK 2026-12-16), monthly 4 Advanced $199 (new plan 2026-12-26, was 4 x $59 = $236)
 GLOBAL = [
     ('<html lang="en">', '<html lang="en" data-region="global">'),
     ('<link rel="canonical" href="https://tractionlabs.tech/np">', '<link rel="canonical" href="https://tractionlabs.tech/">'),
     ('<meta property="og:url" content="https://tractionlabs.tech/np">', '<meta property="og:url" content="https://tractionlabs.tech/">'),
     ('Video ads for Nepali businesses', 'AI video ads for small businesses'),
     ('short video ads for Nepali businesses. Tell Kat', 'short video ads for small businesses anywhere. Tell Kat'),
-    ('Short video ads for Nepali businesses. Script included, from Rs. 2,000.', 'Short AI video ads for small businesses. Script included, from $29.'),
+    ('Short video ads for Nepali businesses. Pick', 'Short AI video ads for small businesses. Pick'),
     ('video ads for Nepali businesses, script included.', 'video ads for small businesses, script included.'),
     ('"areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["ne","en"],"priceRange":"Rs. 2,000+"', '"areaServed":"Worldwide","knowsLanguage":["en"],"priceRange":"$29+"'),
-    ('"price":"2000","priceCurrency":"NPR"', '"price":"99","priceCurrency":"USD"'),
-    ('"price":"4000","priceCurrency":"NPR"', '"price":"199","priceCurrency":"USD"'),
-    ('"price":"6000","priceCurrency":"NPR"', '"price":"299","priceCurrency":"USD"'),
+    ('"price":"2000","priceCurrency":"NPR"', '"price":"29","priceCurrency":"USD"'),
+    ('"price":"4000","priceCurrency":"NPR"', '"price":"59","priceCurrency":"USD"'),
+    ('"price":"6000","priceCurrency":"NPR"', '"price":"89","priceCurrency":"USD"'),
     ('<button type="button" id="lang" lang="ne">', '<button type="button" id="lang" lang="ne" hidden>'),   # English only
     ('<button type="button" class="mlang"></button>', '<button type="button" class="mlang" hidden></button>'),
     ('href="/" class="region" data-region="global" data-t="rGo">Global site', 'href="/np" class="region" data-region="np" data-t="rNp">Nepal site'),
@@ -373,14 +373,17 @@ GLOBAL = [
     ('Short video ads for Nepali businesses. We write', 'Short video ads for small businesses, anywhere. We write'),
     ('Nepali or English · Two rounds', 'Ads in English · Two rounds'),
     ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'Short AI video ads for small businesses. Made in Kathmandu, Nepal.'),
-    ('Momo shop in Patan', 'Coffee shop in Melbourne'),
-    ('steam rising from a plate of momos.', 'steam rising from a fresh flat white.'),
+    ('Momo shop in Patan', 'Tea shop in Melbourne'),
+    ('The tough guy wants it mild. Grandma wants it extra spicy.', 'He tastes his tea like a fine wine. The customer just wants a cup.'),
+    ('5 PM. The whole office smells momo and nobody can work.', '3 PM. The whole office smells fresh tea and nobody can work.'),
+    ('The owner shows one plate, the price', 'The owner shows one cup, the price'),
+    ('media/steps/momo-', 'media/steps/tea-'),
     ('a folded kurta off the shelf.', 'a folded linen shirt off the shelf.'),
     ('"Made in Kathmandu. Fits like it was made for you."', '"Made here. Fits like it was made for you."'),
     ('Nepali or English captions', 'English captions'),
-    ('Voiceover in Nepali or English', 'Voiceover in English'),
-    ('Rs. 24,000', '$356'), ('Rs. 18,000/mo', '$269/mo'), ('Save Rs. 6,000', 'Save $87'),
-    ('+ Rs. 1,000', '+ $15'), ('worth Rs. 500', 'worth $10'), ('worth Rs. 1,000', 'worth $15'), ('worth Rs. 2,500', 'worth $35'),
+    ('Voice in Nepali or English', 'Voice in English'),
+    ('Rs. 16,000', '$236'), ('Rs. 14,000/mo', '$199/mo'), ('Save Rs. 2,000', 'Save $37'),
+    ('+ Rs. 1,000', '+ $15'),
     ('Rs. 2,000', '$29'), ('Rs. 4,000', '$59'), ('Rs. 6,000', '$89'),
     ('video ads for Nepali businesses, from', 'AI video ads for small businesses, from'),
 ]

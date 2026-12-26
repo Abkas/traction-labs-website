@@ -4,48 +4,48 @@
 // Brain: a local keyword router (EN, नेपाली, romanized). Scripts come from /api/script (Claude) when the worker has a key, else the formulas below.
 (() => {
 const T = {
-  hi:["Hi! Ask me about our ads, prices, or tell me what you sell and I'll write you a free ad script.","नमस्ते! विज्ञापन वा मूल्यबारे सोध्नुहोस्, वा के बेच्नुहुन्छ भन्नुहोस्, म निःशुल्क विज्ञापन स्क्रिप्ट लेखिदिन्छु।"],
+  hi:["Hi! Ask me about our ads or prices, or tell me what you sell and I'll give you 3 free ad ideas.","नमस्ते! विज्ञापन वा मूल्यबारे सोध्नुहोस्, वा के बेच्नुहुन्छ भन्नुहोस्, म ३ वटा विज्ञापन आइडिया निःशुल्क दिन्छु।"],
   work:["Here are our ads. Tap one to watch it with sound.","यी हाम्रा विज्ञापन। आवाजसहित हेर्न एउटा थिच्नुहोस्।"],
   story:["Our story ads: a small real moment, that looks like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
   product:["Product ads show the thing itself, up close and good enough to want. Here's one.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। यो रह्यो एउटा।"],
   motion:["Motion graphics, built in code. These are running live, right here.","कोडमा बनेका मोसन ग्राफिक्स। यी यहीँ लाइभ चलिरहेका छन्।"],
-  price:["Three packages, from Rs. 2,000. You get the exact price before we start, and it doesn't change after.","तीन प्याकेज, रु. २,००० देखि। सुरु गर्नुअघि ठ्याक्कै मूल्य भन्छौं, त्यसपछि बदलिँदैन।"],
+  price:["Three packages, from Rs. 2,000. You pick an idea and see the storyboard, then you get one exact price. It doesn't change after you say yes.","तीन प्याकेज, रु. २,००० देखि। पहिले आइडिया रोज्नुहुन्छ, स्टोरीबोर्ड हेर्नुहुन्छ, अनि ठ्याक्कै मूल्य पाउनुहुन्छ। हुन्छ भनेपछि त्यो बदलिँदैन।"],
   time:["Your first preview comes within 48 hours of the 50% advance. Need it sooner? Rush gets you a preview in 24 hours for Rs. 1,000 more (Basic and Advanced). Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। छिटो चाहिए रु. १,००० थपेर २४ घण्टामै प्रिभ्यू (बेसिक र एडभान्स्ड)। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, तपाईंले हुन्छ भन्नुअघि नै जानकारी दिन्छौं।"],
   ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।"],
   film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।"],
-  change:["You see a preview before the final file. Two rounds of small changes are included.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ।"],
+  change:["You see a preview before the final file. Two rounds of small changes are included, three with Premium.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ, प्रिमियममा तीन पटक।"],
   lang:["Either one. We do the voice and the captions in Nepali or in English.","दुवै हुन्छ। आवाज र क्याप्सन नेपाली वा अंग्रेजीमा बनाउन सक्छौं।"],
   about:["We're Traction Labs, a small studio in Kathmandu. We write and make short video ads for Nepali businesses, from the script to the final cut.","हामी Traction Labs, काठमाडौंको सानो स्टुडियो। नेपाली व्यवसायका लागि स्क्रिप्टदेखि अन्तिम भिडियोसम्म छोटा विज्ञापन लेख्छौं र बनाउँछौं।"],
   contact:["Talk to the team any time:","टिमसँग जुनसुकै बेला कुरा गर्नुहोस्:"],
-  free:["Yes, the script is free and yours to keep. If you want us to make it, the team sends you a plan and the exact price on WhatsApp.","हो, स्क्रिप्ट निःशुल्क, तपाईंकै हो। हामीले बनाइदिऊँ भन्नुभयो भने टिमले ह्वाट्सएपमा योजना र ठ्याक्कै मूल्य पठाउँछ।"],
-  lost:["I'm not sure about that one yet. I can show our ads, tell you prices, or write a free script. Or ask the team on WhatsApp.","यो कुरा मलाई थाहा भएन। म विज्ञापन देखाउन, मूल्य बताउन, वा निःशुल्क स्क्रिप्ट लेख्न सक्छु। वा टिमलाई ह्वाट्सएपमा सोध्नुहोस्।"],
-  sell:["Let's write your ad. What do you sell, and where?","तपाईंको विज्ञापन लेखौं। के बेच्नुहुन्छ, कहाँ?"],
-  like:a => [`Good pick: "${a.title[0]}". Tell me about your business and I'll write you one like it. What do you sell, and where?`,`राम्रो रोजाइ: "${a.title[1]}"। तपाईंको व्यवसायबारे भन्नुहोस्, म यस्तै एउटा लेखिदिन्छु। के बेच्नुहुन्छ, कहाँ?`],
-  monthly:["Yes: 4 Premium videos every month for Rs. 18,000 instead of Rs. 24,000, a fresh ad every week. Leave your business name and WhatsApp and the team sets it up.","छ: हरेक महिना ४ प्रिमियम भिडियो, रु. २४,००० को सट्टा रु. १८,०००, हरेक हप्ता नयाँ विज्ञापन। व्यवसायको नाम र ह्वाट्सएप छोड्नुहोस्, टिमले मिलाइदिन्छ।"],
+  free:["Yes. The ideas and the script are free and yours to keep. If you want us to make the ad, the team sends you the storyboard and the exact price on WhatsApp.","हो, आइडिया र स्क्रिप्ट निःशुल्क, तपाईंकै हुन्। हामीले बनाइदिऊँ भन्नुभयो भने टिमले ह्वाट्सएपमा स्टोरीबोर्ड र ठ्याक्कै मूल्य पठाउँछ।"],
+  lost:["I'm not sure about that one yet. I can show our ads, tell you prices, or give you 3 free ad ideas. Or ask the team on WhatsApp.","यो कुरा मलाई थाहा भएन। म विज्ञापन देखाउन, मूल्य बताउन, वा ३ वटा आइडिया निःशुल्क दिन सक्छु। वा टिमलाई ह्वाट्सएपमा सोध्नुहोस्।"],
+  sell:["Let's find your ad. What do you sell, and where?","तपाईंको विज्ञापन सोचौं। के बेच्नुहुन्छ, कहाँ?"],
+  like:a => [`Good pick: "${a.title[0]}". Tell me about your business and I'll give you ideas like it. What do you sell, and where?`,`राम्रो रोजाइ: "${a.title[1]}"। तपाईंको व्यवसायबारे भन्नुहोस्, म यस्तै आइडिया दिन्छु। के बेच्नुहुन्छ, कहाँ?`],
+  monthly:["Yes: 4 Advanced ads every month for Rs. 14,000 instead of Rs. 16,000. A new ad every week, new ideas every month, and you can stop any time. Leave your business name and WhatsApp and the team sets it up.","छ: हरेक महिना ४ एडभान्स्ड विज्ञापन, रु. १६,००० को सट्टा रु. १४,०००। हरेक हप्ता नयाँ विज्ञापन, हरेक महिना नयाँ आइडिया, जहिले पनि रोक्न मिल्छ। व्यवसायको नाम र ह्वाट्सएप छोड्नुहोस्, टिमले मिलाइदिन्छ।"],
   who:["Nice. Who buys from you most?","राम्रो। तपाईंकहाँ सबैभन्दा धेरै को किन्न आउँछन्?"],
   edge:["Why should they pick you and not the shop next door?","छेउको पसल छाडेर तपाईंकहाँ किन आउने?"],
   act:["Last one: after the ad, what should people do?","अन्तिम प्रश्न: विज्ञापन हेरेपछि मान्छेले के गरून्?"],
-  back:["Back to your script:","फेरि तपाईंको स्क्रिप्टमा:"],
-  busy:["Writing your script…","तपाईंको स्क्रिप्ट लेख्दैछु…"],
-  done:["Here's your script and storyboard. It's yours, free.","यो रह्यो तपाईंको स्क्रिप्ट र स्टोरीबोर्ड। निःशुल्क, तपाईंकै हो।"],
-  ask:["Want it made into a real video? Leave your WhatsApp number (and business name, if you like). The team looks at your business and sends you a plan and the exact price.","यसलाई साँच्चैको भिडियोमा हेर्न चाहनुहुन्छ? ह्वाट्सएप नम्बर छोड्नुहोस् (चाहे व्यवसायको नाम पनि)। टिमले तपाईंको व्यवसाय हेरेर डेमो र मूल्य पठाउँछ।"],
+  back:["Back to your ad:","फेरि तपाईंको विज्ञापनमा:"],
+  ideas:["Here are 3 ideas for you. Tap the one you like and I'll write the script.","यी ३ आइडिया तपाईंका लागि। मन परेको थिच्नुहोस्, म स्क्रिप्ट लेखिदिन्छु।"],
+  done:["Here's your script. It's yours, free.","यो रह्यो तपाईंको स्क्रिप्ट। निःशुल्क, तपाईंकै हो।"],
+  ask:["Want it as a real ad? Leave your WhatsApp number (and business name, if you like). The team sends you the storyboard, every scene as a picture, with the exact price.","यसलाई साँच्चैको विज्ञापन बनाऔं? ह्वाट्सएप नम्बर छोड्नुहोस् (चाहे व्यवसायको नाम पनि)। टिमले स्टोरीबोर्ड पठाउँछ: हरेक दृश्यको तस्बिर र ठ्याक्कै मूल्य।"],
   thanks:["Got it! The team will message you within a day.","पाएँ! टिमले एक दिनभित्र सम्पर्क गर्छ।"],
   oops:["I couldn't send that. Check your connection, or message us on WhatsApp.","पठाउन सकिनँ। इन्टरनेट जाँच्नुहोस्, वा ह्वाट्सएपमा म्यासेज गर्नुहोस्।"],
   badPhone:["Type a WhatsApp number (like 98XXXXXXXX) or an email.","ह्वाट्सएप नम्बर (जस्तै ९८XXXXXXXX) वा इमेल लेख्नुहोस्।"],
-  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send me a price","मलाई मूल्य पठाउनुहोस्"], prebook:["Set up monthly","मासिक सुरु गर्नुहोस्"],
+  name:["Business name (optional)","व्यवसायको नाम (ऐच्छिक)"], phone:["WhatsApp number or email","ह्वाट्सएप नम्बर वा इमेल"], send:["Send my storyboard","स्टोरीबोर्ड पठाउनुहोस्"], prebook:["Set up monthly","मासिक सुरु गर्नुहोस्"],
   wa:["WhatsApp us","ह्वाट्सएप गर्नुहोस्"],  copied:["Copied","कपी भयो"],
-  frames:["Storyboard","स्टोरीबोर्ड"], idea:["Idea","आइडिया"],
+  idea:["Idea","आइडिया"],
   // what the input box suggests, one after another
   ph:[["What do you sell? e.g. momo shop in Patan","के बेच्नुहुन्छ? जस्तै: पाटनमा मःम पसल"],["I run a café in Jhamsikhel","म झम्सिखेलमा क्याफे चलाउँछु"],["I have a clothing shop in Durbarmarg","मेरो दरबारमार्गमा कपडा पसल छ"],["Or ask: how much is one ad?","वा सोध्नुहोस्: एउटा विज्ञापनको कति पर्छ?"]],
   sellPh:["e.g. Momo shop in Patan","जस्तै: पाटनमा मःम पसल"], wherePh:["e.g. Himalaya Momo, Patan","जस्तै: हिमालय मःम, पाटन"],
-  where:["Nice. What's it called, and where is it?","राम्रो। नाम के हो, अनि कहाँ छ?"], bizH:["What's your business?","तपाईंको व्यवसाय के हो?"], orAsk:["Or ask Kat","वा क्याटलाई सोध्नुहोस्"], endPh:["e.g. Bakery in Bhaktapur","जस्तै: भक्तपुरमा बेकरी"], answerPh:["Or type your own answer…","वा आफ्नै उत्तर लेख्नुहोस्…"],
+  where:["Nice. What's it called, and where is it?","राम्रो। नाम के हो, अनि कहाँ छ?"], bizH:["What's your business?","तपाईंको व्यवसाय के हो?"], orAsk:["Or ask Kat","वा क्याटलाई सोध्नुहोस्"], endPh:["e.g. Bakery in Bhaktapur","जस्तै: भक्तपुरमा बेकरी"], pickPh:["A, B or C?","A, B कि C?"], answerPh:["Or type your own answer…","वा आफ्नै उत्तर लेख्नुहोस्…"],
 };
-// business types: the first thing a visitor can tap, since the free script is the point of the page
+// business types: the first thing a visitor can tap, since the free ideas are the point of the page
 const BIZ = [["Restaurant","रेस्टुरेन्ट"],["Clothing shop","कपडा पसल"],["Car rental","गाडी भाडा"],["Gym or salon","जिम वा सैलुन"],["Hotel","होटल"],["Product brand","प्रडक्ट ब्रान्ड"]];
 // the global site (index.html): dollar prices and no Kathmandu examples; keep in step with pages.py GLOBAL and worker.js WORLD
 let gx = t => t;
 if (document.documentElement.dataset.region === 'global') {
-  const W = [['Rs. 18,000/mo','$269/mo'],['Rs. 18,000','$269'],['Rs. 24,000','$356'],['Rs. 1,000','$15'],['Rs. 2,000','$29'],['Rs. 4,000','$59'],['Rs. 6,000','$89'],
+  const W = [['Rs. 14,000/mo','$199/mo'],['Rs. 14,000','$199'],['Rs. 16,000','$236'],['Rs. 1,000','$15'],['Rs. 2,000','$29'],['Rs. 4,000','$59'],['Rs. 6,000','$89'],
     ['a small studio in Kathmandu','a small AI ad studio'],['for Nepali businesses','for small businesses'],['in Nepali or in English','in English'],
     ['momo shop in Patan','coffee shop in Austin'],['Momo shop in Patan','Coffee shop in Austin'],['Himalaya Momo, Patan','Corner Bean, Austin'],
     ['café in Jhamsikhel','bakery in Brooklyn'],['clothing shop in Durbarmarg','clothing store in Manchester'],['Bakery in Bhaktapur','Barbershop in Toronto']];
@@ -59,9 +59,10 @@ const MORE = {work:['story','product','motion','script'], story:['product','moti
   lang:['work','price','script'], about:['work','price','contact'], contact:['work','price','script'], free:['script','price'], lost:['work','price','script','contact'],
   hi:['work','story','price','script'], sent:['work','story','contact']};
 const LABEL = {work:['Show me your ads','तपाईंका विज्ञापन देखाउनुहोस्'], story:['Show the film-style ads','फिल्मजस्ता विज्ञापन देखाउनुहोस्'], product:['Show a product ad','प्रडक्ट विज्ञापन देखाउनुहोस्'], motion:['Show motion graphics','मोसन ग्राफिक्स देखाउनुहोस्'],
-  price:['What does one ad cost?','एउटा विज्ञापनको कति पर्छ?'], script:['Write a free ad for my business','मेरो व्यवसायको निःशुल्क विज्ञापन लेखिदिनुहोस्'], monthly:['Do you have monthly plans?','मासिक प्लान छ?'], time:['How fast is it ready?','कति दिनमा तयार हुन्छ?'],
-  contact:['Talk to a person','मान्छेसँग कुरा गर्छु'], film:['Do I need to be filmed?','मलाई खिच्नुपर्छ?'], ai:['Is it made with AI?','एआईले बनाउनुहुन्छ?'], another:['Write another idea','अर्को आइडिया लेख्नुहोस्'], copy:['Copy script','स्क्रिप्ट कपी']};
+  price:['What does one ad cost?','एउटा विज्ञापनको कति पर्छ?'], script:['Give me 3 free ad ideas','मलाई ३ निःशुल्क आइडिया दिनुहोस्'], monthly:['Do you have monthly plans?','मासिक प्लान छ?'], time:['How fast is it ready?','कति दिनमा तयार हुन्छ?'],
+  contact:['Talk to a person','मान्छेसँग कुरा गर्छु'], film:['Do I need to be filmed?','मलाई खिच्नुपर्छ?'], ai:['Is it made with AI?','एआईले बनाउनुहुन्छ?'], another:['Show me 3 other ideas','अरू ३ आइडिया देखाउनुहोस्'], copy:['Copy script','स्क्रिप्ट कपी']};
 const CHIP_ICON = {script:'pen', work:'play', story:'play', product:'play', motion:'play', price:'tag', monthly:'tag', time:'clock', contact:'chat', film:'chat', ai:'chat'};
+const KIND = {story:['Funny story','रमाइलो कथा'], presenter:['Presenter','प्रस्तुतकर्ता']};   // the two sorts of ad, both at the Advanced price
 const WHO = [['young','Students and young people','विद्यार्थी र युवा'],['family','Families','परिवार'],['office','Office workers','अफिस जाने मान्छे'],['tourist','Tourists and visitors','पर्यटक र पाहुना'],['all','Everyone nearby','वरपरका सबै']];
 const EDGE = [['cheap','Cheaper','सस्तो'],['fast','Faster','छिटो'],['good','Better quality','राम्रो गुणस्तर'],['near','Closest','सबैभन्दा नजिक'],['only','Only one like it','यस्तो अरू छैन']];
 const ACT = [['visit','Visit us','पसलमा आउन'],['msg','Message us','म्यासेज गर्न'],['call','Call us','फोन गर्न'],['order','Order online','अनलाइन अर्डर गर्न']];
@@ -70,6 +71,7 @@ const EDGE_LINE = {cheap:['Same thing, less money.','उस्तै कुर�
 const ACT_LINE = {visit:['Come see us today.','आजै आउनुहोस्।'],msg:['Message us now.','अहिल्यै म्यासेज गर्नुहोस्।'],call:['Call us now.','अहिल्यै फोन गर्नुहोस्।'],order:['Order online today.','आजै अनलाइन अर्डर गर्नुहोस्।']};
 
 // ---- the guided script builder: comic engines from our Tanmay Bhat PLAYBOOK, one locked action per shot ----
+const cap = s => s[0].toUpperCase() + s.slice(1);
 const ENGINES = [
  {name:['Small pain, made huge','सानो दुःख, ठूलो बनाएर'], title:x=>[`When ${x} goes wrong`,`${x} बिग्रिँदा`], beats:(x,p,e)=>[
   [`Close-up: ${p[0]} gets a bad ${x} somewhere else. A one-second silent stare.`,`क्लोजअप: ${p[1]}ले अर्कै ठाउँबाट नराम्रो ${x} पाउँछ। एक सेकेन्ड चुपचाप हेराइ।`,'(silence)','(चुपचाप)'],
@@ -101,15 +103,21 @@ const ENGINES = [
   [`Someone puts your ${x} in front of him. Everyone freezes.`,`कसैले उसको अगाडि तपाईंको ${x} राख्छ। सबै रोकिन्छन्।`,'(music cuts out)','(संगीत रोकिन्छ)'],
   [`The smallest smile. Then a big one. The friends gasp.`,`सानो मुस्कान। अनि ठूलो हाँसो। साथीहरू छक्क।`,'"Is he... smiling?"','"यो... हाँसेको हो?"'],
   [`Close-up on your ${x}, and the reason why.`,`तपाईंको ${x}को क्लोजअप, र कारण।`,`"${e[0]}"`,`"${e[1]}"`]]},
+ {name:KIND.presenter, title:x=>[`Come, I'll show you`,`आउनुस्, देखाउँछु`], beats:(x,p,e)=>[
+  [`A friendly presenter walks in and looks straight at the camera.`,`एक जना हँसिला प्रस्तुतकर्ता भित्र आउँछन्, सिधै क्यामेरामा हेर्छन्।`,`"${cap(x)}? Come, I'll show you."`,`"${x}? आउनुस्, म देखाउँछु।"`],
+  [`Your ${x} up close, the best part first.`,`तपाईंको ${x} नजिकबाट, सबैभन्दा राम्रो कुरा पहिले।`,`"${e[0]}"`,`"${e[1]}"`],
+  [`${cap(p[0])} asks the question everybody asks.`,`${p[1]}ले सबैले सोध्ने प्रश्न सोध्छ।`,'"Is it really like this every day?"','"साँच्चै सधैं यस्तै हो?"'],
+  [`The presenter smiles and shows it once more.`,`प्रस्तुतकर्ता मुस्कुराउँदै फेरि देखाउँछन्।`,'"Every day. Come and see."','"सधैं। आफैं आएर हेर्नुस्।"'],
+  [`Your place from outside, with the name and the address as text.`,`बाहिरबाट तपाईंको ठाउँ, नाम र ठेगाना टेक्स्टमा।`,'(music swells)','(संगीत ठूलो हुँदै जान्छ)']]},
 ];
-const cap = s => s[0].toUpperCase() + s.slice(1);
+const PRESENTER = ENGINES.length - 1;
 const pick = (list, v) => list.find(c => c[0] === v);
 const pair = (map, v) => map[v] || [v, v];   // typed answers are used as written
 const clock = s => `0:${String(s).padStart(2,'0')}`;
 // "Momo shop in Patan" -> "momo shop": the thing, without the place
 const thing = s => { s = s.replace(/\s+(in|at|near|from)\s+.*$/i,'').replace(/^(a|an|the|my|our|i sell|we sell)\s+/i,'').trim() || s; return /^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1); };
 function build(st, n, lang) {
-  const g = ENGINES[n % ENGINES.length], x = thing(st.sell), p = PERSON[st.who] || ['a customer','एक जना ग्राहक'], w = (pick(WHO, st.who) || [0, st.who, st.who]).slice(1);
+  const g = ENGINES[n], x = thing(st.sell), p = PERSON[st.who] || ['a customer','एक जना ग्राहक'], w = (pick(WHO, st.who) || [0, st.who, st.who]).slice(1);
   const e = pair(EDGE_LINE, st.edge), a = pair(ACT_LINE, st.act), lens = [2,6,6,6,6], beats = []; let t = 0;
   g.beats(x, p, e, w.map(s => s.toLowerCase())).forEach((b, i) => { beats.push({t:clock(t), shot:b[lang], line:b[2+lang]}); t += lens[i]; });
   beats.push({t:clock(t), shot:lang ? `अन्तिम कार्ड: तपाईंको लोगो, अफर र "${a[1]}"` : `End card: your logo, your offer and "${a[0]}"`, line:`"${a[lang]}"`});
@@ -186,10 +194,10 @@ const CARDS = {
   work:() => grid(ADS.map(adCard)), story:() => grid(ADS.filter(a => a.kind === 'story').map(adCard)), product:() => grid(ADS.filter(a => a.kind === 'product').map(adCard), 'one'),
   motion:() => { const g = el('div','motions'); MOTION.forEach(m => g.append(motionCard(m))); return g; },
   price:() => { const ul = el('ul','prices');
-    [[['Basic','बेसिक'],['from Rs. 2,000','रु. २,००० देखि'],['Up to 6 scenes and 30 seconds, captions, music and sound.','६ दृश्य र ३० सेकेन्डसम्म, क्याप्सन, संगीत र साउन्ड।']],
-     [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['Up to 10 scenes and 45 seconds, plus voiceover, animated captions and your logo at the end.','१० दृश्य र ४५ सेकेन्डसम्म, साथमा आवाज, एनिमेटेड क्याप्सन र अन्त्यमा तपाईंको लोगो।'],1],
-     [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['Up to 16 scenes and 1 min 15 s, full script, the same character throughout and your real product.','१६ दृश्य र १ मिनेट १५ सेकेन्डसम्म, पूरा स्क्रिप्ट, सधैं उही पात्र र तपाईंकै असली प्रडक्ट।']],
-     [['Monthly','मासिक'],['Rs. 18,000/mo','रु. १८,०००/महिना'],['4 Premium videos every month, a fresh ad every week.','हरेक महिना ४ प्रिमियम भिडियो, हरेक हप्ता नयाँ विज्ञापन।']]]
+    [[['Basic','बेसिक'],['from Rs. 2,000','रु. २,००० देखि'],['A simple ad for one offer: pictures, text and music. About 6 scenes.','एउटा अफरका लागि साधारण विज्ञापन: तस्बिर, टेक्स्ट र संगीत। करिब ६ दृश्य।']],
+     [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['A full ad, a funny story or a presenter, with voice, people, captions and your logo. About 12 scenes.','पूरा विज्ञापन, रमाइलो कथा वा प्रस्तुतकर्ता: आवाज, पात्र, क्याप्सन र तपाईंको लोगो। करिब १२ दृश्य।'],1],
+     [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['A bigger story with more places and people, plus a 15-second short version. 18 scenes or more.','बढी ठाउँ र पात्र भएको ठूलो कथा, साथमा १५ सेकेन्डको छोटो भिडियो। १८ वा बढी दृश्य।']],
+     [['Monthly','मासिक'],['Rs. 14,000/mo','रु. १४,०००/महिना'],['4 Advanced ads every month, a new one every week. Stop any time.','हरेक महिना ४ एडभान्स्ड विज्ञापन, हरेक हप्ता एउटा नयाँ। जहिले पनि रोक्न मिल्छ।']]]
      .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', gx(a[L])), el('p','', p[L])); ul.append(li); });
     return ul; },
   contact:() => { const ul = el('ul','contacts');
@@ -204,14 +212,18 @@ const CARDS = {
 function grid(items, cls = '') { const g = el('div','ads ' + cls); g.append(...items); return g; }
 
 function scriptCard(sc) {
-  const card = el('div','script'), fr = el('ol','frames'), ol = el('ol','beats'), n = sc.beats.length, picks = [0, Math.floor(n/2), Math.max(0, n-2)];
+  const card = el('div','script'), ol = el('ol','beats');
   card.append(el('span','eng', `${tx('idea')}: ${sc.engine}`), el('b','', sc.title));
   sc.beats.forEach(b => { const li = el('li'); li.append(el('span','t', b.t), el('p','', b.shot), el('q','', b.line.replace(/^"|"$/g,''))); ol.append(li); });
-  picks.forEach((i, k) => { const li = el('li'); li.append(el('span','n', k+1), el('span','t', sc.beats[i].t), el('p','', sc.beats[i].shot)); fr.append(li); });
-  card.append(ol, el('small','fh', tx('frames')), fr); return card;
+  card.append(ol); return card;
 }
+// three ideas, A B C: tap one and Kat writes its script; tapping another one later writes that one
+function ideaList(m) { const box = el('div','idea-list');
+  m.list.forEach((x, i) => { const b = el('button'); b.type = 'button'; b.ariaPressed = String(m.pick === i);
+    b.append(el('i','','ABC'[i]), el('small','', KIND[x.kind]?.[L]), el('b','', x.title), el('p','', x.idea)); b.onclick = () => choose(m, i, box); box.append(b); });
+  return box; }
 function draw(m) { const li = el('li', m.k === 'ai' ? 'bot ai' : m.k);
-  if (m.k === 'script') li.append(scriptCard(m.sc)); else if (m.k === 'card') li.append(CARDS[m.card]()); else if (m.k === 'ai') li.append(fmt(el('div','msg'), m.text)); else li.textContent = m.text;
+  if (m.k === 'script') li.append(scriptCard(m.sc)); else if (m.k === 'ideas') li.append(ideaList(m)); else if (m.k === 'card') li.append(CARDS[m.card]()); else if (m.k === 'ai') li.append(fmt(el('div','msg'), m.text)); else li.textContent = m.text;
   log.append(li); }
 function add(m) { S.log.push(m); save(); draw(m); chatting(); scroll(); }
 // Kat "types" for a moment with his clapper talking, then the line appears
@@ -235,10 +247,11 @@ const ask = key => [LABEL[key][L], () => { me(LABEL[key][L]); answer(key); }, ke
 const menu = (keys = MENU.map(m => m[0])) => { input.placeholder = T.ph[0][L];
   chips(S.log.length ? keys.map(ask) : [...bizChips(), ['', null, 'br'], [tx('orAsk'), null, 'inl'], ...['work','price','film'].map(k => { const a = ask(k); a[2] = 'link'; a[3] = null; return a; })]); };
 function step() {   // show the chips the current step needs
-  input.placeholder = S.step === 'lead' ? tx('phone') : S.step === 'sell' ? tx(S.biz ? 'wherePh' : 'sellPh') : FLOW.includes(S.step) ? tx('answerPh') : T.ph[0][L];
+  input.placeholder = S.step === 'lead' ? tx('phone') : S.step === 'sell' ? tx(S.biz ? 'wherePh' : 'sellPh') : FLOW.includes(S.step) ? tx('answerPh') : S.step === 'pick' ? tx('pickPh') : T.ph[0][L];
   const opt = list => chips(list.map(c => [c[1+L], () => reply(c[0], c[1+L])]));
   if (S.step === 'sell') chips(S.biz ? [] : bizChips().slice(1));
   else if (S.step === 'who') opt(WHO); else if (S.step === 'edge') opt(EDGE); else if (S.step === 'act') opt(ACT);
+  else if (S.step === 'pick') chips([[LABEL.another[L], () => ideas(true)]]);
   else if (S.step === 'lead') { chips([]); if (!$('#log .lead')) leadForm(); }
   else if (S.step === 'done') doneChips();
   else menu(MORE[S.last] || undefined);
@@ -262,25 +275,36 @@ async function answer(key, text) {
 // typed or tapped answer while writing a script
 async function reply(v, shown = v) { me(shown); const k = S.step; S[k] = k === 'sell' && S.biz ? `${S.biz}: ${v}` : v; save();
   const next = FLOW[FLOW.indexOf(k) + 1];
-  if (next) { S.step = next; save(); await say(tx(next)); step(); } else write(); }
+  if (next) { S.step = next; save(); await say(tx(next)); step(); } else ideas(); }
 
 async function startScript(sell, like, biz) {
-  const keep = {name:S.name, phone:S.phone, email:S.email}; Object.assign(S, {sell:null, who:null, edge:null, act:null, sc:null, like, biz, kind: like ? 'like' : 'script'}, keep);
+  const keep = {name:S.name, phone:S.phone, email:S.email}; Object.assign(S, {sell:null, who:null, edge:null, act:null, sc:null, idea:null, like, biz, kind: like ? 'like' : 'script'}, keep);
   S.step = 'sell'; save();
   if (sell) { S.sell = sell; S.step = 'who'; save(); await say(tx('who')); }
   else await say(like ? T.like(ADS.find(a => a.id === like))[L] : tx(biz ? 'where' : 'sell'));
   step(); if (!phone.matches) input.focus();
 }
 
-async function write(again) { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000);
+const post = (path, more) => fetch(path, {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np', n:S.n, like:S.like, ...more})}).then(r => r.ok ? r.json() : null).catch(() => null);
+const thinks = () => { S.step = 'busy'; save(); chips([]); KAT.mood('think'); KAT.scene('think', 8000); return thinker(); };
+const pause = got => new Promise(r => setTimeout(r, got || calm ? 0 : 900));   // the formulas are instant; a short think reads better
+
+// 1. three ideas to pick from: two funny stories and a presenter
+async function ideas(again) { const stop = thinks();
+  S.n = again ? (S.n ?? 0) + 2 : Math.floor(Math.random() * PRESENTER);
+  let list = (await post('/api/ideas'))?.ideas; if (list?.length !== 3) list = null; await pause(list); stop();
+  list ??= [S.n % PRESENTER, (S.n + 1) % PRESENTER, PRESENTER].map(e => { const sc = build(S, e, L); return {title:sc.title, kind:e === PRESENTER ? 'presenter' : 'story', idea:`${sc.beats[0].shot} ${sc.beats[1].shot}`, e}; });
+  await say(tx('ideas'), 0); add({k:'ideas', list}); S.step = 'pick'; save(); KAT.mood('yay'); step(); }
+function choose(m, i, box) { if (S.step === 'busy') return; m.pick = i; [...box.children].forEach((b, k) => b.ariaPressed = String(k === i));
+  $('#log .lead')?.closest('li').remove(); S.idea = m.list[i]; me(`${'ABC'[i]}: ${S.idea.title}`); write(); }
+
+// 2. the script for the idea they picked
+async function write() { const again = !!S.sc;
+  const stop = thinks();
   // skeleton handoff: the empty script card waits in place, then the real one fades in exactly there
   const ghost = el('li','bot bonewait'), bones = el('div','script bones'); bones.ariaHidden = 'true'; for (let k = 0; k < 11; k++) bones.append(el('i')); ghost.append(bones); log.append(ghost);
-  const stop = thinker();
-  S.n = again ? (S.n ?? 0) + 1 : Math.floor(Math.random() * ENGINES.length);
-  let sc = null; try { const r = await fetch('/api/script', {method:'POST', signal:AbortSignal.timeout(25000), headers:{'content-type':'application/json'}, body:JSON.stringify({sell:S.sell, who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np', n:S.n, like:S.like})});
-    const j = r.ok ? await r.json() : null; if (j?.beats?.length) sc = j; } catch {}
-  await new Promise(r => setTimeout(r, sc || calm ? 0 : 900));   // the formulas are instant; a short think reads better
-  stop(); ghost.remove(); sc ??= build(S, S.n, L); S.sc = sc; add({k:'script', sc});
+  let sc = await post('/api/script', {idea:S.idea}); if (!sc?.beats?.length) sc = null; await pause(sc);
+  stop(); ghost.remove(); sc ??= build(S, S.idea.e ?? (S.idea.kind === 'presenter' ? PRESENTER : S.n % PRESENTER), L); S.sc = sc; add({k:'script', sc});
   if (!calm) { const li = log.lastChild; li.classList.add('handoff'); li.firstChild.append(bones); setTimeout(() => bones.remove(), 450); } KAT.mood('yay');
   if (!S.phone && !S.email) { await say(tx(again ? 'ask' : 'done'), 400); if (!again) await say(tx('ask')); S.step = 'lead'; } else S.step = 'done';
   save(); step(); }
@@ -309,7 +333,7 @@ function contactIn(v) { v = v.replace(/[०-९]/g, d => DEV.indexOf(d));
     if (/^9779[678]\d{8}$/.test(d) || (raw[0] === '+' && !d.startsWith('977') && d.length >= 10 && d.length <= 15 && !/^(\d)\1+$/.test(d))) return {phone:d}; }
   return null; }
 const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}] : m.k === 'bot' || m.k === 'ai' ? [{role:'assistant', text:m.text}]
-  : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
+  : m.k === 'ideas' ? [{role:'assistant', text:m.list.map((x, i) => `${'ABC'[i]}. ${x.title} (${KIND[x.kind]?.[0]}): ${x.idea}`).join('\n')}] : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
 const sellOf = () => S.sell || S.log.find(m => m.k === 'me')?.text || '';
 const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np',
   kind:S.kind === 'monthly' ? 'monthly' : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
@@ -346,13 +370,14 @@ async function talk(v) {
 }
 
 function doneChips() { const list = [];
-  if (S.sc) { list.push([LABEL.another[L], () => write(true)]); const c = [LABEL.copy[L], e => navigator.clipboard?.writeText(text(S.sc)).then(() => e.target.textContent = tx('copied'))]; list.push(c); }
+  if (S.sc) { list.push([LABEL.another[L], () => ideas(true)]); const c = [LABEL.copy[L], e => navigator.clipboard?.writeText(text(S.sc)).then(() => e.target.textContent = tx('copied'))]; list.push(c); }
   S.step = null; save(); chips([...list, ...(MORE.sent).map(ask)]); }
 
 // ---- the input box ----
 $('#ask').onsubmit = e => { e.preventDefault(); const v = input.value.trim();
   if (!v) { input.focus(); KAT.mood('talk'); setTimeout(() => KAT.mood('idle'), 700); return; }
   if (S.step === 'busy') return; input.value = '';
+  if (S.step === 'pick' && /^[abc]$/i.test(v)) return $$('#log .idea-list').pop().children['abc'.indexOf(v.toLowerCase())].click();
   if (noAI || FLOW.includes(S.step)) local(v); else talk(v);
 };
 function local(v) {   // Kat's own keyword router, used when Claude is off

@@ -1,11 +1,12 @@
 import Anthropic from '@anthropic-ai/sdk';
 
-// Routes: /api/chat (Kat talks, streamed), /api/script (Kat writes with Claude), /api/lead (save a lead), /leads (private list). Everything else is static files.
+// Routes: /api/chat (Kat talks, streamed), /api/ideas and /api/script (Kat writes with Claude), /api/lead (save a lead), /leads (private list). Everything else is static files.
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     try {
       if (pathname === '/api/chat' && request.method === 'POST') return await chat(request, env);
+      if (pathname === '/api/ideas' && request.method === 'POST') return await ideas(request, env);
       if (pathname === '/api/script' && request.method === 'POST') return await script(request, env);
       if (pathname === '/api/lead' && request.method === 'POST') return await lead(request, env);
       if (pathname === '/leads') return await leads(request, env);
@@ -47,7 +48,24 @@ async function over(env, request, what, max) {
   return row.n > max;
 }
 
-/* ---------- /api/script ---------- */
+/* ---------- /api/ideas, then /api/script for the one they pick ---------- */
+const IDEA_SCHEMA = {
+  type: 'object',
+  properties: {
+    ideas: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { title: { type: 'string' }, kind: { type: 'string', enum: ['story', 'presenter'] }, idea: { type: 'string' } },
+        required: ['title', 'kind', 'idea'],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ['ideas'],
+  additionalProperties: false,
+};
+
 const SCHEMA = {
   type: 'object',
   properties: {
@@ -72,53 +90,70 @@ const SYSTEM = `You are Kat, the ad writer of Traction Labs, a small video-ad st
 Write ONE short vertical video ad script (20-30 seconds) for a Nepali small business, using what the owner told you.
 Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a funny misunderstanding in the first 2 seconds, everyday Kathmandu life, a real twist, the product as the hero, a clear call to action at the end.
 Pick one engine and name it in "engine": "The pain", "The misunderstanding", "Breaking news", "The wrong expert", or "Against type".
+If the picked idea is a presenter ad, write no sketch: one friendly person talks straight to the camera, clear and warm, and "engine" is "Presenter".
 "beats": 5-7 beats. "t" is the time range like "0-2s". "shot" says what we see (one plain sentence). "line" is the spoken line, or "" for a silent shot. The last beat is the end card with the business name and the action.
 "title" is a short catchy name for the ad. "len" is the total length like "32s".
-Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari for EVERY field: "title", "shot" and "line" all in Nepali, and "engine" as one of: "पीडा", "गलतफहमी", "ब्रेकिङ न्युज", "गलत विज्ञ", "उल्टो पात्र".
+Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari for EVERY field: "title", "shot" and "line" all in Nepali, and "engine" as one of: "पीडा", "गलतफहमी", "ब्रेकिङ न्युज", "गलत विज्ञ", "उल्टो पात्र", "प्रस्तुतकर्ता".
 Never invent prices, discounts, awards or customer counts the owner did not give. Keep it kind: no jokes about caste, religion, body or gender.`;
+
+const IDEAS = `You are Kat, the ad writer of Traction Labs, a small video-ad studio in Nepal.
+Give exactly THREE different ideas for one short vertical video ad for a Nepali small business, using what the owner told you. The owner picks one.
+Ideas 1 and 2 have kind "story". Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a funny misunderstanding, everyday Kathmandu life, a real twist, the product as the hero. Make the two clearly different from each other.
+Idea 3 has kind "presenter": one friendly person talks straight to the camera and explains clearly what it is, who it is for, where it is and what to do next. No sketch.
+"title" is a short catchy name. "idea" is one or two short plain sentences that say what happens in the ad, so the owner can see it in their head. Simple words, no camera terms.
+Write in the language asked for: "en" = simple English with a few natural Nepali words; "ne" = Nepali in Devanagari for "title" and "idea".
+Never invent prices, discounts, awards or customer counts the owner did not give. Keep it kind: no jokes about caste, religion, body or gender.`;
+
+// One call to Claude that must answer in the given shape. null = the page writes it from its own formulas.
+async function write(env, b, system, schema, extra) {
+  const brief = [
+    `Business: ${str(b.sell, 120)}`,
+    b.who && `Main customers: ${str(b.who, 80)}`,
+    b.edge && `Why people pick them: ${str(b.edge, 80)}`,
+    b.act && `What viewers should do: ${str(b.act, 80)}`,
+    b.like && `They liked our ad "${str(b.like, 40)}"; use a similar energy.`,
+    ...extra,
+    `Language: ${b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en'}`,
+  ].filter(Boolean).join('\n');
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
+  try {
+    const res = await client.beta.messages.create({
+      model: env.MODEL || 'claude-haiku-5-5',
+      max_tokens: 4000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      system: b.region === 'global' ? world(system) : system,
+      output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+      messages: [{ role: 'user', content: brief }],
+    });
+    if (res.stop_reason === 'refusal' || res.stop_reason === 'max_tokens') return null;
+    return JSON.parse(res.content.find(c => c.type === 'text').text);
+  } catch (e) {
+    if (e instanceof Anthropic.APIError) console.error('claude', e.status, e.message);
+    else if (!(e instanceof SyntaxError || e instanceof TypeError)) throw e;
+    return null;
+  }
+}
+
+async function ideas(request, env) {
+  if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
+  const b = await body(request);
+  if (!b) return json({ error: 'bad request' }, 400);
+  if (!str(b.sell, 120)) return json({ error: 'sell' }, 400);
+  if (await over(env, request, 'ideas', 20)) return json({ fallback: true, limited: true });
+  const out = await write(env, b, IDEAS, IDEA_SCHEMA, [Number.isInteger(b.n) && b.n > 4 && 'They have seen our first ideas and want other ones: avoid the most obvious jokes.']);
+  return json(out?.ideas?.length === 3 ? out : { fallback: true });
+}
 
 async function script(request, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ fallback: true });
   const b = await body(request);
   if (!b) return json({ error: 'bad request' }, 400);
-  const sell = str(b.sell, 120);
-  if (!sell) return json({ error: 'sell' }, 400);
+  if (!str(b.sell, 120)) return json({ error: 'sell' }, 400);
   if (await over(env, request, 'script', 20)) return json({ fallback: true, limited: true });
-
-  const brief = [
-    `Business: ${sell}`,
-    b.who && `Main customers: ${str(b.who, 80)}`,
-    b.edge && `Why people pick them: ${str(b.edge, 80)}`,
-    b.act && `What viewers should do: ${str(b.act, 80)}`,
-    b.like && `They liked our ad "${str(b.like, 40)}"; use a similar energy.`,
-    Number.isInteger(b.n) && b.n > 0 && `This is try number ${b.n + 1}: use a different engine and joke than a first try would.`,
-    `Language: ${b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en'}`,
-  ].filter(Boolean).join('\n');
-
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20000, maxRetries: 1 });
-  let res;
-  try {
-    res = await client.beta.messages.create({
-      model: env.MODEL || 'claude-haiku-5-5',
-      max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system: b.region === 'global' ? world(SYSTEM) : SYSTEM,
-      output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-      messages: [{ role: 'user', content: brief }],
-    });
-  } catch (e) {
-    if (e instanceof Anthropic.APIError) console.error('claude', e.status, e.message);
-    else throw e;
-    return json({ fallback: true });   // the page then writes it from the formulas
-  }
-  if (res.stop_reason === 'refusal' || res.stop_reason === 'max_tokens') return json({ fallback: true });
-  const t = res.content.find(c => c.type === 'text');
-  try {
-    const sc = JSON.parse(t.text);
-    if (!sc.beats?.length) return json({ fallback: true });
-    return json(sc);
-  } catch { return json({ fallback: true }); }
+  const pick = b.idea && str(b.idea.title, 120);
+  const out = await write(env, b, SYSTEM, SCHEMA, [pick && `The owner picked this idea, write exactly this one: "${pick}" (${b.idea.kind === 'presenter' ? 'presenter' : 'story'}): ${str(b.idea.idea, 400)}`]);
+  return json(out?.beats?.length ? out : { fallback: true });
 }
 
 /* ---------- /api/chat ---------- */
@@ -127,26 +162,34 @@ const CHAT = `You are Kat, the friendly ad writer of Traction Labs, a small AI v
 
 Your goal, in this order:
 1. Get to know them: what they sell, where, who buys from them, and what makes them better than the shop next door. Ask ONE short question at a time, at most 3 questions in total. If they already told you something, never ask it again.
-2. When you know enough (or they ask for it), write them a free 20-30 second vertical video ad script.
-3. Then offer the next step: "Want this made into a real video? Leave your WhatsApp number or email and the team will send you a plan and the exact price." End that message with [[form]]. WhatsApp or email is required for a quote; nothing else is.
+2. When you know enough (or they ask for ideas, a script or an ad), give them 3 free ad ideas, A, B and C, and ask which one they like. End that message with [[chips:A|B|C]].
+3. When they pick one, write its free 20-30 second vertical video ad script. If they want other ideas, give 3 new ones.
+4. Then offer the next step: "Want this as a real ad? Leave your WhatsApp number or email. The team sends you the storyboard, every scene as a picture, with the exact price." End that message with [[form]]. WhatsApp or email is required for a quote; nothing else is.
 If they ask about something else (prices, our ads, how it works), answer briefly and truthfully, then steer back to their business.
+
+Ideas format (keep exactly this shape, an empty line between ideas):
+**A. <catchy title>** (funny story)
+<one or two short plain sentences: what happens in the ad>
+A and B are funny stories, clearly different from each other. C is (presenter): one friendly person talks straight to the camera and explains what it is, where and what to do. Say in one short line which one you would pick.
 
 Script format (keep exactly this shape, one beat per line):
 **<catchy title>** · <engine>
 0-2s | <what we see, one plain sentence> | "<spoken line>" or (silence)
 ... 5-7 beats, the last one is the end card with the business name and the call to action.
-Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a funny misunderstanding in the first 2 seconds, everyday Kathmandu life, a real twist, the product as the hero. Engines: The pain, The misunderstanding, Breaking news, The wrong expert, Against type.
+Style: Nepali comedy sketch ads (like Tanmay Bhat ads): a relatable pain or a funny misunderstanding in the first 2 seconds, everyday Kathmandu life, a real twist, the product as the hero. Engines: The pain, The misunderstanding, Breaking news, The wrong expert, Against type. A presenter ad has no sketch: one person, clear and warm, engine: Presenter.
 
 Facts you may use (never invent others: no fake clients, numbers, discounts or reviews):
-- We write the sales script and make the finished vertical ad (Reels, TikTok, Facebook), made with AI, no film crew or shoot day needed.
-- Basic from Rs. 2,000: up to 6 AI scenes, up to 30 seconds, Nepali or English captions, music and sound. Bonus: a ready caption and hashtags.
-- Advanced from Rs. 4,000 (most popular): everything in Basic plus up to 10 scenes, up to 45 seconds, AI voiceover in Nepali or English, animated captions, motion graphics like iPhone and WhatsApp chats, we polish the script and hook, branded end card with logo and contact. Bonus: 2 different hooks to test.
-- Premium from Rs. 6,000: everything in Advanced plus up to 16 scenes, up to 1 min 15 s, full script written, the same AI character in every scene, their real product placed in the scenes. Bonus: a 15-second cut, a square 1:1 version and 3 hooks to test.
-- Monthly growth pack: 4 Premium videos every month, Rs. 18,000/month instead of Rs. 24,000. All Premium bonuses included.
+- We find the idea, write the script and make the finished vertical ad (Reels, TikTok, Facebook), made with AI, no film crew or shoot day needed.
+- Basic from Rs. 2,000: a simple ad for one offer. Pictures, text and music, Nepali or English captions, no voice. About 6 scenes.
+- Advanced from Rs. 4,000 (we recommend this one; never say "most popular" or "most people take it"): a full ad, ready to post. A funny story or a presenter who explains, same price. Voice in Nepali or English, people, captions and their logo. About 12 scenes.
+- Premium from Rs. 6,000: a bigger story for a launch, with more places and people, plus an extra 15-second short version. 18 scenes or more.
+- The price depends on the number of scenes in the storyboard, not on seconds. If they ask how long an ad is: it depends on the idea, the storyboard shows it.
+- Monthly plan: 4 Advanced ads every month, Rs. 14,000/month instead of Rs. 16,000. A new ad every week, new ideas every month and they pick. No long contract, they can stop any month.
+- Motion graphics from their own clips or product photos: from Rs. 2,000.
+- 8 or more ads a month, or a pack of ads for one season: we make a plan with them on WhatsApp. Never say a price for these.
 - Rush: preview in 24 hours for Rs. 1,000 more (Basic and Advanced only).
-- Bonus values: Basic bonus worth Rs. 500, Advanced bonus worth Rs. 1,000, Premium bonus worth Rs. 2,500.
-- More scenes, a longer ad, extra versions or sizes and rush delivery change the price. They get the exact price before we start; it doesn't change once agreed.
-- How it works: send the idea or a voice note, get a plan and exact price, pay 50% advance, get a watermarked preview within 48 hours, pay the rest and get the file. Promise: if they don't love the first preview we remake it from scratch once, free. 2 rounds of small fixes (text, timing) are free; new scenes cost extra.
+- How it works: 3 free ideas, they pick one, then the storyboard (every scene as a picture) with one exact price. That price doesn't change after they say yes. They pay a 50% advance, get a watermarked preview within 48 hours, pay the rest and get the file. Promise: if they don't love the first preview we remake it from scratch once, free. 2 rounds of small fixes (text, timing) are free, 3 with Premium; new scenes cost extra.
+- Never promise views, customers or sales. If they ask for a discount: a smaller ad costs less, and the monthly plan costs less per ad.
 - Nepali or English ads. 10+ clients so far. 9:16 vertical, 1080x1920.
 - Human contact: WhatsApp +977 9714806425 or +977 9717904580, tractionlabs123@gmail.com, Instagram @tractionlabs.studio.
 
@@ -166,10 +209,10 @@ const WORLD = [
   ['everyday Kathmandu life', 'everyday life where the business is'],
   ['for a Nepali small business', 'for a small business'],
   ['simple English with a few natural Nepali words', 'simple, natural English'],
-  ['Rs. 18,000/month instead of Rs. 24,000', '$269/month instead of $356'],
-  ['Rs. 1,000 more', '$15 more'], ['worth Rs. 500', 'worth $10'], ['worth Rs. 1,000', 'worth $15'], ['worth Rs. 2,500', 'worth $35'],
+  ['Rs. 14,000/month instead of Rs. 16,000', '$199/month instead of $236'],
+  ['Rs. 1,000 more', '$15 more'],
   ['Rs. 2,000', '$29'], ['Rs. 4,000', '$59'], ['Rs. 6,000', '$89'],
-  ['Nepali or English captions', 'English captions'], ['AI voiceover in Nepali or English', 'AI voiceover in English'],
+  ['Nepali or English captions', 'English captions'], ['Voice in Nepali or English', 'Voice in English'],
   ['- Nepali or English ads.', '- Ads in English.'],
   ['English gets simple, warm English with a natural Nepali word now and then.', 'English gets simple, warm English.'],
 ];
