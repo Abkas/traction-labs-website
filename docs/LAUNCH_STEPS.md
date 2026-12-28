@@ -15,8 +15,6 @@ Prefix every wrangler command with `XDG_CONFIG_HOME=~/.config/cloudflare-tractio
    Without it, Kat writes from the built-in formulas, which already work.
    - Model is set in wrangler.jsonc `vars.MODEL` (claude-opus-5-5). Change it to `claude-haiku-5-5` for a cheaper option.
    - Each visitor is capped at 20 scripts and 5 leads a day.
-   - **DeepSeek (2026-12-28):** `... npx wrangler secret list` must show DEEPSEEK_API_KEY. If not: `... npx wrangler secret put DEEPSEEK_API_KEY` and paste the key there, nowhere else. Then `./deploy.sh`. `DEEPSEEK = True` in pages.py keeps DeepSeek and China on the privacy page.
-   - Kat's facts: files in `knowledge/`, then `uv run knowledge.py`, then deploy.
 5. **Email alert per lead (optional):**
    - Cloudflare dashboard > tractionlabs.tech > Email > Email Routing: turn it on and verify your inbox.
    - Add to wrangler.jsonc: `"send_email": [{ "name": "MAIL" }]`, plus `"ALERT_TO": "<your inbox>"` in vars.

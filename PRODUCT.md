@@ -9,14 +9,10 @@ web
 ## Stack
 Plain static HTML/CSS/JS on a Cloudflare Worker (tractionlabs.tech, ./deploy.sh). worker.js adds /api/script (Kat via Claude, `@anthropic-ai/sdk`), /api/lead (D1 `tractionlabs-leads`) and the private /leads page.
 
-**Kat's brains** (worker.js `BRAINS`), first one with a key wins: DeepSeek (`DEEPSEEK_API_KEY`, `deepseek-flash`, thinking off), Gemini, Claude. Visitors in Europe always get Claude. What he knows beyond the prompt comes from `knowledge/` (`uv run knowledge.py`).
-
 ## Users
 Owners of small and local businesses in Nepal (car rentals, cafes, gyms, shops, clinics), usually on a phone, arriving from a DM, Reel or WhatsApp message. They want to know who Traction Labs is, what they would get, and how to talk to someone.
 
 ## Product Purpose
-**Since 2026-12-28 (owner Lokesh): not only video.** We also make websites (simple/static, one the client updates: blog, newsletter, products, booking, or a system for their work = backend, always explained in plain words first), chatbots that answer from the client's PDFs in any language, and AI automations. Page: /services, text in pages.py. Video ads can also have the client's own cloned voice, face, and shop or office (owner, 2026-12-28); only with that person's yes, no extra price named. Video ads stay first and keep their fixed prices. **Projects (/projects):** our own products Tung and Dream Crafter as demos to click, front end only with sample data (owner, 2026-12-28). They are our products, never call them client work. **The price of websites, chatbots and automations is discussed in a meeting, after the client says what they need** (owner, 2026-12-28). The site and Kat say exactly that. Do not write a number, a number of days or a guarantee for them.
-
 Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, write the sales script and make the finished vertical ad (Reels, TikTok, Facebook). Not a full marketing team. The script is always included, never sold alone. Success = a lead from Kat (WhatsApp number or email, business name optional) that the owner follows up.
 
 ## Positioning

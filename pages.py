@@ -39,8 +39,8 @@ def page(slug, title, desc, body):
 <body class="textpage">
 <header class="top">
   <a class="brand" href="/" aria-label="Traction Labs home">{logo}<span>Traction Labs</span></a>
-  <nav class="nav" aria-label="Main"><a href="/services"{' aria-current="page"' if slug=='services' else ''}>Services</a><a href="/#work">Our ads</a><a href="/projects"{' aria-current="page"' if slug=='projects' else ''}>Projects</a><a href="/#prices">Prices</a><a href="/guides"{' aria-current="page"' if slug.startswith('guides') else ''}>Guides</a><a href="/about"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
-  <div class="end"><a class="cta" href="/#kat">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/services">Services</a><a href="/#work">Our ads</a><a href="/projects"{' aria-current="page"' if slug=='projects' else ''}>Projects</a><a href="/#prices">Prices</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav></details></div>
+  <nav class="nav" aria-label="Main"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/guides"{' aria-current="page"' if slug.startswith('guides') else ''}>Guides</a><a href="/about"{' aria-current="page"' if slug=='about' else ''}>About</a></nav>
+  <div class="end"><a class="cta" href="/#kat">Ask Kat<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="/#how">How it works</a><a href="/#work">Our ads</a><a href="/#prices">Prices</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav></details></div>
 </header>
 <main class="doc">
 <p class="ne-note" hidden lang="ne">यो पृष्ठ अहिले अंग्रेजीमा मात्र छ। <a href="/">नेपालीमा गृहपृष्ठ</a></p>
@@ -113,7 +113,6 @@ case('yatra-visit', 'Client', 'Yatra Rental, Lalitpur', 'Flying home to Nepal, a
   ('Problem', 'People coming home from abroad need a way to get around.'),
   ('What we made', 'A 28-second ad that speaks straight to them.')]) + \
 '''</ul></section>''' + \
-split('Not only ads', '<p>An ad brings people in. If they then find no website, or nobody answers, you lose them again. So we also make <a href="/services#websites">websites</a>, <a href="/services#chatbots">chatbots</a> and <a href="/services#automations">AI automations</a>.</p>') + \
 split('What we can\'t promise', '<p>No honest studio can promise you a number of sales. What we can promise: a script written for your business, a preview before you pay the rest, and one free remake if you don\'t love that first preview.</p><p class="more">Based in Kathmandu. Ads in Nepali or English. Questions? See the <a href="/contact">contact page</a>.</p>') + \
 END.replace('Your ad starts with one message.', 'What is stopping your customers?').replace('Tell Kat what you sell. You get 3 ad ideas, free.', 'Tell Kat. You get 3 free ad ideas back.')
 
@@ -128,7 +127,7 @@ f'''<section class="wrap reach">
 split('Who to ask', f'''<table class="routes">
 <thead><tr><th scope="col">For</th><th scope="col">Best way</th></tr></thead>
 <tbody>
-<tr><td>A new ad, website, chatbot or automation, prices or a quote</td><td>{WA}, or <a href="/">ask Kat</a></td></tr>
+<tr><td>A new ad, prices or a quote</td><td>{WA}, or <a href="/">ask Kat</a></td></tr>
 <tr><td>An ad we're making for you</td><td>{WA}</td></tr>
 <tr><td>Invoices and payments</td><td>{MAIL}</td></tr>
 <tr><td>Your data and privacy</td><td>{MAIL}, subject "Privacy"</td></tr>
@@ -137,57 +136,9 @@ split('Who to ask', f'''<table class="routes">
 </table>''') + \
 split('Where we are', '<p>Kathmandu, Nepal. We work online, so there\'s no need to visit: everything happens over WhatsApp and email.</p>') + END
 
-# Services = the four things we make. Websites, chatbots and automations have no price on the site: it is discussed in a meeting (owner, 2026-12-28); Kat reads the same facts from knowledge/services.md
-def when(rows):
-    return '<dl class="when">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl>'
-def service(id, title, small, body):
-    return f'<section class="split wrap" id="{id}"><h2>{title}<small>{small}</small></h2><div>{body}</div></section>'
-
-services = hero('What we make', 'Ads, websites, chatbots and automations.',
-  'Start with the one you need now and add the next when you are ready. For websites, chatbots and automations we meet first, then give you the price.').replace('</div></section>',
-  '<nav class="jump" aria-label="On this page"><a href="#websites">Websites</a><a href="#chatbots">Chatbots</a><a href="#automations">AI automations</a><a href="#video-ads">Video ads</a></nav></div></section>') + \
-service('websites', 'Websites', 'A place that answers for you at any hour', """<p>There are three kinds. Most small businesses start with one of the first two. All of them work on a phone, in Nepali, English or both.</p>
-<ul class="two">
-<li><h3>Simple website</h3><p>Also called static</p><ul class="ticks"><li>Who you are and what you sell</li><li>Prices and photos</li><li>Map, call and WhatsApp buttons</li></ul><p class="chg"><b>To change something:</b> you send us the change.</p><p class="chg"><b>Good for</b> a shop, salon or clinic that wants to be found and called.</p></li>
-<li><h3>Website you update yourself</h3><p>Also called dynamic</p><ul class="ticks"><li>Everything a simple one has</li><li>Blog and newsletter</li><li>Products, booking, forms, customer log-in: you pick the parts</li></ul><p class="chg"><b>To change something:</b> you log in and do it.</p><p class="chg"><b>Good for</b> a business with something new to say or sell every week.</p></li>
-<li class="wide"><h3>A system for your work</h3><p>Also called backend or software</p><p class="chg"><b>In simple words:</b> the website is what your customers see. The backend is what you and your staff see.</p><ul class="ticks"><li>Orders and bookings in one list, and who has paid</li><li>Stock, customers, staff and reports</li><li>Everyone logs in and sees only their part</li></ul><p class="chg"><b>Good for</b> a shop, hotel, clinic or consultancy that now works with notebooks, Excel and chats.</p></li>
-</ul>
-<div class="pics"><img src="/media/services/home.jpg" alt="The Traction Labs home page on a phone" width="600" height="1066" loading="lazy"><img src="/media/services/blog.jpg" alt="The Traction Labs guides on a phone" width="600" height="1066" loading="lazy"></div>
-<p class="fine">This website is ours: pages, a blog in two languages and a chatbot. For systems with a log-in, <a href="/projects">try two of our own products</a>.</p>
-<p class="more"><b>Price:</b> we meet first and talk about what you need. Then we give you the price.</p>
-<a class="btn" href="/#kat-web">Ask about a website</a>""") + \
-service('chatbots', 'Chatbots', 'For the same questions you answer every day', """<ol class="cards">
-<li><b>You send what it should know</b><span>Price list, menu, brochures as PDF, and the questions people always ask.</span></li>
-<li><b>We set it up and test it</b><span>With the questions your customers really ask.</span></li>
-<li><b>It answers your customers</b><span>From your information, in the language they write in.</span></li>
-<li><b>It hands over when it doesn't know</b><span>Then the customer gets your number, not a guess.</span></li>
-</ol>
-<p class="ex"><b>Example: a consultancy.</b> You send 7 PDFs or more: one for each country, one for fees. A student asks in Nepali or in English, and the answer comes from the right PDF. New intake? Send the new PDF and we swap it.</p>
-<ul class="know" aria-hidden="true"><li>australia.pdf</li><li>japan.pdf</li><li>uk.pdf</li><li>canada.pdf</li><li>south-korea.pdf</li><li>usa.pdf</li><li>fees.pdf</li></ul>
-<div class="mock" aria-hidden="true"><p class="bub u" lang="ne">जापान जान के के कागजात चाहिन्छ?</p><p class="bub k" lang="ne">पासपोर्ट, प्लस टुको मार्कसिट र जापानी भाषाको प्रमाणपत्र।<small>japan.pdf</small></p><p class="bub u">Do I need IELTS for Australia?</p><p class="bub k">Yes, IELTS or PTE. The score depends on the course.<small>australia.pdf</small></p></div>
-<p class="more"><b>Where it can work:</b> on your website, Messenger, Instagram or WhatsApp.</p>
-<p><b>Good to know:</b> a chatbot is AI and can make a mistake. Keep the things that must be exact, like prices, short and clear in what you send.</p>
-<p>You can try one now: Kat, on this website, is our chatbot.</p>
-<p class="more"><b>Price:</b> we meet first and talk about what you need. Then we give you the price.</p>
-<a class="btn" href="/#kat-bot">Ask Kat about a chatbot</a>""") + \
-service('automations', 'AI automations', 'For work that repeats', '<p>Tell us which small job you do again and again. Some we can make happen by themselves:</p>' + when([
-  ('New message', 'Name and number go into your sheet'), ('First question', 'The first reply is sent right away'), ('Booking tomorrow', 'Your customer gets a reminder'), ('Monday morning', "This week's posts go out")]) + \
-  '<p class="more">Yours is not here? Tell us what takes your time.</p><p class="more"><b>Price:</b> we meet first and talk about what you need. Then we give you the price.</p><a class="btn" href="/#kat-auto">Ask about an automation</a>') + \
-service('video-ads', 'Video ads', 'Where we started', '<p>Short vertical ads for Reels, TikTok and Facebook. We write the script and make the scenes, voice, captions and music. You get 3 free ideas first, then a storyboard with the exact price. From Rs. 2,000.</p><p class="ex"><b>You can be in it yourself.</b></p><ul class="cards you"><li><b>Your voice</b><span>Send a recording. AI clones it, and the ad speaks with your voice.</span></li><li><b>Your face</b><span>Send photos. You are the one talking to your customers.</span></li><li><b>Your shop or office</b><span>Send photos. People see the place they will visit.</span></li></ul><p class="fine">Only with the person\'s own yes, and only for the ads you order.</p><a class="btn" href="/work">Watch our ads</a>') + \
-split('How we start', """<ol class="cards">
-<li><b>Tell us what you need</b><span>Ask Kat or write on WhatsApp. A voice note is fine too.</span></li>
-<li><b>We meet</b><span>We talk about what it should do, and what you already have.</span></li>
-<li><b>You get the price</b><span>After the meeting, for exactly what we talked about.</span></li>
-<li><b>You say yes, we build</b><span>If you say no, that is fine too.</span></li>
-</ol>""") + \
-END.replace('Your ad starts with one message.', 'What do you need?').replace('Tell Kat what you sell. You get 3 ad ideas, free.', 'Tell Kat in one sentence, in your own language.').replace('href="/">Get 3 free ideas', 'href="/#kat">Ask Kat')
-
 # shortcut: items the owner hasn't decided are shown with class "todo" (highlighted); remove before going live
 TODO = lambda t: f'{t}'
-# True = DEEPSEEK_API_KEY is in the worker (owner said so 2026-12-28). Without that key set it to False and run this file: the privacy page must name who reads the chats.
-DEEPSEEK = False   # 2026-12-28: `wrangler secret list` has no DEEPSEEK_API_KEY yet
-_ds = lambda on, off='': on if DEEPSEEK else off
-UPDATED = '28 December 2026'
+UPDATED = '26 December 2026'
 
 privacy = f'''<div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -203,15 +154,13 @@ privacy = f'''<div class="wrap narrow">
 </ul>
 
 <h2>Who we are</h2>
-<p>Traction Labs ("we", "us") is a small studio in Kathmandu, Nepal. We make video ads, websites, chatbots and AI automations. This policy covers tractionlabs.tech and our chat assistant, Kat. Questions about it go to {MAIL}.</p>
+<p>Traction Labs ("we", "us") is a video ad studio in Kathmandu, Nepal. This policy covers tractionlabs.tech and our chat assistant, Kat. Questions about it go to {MAIL}.</p>
 
 <h2>What we collect</h2>
 <h3>What you tell Kat</h3>
-<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to the AI that writes for Kat: {_ds('DeepSeek, ')}Google Gemini, or Claude by Anthropic. More under "AI and your answers".</p>
+<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to the AI that writes for Kat: Google Gemini, or Claude by Anthropic. More under "AI and your answers".</p>
 <h3>Details you send us</h3>
 <p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
-<h3>Your voice and face, if you want them in your ad</h3>
-<p>If you ask us to put your own voice or face in an ad, we keep the recording and photos you send, and the AI tools we make the ad with get them. We use them only for the ads you order. Write to us and we delete them.</p>
 <h3>A visit counter</h3>
 <p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
 <h3>What stays in your browser</h3>
@@ -222,20 +171,19 @@ privacy = f'''<div class="wrap narrow">
 <h2>How we use it</h2>
 <ul>
 <li>To write your ad script.</li>
-<li>To reply to you, quote a price and make what you order.</li>
+<li>To reply to you, quote a price and make your ad.</li>
 <li>To keep the site working and safe from abuse.</li>
 </ul>
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
 
 <h2>AI and your answers</h2>
-{_ds('<p>Kat\'s replies and scripts are written by DeepSeek, an AI model made by a company in China. What you type to Kat is sent to DeepSeek and stored in China (<a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">DeepSeek\'s privacy policy</a>). We take out phone numbers and email addresses before we send it.</p>')}
-<p>{_ds("If DeepSeek isn't available, Kat uses Gemini, an AI model made by Google.", "Kat's replies and scripts are written by Gemini, an AI model made by Google.")} We use Google's free service, so Google may use what you type to Kat to improve its products, and people at Google may read it (<a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Google's terms</a>). We take out phone numbers and email addresses before we send it.</p>
-<p>If {_ds('neither is available', "Gemini isn't available")}, or you are in the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein, your answers go to Claude, an AI model made by Anthropic, under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If no AI is available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
+<p>Kat's replies and scripts are written by Gemini, an AI model made by Google. We use Google's free service, so Google may use what you type to Kat to improve its products, and people at Google may read it (<a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Google's terms</a>). We take out phone numbers and email addresses before we send it.</p>
+<p>If Gemini isn't available, or you are in the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein, your answers go to Claude, an AI model made by Anthropic, under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If no AI is available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
 
 <h2>Who else handles data</h2>
 <ul>
 <li><b>Cloudflare</b> hosts this site and stores the details you send us.</li>
-<li>{_ds('<b>DeepSeek</b>, ')}<b>Google</b> (Gemini) and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
+<li><b>Google</b> (Gemini) and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
 <li><b>Google Fonts</b> serves our fonts, so Google sees your browser's request for them.</li>
 <li><b>Meta</b> (WhatsApp, Instagram, Facebook), only if you message us there.</li>
 </ul>
@@ -266,15 +214,13 @@ privacy = f'''<div class="wrap narrow">
 terms = f'''<div class="wrap narrow">
 <p class="eyebrow">Terms</p>
 <h1>Terms of service</h1>
-<p class="fine">Last updated {UPDATED}</p>
+<p class="fine">Last updated 26 December 2026</p>
 
 <h2>The agreement</h2>
-<p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}. They cover this website, our chat assistant Kat, and the ads, websites, chatbots and automations we make for you. By using the site or ordering from us, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
+<p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
 
 <h2>What we do</h2>
 <p>We write and make short video ads, mostly vertical (9:16) for Reels, TikTok and Facebook, in Nepali or English. What's included in your ad (scenes, number of ads, language, music) is set out in your storyboard and quote.</p>
-<p>We also make websites, chatbots and AI automations. What yours includes, its price, how you pay, the time it takes, and who pays for things like the domain, hosting and AI use are set out in your written quote. The parts of these terms about scenes, previews, rounds of changes and the free remake are for video ads.</p>
-<p>A chatbot is AI and can get things wrong. You are responsible for the information you give it, and for checking that it is right.</p>
 
 <h2>The free ideas and script</h2>
 <p>The ideas and the script Kat writes are free, and you don't have to buy anything. You may use them as you like. Kat is an AI and can get things wrong, so check facts, prices and claims before you use them.</p>
@@ -296,9 +242,6 @@ terms = f'''<div class="wrap narrow">
 
 <h2>What you give us</h2>
 <p>You may send us your logo, photos, product details, music or other material. You confirm you have the right to use it, and you allow us to use it to make your ad. You're responsible for the claims your ad makes about your business, such as prices, offers and results.</p>
-
-<h2>Your voice and your face</h2>
-<p>If you want your own voice or face in the ad, we copy them with AI from the recording and photos you send. Send only your own, or those of a person who has agreed to it. We use them only for the ads you order, and delete them when you ask.</p>
 
 <h2>AI-made scenes</h2>
 <p>We make most scenes with AI tools, then write, edit and finish the ad ourselves. AI scenes are made up: people, places and objects in them may not be real. We check every ad before sending it, but tell us if anything looks wrong and we'll fix it within your rounds of changes.</p>
@@ -346,32 +289,13 @@ work = hero('Our work', 'Our ads, in one place.', 'Demos we made for made-up sho
   '<style>.allads{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;padding-block:2.5rem}.allads li{position:relative;display:grid;gap:.35rem}.allads video{width:100%;aspect-ratio:9/16;border-radius:1rem;background:var(--ink)}.allads small{opacity:.7}</style>' + \
   '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
 
-# ---- projects: our own products as front-end-only demos (built from demos/<name>, served from demo/<name>/) ----
-def demo(id, name, h2, text, ticks):
-    li = ''.join(f'<li>{t}</li>' for t in ticks)
-    return f'''<section class="demo wrap" id="{id}"><div class="demo-head"><div><h2>{h2}</h2><p>{text}</p></div><ul class="ticks">{li}</ul></div>
-<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>{name} · demo with sample data</span><a href="/demo/{id}/" target="_blank" rel="noopener">Full screen</a></div>
-<div class="win-in"><img src="/media/projects/{id}.jpg" alt="The first screen of {name}" width="1200" height="750"><a class="btn" href="/demo/{id}/" data-demo="{name}">Open the demo</a></div></div></section>'''
-projects = hero('Projects', 'Open them and click around.', 'Two of our own products. The screens are real. The information in them is a sample, and nothing is saved, sent or posted.') + \
-  demo('tung', 'Tung', 'Tung, an AI marketing intern', 'You tell Tung about your brand. It plans the week, writes the posts and makes the pictures and videos. Nothing goes out before you say yes.',
-       ['A private page with log-in', 'A chat that starts the work', 'Posts that wait for your yes', 'A calendar of what comes next']) + \
-  demo('dream-crafter', 'Dream Crafter', 'Dream Crafter, AI videos in the browser', 'Write an idea. It becomes a list of shots, then pictures, then clips, then one finished video with a voice and captions.',
-       ['Nothing to install', 'Pictures and clips from one line of text', 'Whole videos, step by step', 'A helper you can talk to']) + \
-  split('Want one for your business?', '<p>A system for orders, bookings or stock is built the same way: private pages, a log-in and the parts you need. We meet first and talk about it. Then we give you the price.</p><a class="btn" href="/#kat-web">Ask Kat about a system</a>') + \
-  """<script>
-// wide screen: the demo opens inside the page; on a phone the link opens it full screen
-document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', e => { if (innerWidth < 900) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = a.getAttribute('href'); f.title = a.dataset.demo + ' demo'; const box = a.parentNode; box.classList.add('on'); a.remove(); box.append(f); f.focus(); }));
-</script>"""
-
 for slug, title, desc, body in [
-    ('projects', 'Projects', 'Try two products made by Traction Labs: Tung, an AI marketing intern, and Dream Crafter, AI videos in the browser. Demos with sample data.', projects),
     ('about', 'About', 'The problems small businesses in Nepal have with ads, and how Traction Labs fixes them: example shops, our ideas and the finished ads.', about),
-    ('services', 'Websites, chatbots and AI automations', 'What Traction Labs makes besides video ads: simple websites, websites you update yourself, chatbots that answer from your PDFs in any language, and AI automations.', services),
     ('contact', 'Contact', 'How to reach Traction Labs: WhatsApp, email and social.', contact),
     ('privacy', 'Privacy policy', 'What Traction Labs collects on tractionlabs.tech, why, and how to have it deleted.', privacy),
     ('work', 'Our work', 'Every video ad Traction Labs has made: client ads and demos for Nepali businesses.', work),
     ('404', 'Page not found', 'This page does not exist.', hero('404', 'This page does not exist.', 'The link may be old or mistyped.') + '<section class="wrap"><p><a class="btn" href="/">Go to the home page</a></p><p>Or message us: ' + WA + '</p></section>'),
-    ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering from Traction Labs.', terms)]:
+    ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
 # ---- guides (the blog): text in guides.py, English and Nepali pages that point at each other ----
 from guides import GUIDES
@@ -380,9 +304,9 @@ _T = dict(en=dict(all='All guides', eye='Guides', by='By Traction Labs', mins='{
                   h1='Sell more with the phone you have.', lede='Short guides for shop owners in Nepal: boosting, replies, prices and scripts. Free, no sign-up.', title='Guides for shop owners'),
           ne=dict(all='सबै गाइड', eye='गाइड', by='Traction Labs', mins='{} मिनेट', toc='यो पेजमा', next='अब यो पढ्नुस्', base='/guides/ne',
                   h1='हातको फोनले नै धेरै बेच्नुस्।', lede='नेपाली पसलेका लागि छोटा गाइड: बुस्टिङ, जवाफ, मूल्य र स्क्रिप्ट। सित्तैमा, साइन अप चाहिँदैन।', title='पसलेका लागि गाइड'))
-_NE = [('<html lang="en"', '<html lang="ne"'), ('>Services<', '>सेवाहरू<'), ('>How it works<', '>कसरी काम गर्छ<'), ('>Our ads<', '>हाम्रा विज्ञापन<'), ('>Projects<', '>प्रोजेक्ट<'), ('>Websites<', '>वेबसाइट<'), ('>Chatbots<', '>च्याटबट<'), ('>AI automations<', '>एआई अटोमेसन<'), ('>Prices<', '>मूल्य<'), ('>About<', '>हाम्रोबारे<'), ('>Guides<', '>गाइड<'),
-       ('>Contact<', '>सम्पर्क<'), ('>What we make<', '>हामी के बनाउँछौं<'), ('>Video ads<', '>भिडियो विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
-       ('Video ads, websites, chatbots and AI automations for Nepali businesses. Kathmandu, Nepal.', 'नेपाली व्यवसायका लागि भिडियो विज्ञापन, वेबसाइट, च्याटबट र एआई अटोमेसन। काठमाडौं, नेपाल।'),
+_NE = [('<html lang="en"', '<html lang="ne"'), ('>How it works<', '>कसरी काम गर्छ<'), ('>Our ads<', '>हाम्रा विज्ञापन<'), ('>Prices<', '>मूल्य<'), ('>About<', '>हाम्रोबारे<'), ('>Guides<', '>गाइड<'),
+       ('>Contact<', '>सम्पर्क<'), ('>Ads<', '>विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
+       ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।'),
        ('Your ad starts with one message.', 'तपाईंको विज्ञापन एउटा मेसेजबाट सुरु हुन्छ।'), ('Tell Kat what you sell. You get 3 ad ideas, free.', 'Kat लाई के बेच्नुहुन्छ भन्नुस्। ३ वटा विज्ञापन आइडिया सित्तैमा।'), ('>Get 3 free ideas<', '>सित्तैमा ३ आइडिया लिनुस्<')]
 _bn = lambda n: str(n).translate(str.maketrans('0123456789', '०१२३४५६७८९'))
 
@@ -434,9 +358,10 @@ GLOBAL = [
     ('<html lang="en">', '<html lang="en" data-region="global">'),
     ('<link rel="canonical" href="https://tractionlabs.tech/np">', '<link rel="canonical" href="https://tractionlabs.tech/">'),
     ('<meta property="og:url" content="https://tractionlabs.tech/np">', '<meta property="og:url" content="https://tractionlabs.tech/">'),
-    ('Video ads, websites and chatbots in Nepal', 'AI video ads, websites and chatbots'),
-    ('chatbots and AI automations for Nepali businesses. Tell Kat', 'chatbots and AI automations for small businesses. Tell Kat'),
-    ('chatbots and AI automations for Nepali businesses.",', 'chatbots and AI automations for small businesses.",'),
+    ('Video ads for Nepali businesses', 'AI video ads for small businesses'),
+    ('short video ads for Nepali businesses. Tell Kat', 'short video ads for small businesses anywhere. Tell Kat'),
+    ('Short video ads for Nepali businesses. Pick', 'Short AI video ads for small businesses. Pick'),
+    ('video ads for Nepali businesses, script included.', 'video ads for small businesses, script included.'),
     ('"areaServed":{"@type":"Country","name":"Nepal"},"knowsLanguage":["ne","en"],"priceRange":"Rs. 2,000+"', '"areaServed":"Worldwide","knowsLanguage":["en"],"priceRange":"$29+"'),
     ('"price":"2000","priceCurrency":"NPR"', '"price":"29","priceCurrency":"USD"'),
     ('"price":"4000","priceCurrency":"NPR"', '"price":"59","priceCurrency":"USD"'),
@@ -445,11 +370,10 @@ GLOBAL = [
     ('<button type="button" class="mlang"></button>', '<button type="button" class="mlang" hidden></button>'),
     ('href="/" class="region" data-region="global" data-t="rGo">Global site', 'href="/np" class="region" data-region="np" data-t="rNp">Nepal site'),
     ('<a class="brand" href="/np"', '<a class="brand" href="/"'),
-    ('AI studio · Kathmandu', 'AI studio · Worldwide'),
-    ('repeats. For Nepali businesses.', 'repeats. For small businesses, anywhere.'),
-    ('<p class="bub u" lang="ne">जापान जान के के कागजात चाहिन्छ?</p><p class="bub k" lang="ne">पासपोर्ट, प्लस टुको मार्कसिट र जापानी भाषाको प्रमाणपत्र।<small>japan.pdf</small></p>', '<p class="bub u" lang="es">¿Qué papeles necesito para Japón?</p><p class="bub k" lang="es">Pasaporte, notas y certificado de japonés.<small>japan.pdf</small></p>'),
+    ('AI video ads · Kathmandu', 'AI video ads · Worldwide'),
+    ('Short video ads for Nepali businesses. We write', 'Short video ads for small businesses, anywhere. We write'),
     ('Nepali or English · Two rounds', 'Ads in English · Two rounds'),
-    ('chatbots and AI automations for Nepali businesses. Kathmandu, Nepal.', 'chatbots and AI automations for small businesses. Made in Kathmandu, Nepal.'),
+    ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'Short AI video ads for small businesses. Made in Kathmandu, Nepal.'),
     ('Momo shop in Patan', 'Tea shop in Melbourne'),
     ('The tough guy wants it mild. Grandma wants it extra spicy.', 'He tastes his tea like a fine wine. The customer just wants a cup.'),
     ('5 PM. The whole office smells momo and nobody can work.', '3 PM. The whole office smells fresh tea and nobody can work.'),
@@ -462,7 +386,7 @@ GLOBAL = [
     ('Rs. 16,000', '$236'), ('Rs. 14,000/mo', '$199/mo'), ('Save Rs. 2,000', 'Save $37'),
     ('+ Rs. 1,000', '+ $15'),
     ('Rs. 2,000', '$29'), ('Rs. 4,000', '$59'), ('Rs. 6,000', '$89'),
-    ('chatbots and AI automations for Nepali businesses. WhatsApp', 'chatbots and AI automations for small businesses. WhatsApp'),
+    ('video ads for Nepali businesses, from', 'AI video ads for small businesses, from'),
 ]
 g = idx
 for a, b in GLOBAL:
