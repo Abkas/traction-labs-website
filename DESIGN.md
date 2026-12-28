@@ -20,6 +20,8 @@ Shutter intro (first visit) > Kat + headline + ask box + seed chips > four ads >
 
 "What we make" (`.sv`, right after the hero): four different cards, never four equal ones: a clip (ads), our own site as screenshots (websites), a chat in two languages (chatbots), when > then rows (automations). Screenshots in media/services are our real pages: take them again when the hero changes. The share picture media/share.jpg names all four services.
 
+"Projects" (`.pj` on the home page, `.win` on /projects): real screens, never drawings. The demo opens inside the page from 900 px, full screen below that. Cover pictures in media/projects are 1200x750 shots of the demos: take them again after a rebuild.
+
 ## Motion
 Shutter intro: roll-up about 1.2 s, first visit only (localStorage tl_intro), tap to skip. Kat (SVG clapperboard, kat.js) moods: idle, wave, talk, think, yay; blinks; pupils follow the pointer on the hero.
 The four ads deal out once on load. Loops run only while visible and stop behind the player. Reduced motion or data saver: nothing plays by itself.

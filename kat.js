@@ -7,19 +7,21 @@ const T = {
   hi:["Hi! We make video ads, websites, chatbots and AI automations. Ask me anything, or tell me what you sell and I'll give you 3 free ad ideas.","नमस्ते! हामी भिडियो विज्ञापन, वेबसाइट, च्याटबट र एआई अटोमेसन बनाउँछौं। जे पनि सोध्नुहोस्, वा के बेच्नुहुन्छ भन्नुहोस्, म ३ वटा विज्ञापन आइडिया निःशुल्क दिन्छु।"],
   services:["Four things: video ads, websites, chatbots and AI automations. Which one do you need?","चार कुरा: भिडियो विज्ञापन, वेबसाइट, च्याटबट र एआई अटोमेसन। तपाईंलाई कुन चाहिन्छ?"],
   // website, chatbot, automation: one question, then the contact form. The price comes from the team.
-  web:["Sure. A simple website has your details, prices, photos, map and a WhatsApp button. Or you get one you log in to and change yourself, with a blog, newsletter, products or booking. What is your business, and what should the website do?","हुन्छ। साधारण वेबसाइटमा तपाईंको जानकारी, मूल्य, फोटो, नक्सा र ह्वाट्सएप बटन हुन्छ। वा लग इन गरेर आफैं बदल्न मिल्ने बनाउँछौं: ब्लग, न्युजलेटर, सामान वा बुकिङसहित। तपाईंको व्यवसाय के हो, अनि वेबसाइटले के गर्नुपर्छ?"],
+  web:["Sure. A simple website has your details, prices, photos, map and a WhatsApp button. Or you get one you log in to and change yourself, with a blog, newsletter, products or booking. We also make the system behind it: a private page where you and your staff see orders, bookings, stock and customers. What is your business, and what should it do?","हुन्छ। साधारण वेबसाइटमा तपाईंको जानकारी, मूल्य, फोटो, नक्सा र ह्वाट्सएप बटन हुन्छ। वा लग इन गरेर आफैं बदल्न मिल्ने बनाउँछौं: ब्लग, न्युजलेटर, सामान वा बुकिङसहित। त्यसको पछाडिको सिस्टम पनि बनाउँछौं: तपाईं र स्टाफले अर्डर, बुकिङ, स्टक र ग्राहक हेर्ने निजी पेज। तपाईंको व्यवसाय के हो, अनि वेबसाइटले के गर्नुपर्छ?"],
   bot:["Sure. You send your price list, menu or PDFs, and the chatbot answers your customers from them, in the language they write in. What is your business, and where should it answer?","हुन्छ। तपाईं मूल्य सूची, मेनु वा PDF पठाउनुहुन्छ, च्याटबटले त्यसैबाट ग्राहककै भाषामा जवाफ दिन्छ। तपाईंको व्यवसाय के हो, अनि च्याटबट कहाँ चाहिन्छ?"],
   auto:["Sure. We make small repeating jobs run by themselves, like saving new messages in a sheet or sending reminders. What is your business, and which job takes your time?","हुन्छ। दोहोरिने साना काम आफैं हुने बनाउँछौं, जस्तै नयाँ म्यासेज सिटमा राख्ने वा सम्झाउने म्यासेज पठाउने। तपाईंको व्यवसाय के हो, अनि कुन कामले समय खान्छ?"],
-  needAsk:["Got it. Leave your WhatsApp number or email. The team asks what is missing, then sends you one exact price.","बुझेँ। ह्वाट्सएप नम्बर वा इमेल छोड्नुहोस्। टिमले नपुगेको कुरा सोध्छ, अनि एउटा ठ्याक्कै मूल्य पठाउँछ।"],
-  needPh:["e.g. Hotel in Pokhara, rooms and booking","जस्तै: पोखरामा होटल, कोठा र बुकिङ"], needSend:["Get my price","मूल्य पठाउनुहोस्"],
+  needAsk:["Got it. The price is discussed in a meeting, once we know what you need. Leave your WhatsApp number or email and the team will set up a time.","बुझेँ। मूल्य मिटिङमा कुरा हुन्छ, तपाईंलाई के चाहिन्छ थाहा पाएपछि। ह्वाट्सएप नम्बर वा इमेल छोड्नुहोस्, टिमले समय मिलाउँछ।"],
+  quote:["For websites, systems, chatbots and automations we meet first, talk about what you need, and then give you the price. What is your business, and what should it do?","वेबसाइट, सिस्टम, च्याटबट र अटोमेसनका लागि पहिले मिटिङमा तपाईंलाई के चाहिन्छ कुरा गर्छौं, अनि मूल्य भन्छौं। तपाईंको व्यवसाय के हो, अनि के गर्नुपर्ने हो?"],
+  needPh:["e.g. Hotel in Pokhara, rooms and booking","जस्तै: पोखरामा होटल, कोठा र बुकिङ"], needSend:["Set up a meeting","मिटिङ मिलाउनुहोस्"],
+  projects:["Here are two of our own products. Open one and click around. It is a demo with sample data.","यी हाम्रै दुई प्रडक्ट। एउटा खोलेर चलाउनुहोस्। नमुना जानकारी राखिएको डेमो हो।"],
   work:["Here are our ads. Tap one to watch it with sound.","यी हाम्रा विज्ञापन। आवाजसहित हेर्न एउटा थिच्नुहोस्।"],
   story:["Our story ads: a small real moment, that looks like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
   product:["Product ads show the thing itself, up close and good enough to want. Here's one.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। यो रह्यो एउटा।"],
   motion:["Motion graphics, built in code. These are running live, right here.","कोडमा बनेका मोसन ग्राफिक्स। यी यहीँ लाइभ चलिरहेका छन्।"],
-  price:["Three packages, from Rs. 2,000. You pick an idea and see the storyboard, then you get one exact price. It doesn't change after you say yes.","तीन प्याकेज, रु. २,००० देखि। पहिले आइडिया रोज्नुहुन्छ, स्टोरीबोर्ड हेर्नुहुन्छ, अनि ठ्याक्कै मूल्य पाउनुहुन्छ। हुन्छ भनेपछि त्यो बदलिँदैन।"],
+  price:["Three packages, from Rs. 2,000. You pick an idea and see the storyboard, then you get one exact price. It doesn't change after you say yes. For a website, chatbot or automation we meet first, then give you the price.","तीन प्याकेज, रु. २,००० देखि। पहिले आइडिया रोज्नुहुन्छ, स्टोरीबोर्ड हेर्नुहुन्छ, अनि ठ्याक्कै मूल्य पाउनुहुन्छ। हुन्छ भनेपछि त्यो बदलिँदैन। वेबसाइट, च्याटबट वा अटोमेसनको मूल्य भने मिटिङपछि भन्छौं।"],
   time:["Your first preview comes within 48 hours of the 50% advance. Need it sooner? Rush gets you a preview in 24 hours for Rs. 1,000 more (Basic and Advanced). Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। छिटो चाहिए रु. १,००० थपेर २४ घण्टामै प्रिभ्यू (बेसिक र एडभान्स्ड)। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, तपाईंले हुन्छ भन्नुअघि नै जानकारी दिन्छौं।"],
   ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।"],
-  film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ।"],
+  film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours. You can be in it too: send a voice recording and photos, and we use your own voice (cloned with AI), your face and your shop or office.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ। तपाईं आफैं पनि देखिन सक्नुहुन्छ: आवाजको रेकर्ड र फोटो पठाउनुहोस्, तपाईंकै आवाज (एआईले क्लोन गरेको), अनुहार र पसल वा अफिस राख्छौं।"],
   change:["You see a preview before the final file. Two rounds of small changes are included, three with Premium.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ, प्रिमियममा तीन पटक।"],
   lang:["Either one. We do the voice and the captions in Nepali or in English.","दुवै हुन्छ। आवाज र क्याप्सन नेपाली वा अंग्रेजीमा बनाउन सक्छौं।"],
   about:["We're Traction Labs, a small studio in Kathmandu. We make short video ads, websites, chatbots and AI automations for Nepali businesses.","हामी Traction Labs, काठमाडौंको सानो स्टुडियो। नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन, वेबसाइट, च्याटबट र एआई अटोमेसन बनाउँछौं।"],
@@ -65,11 +67,11 @@ const WANT = {web:'website', bot:'chatbot', auto:'automation'};   // also the le
 const MORE = {work:['story','product','motion','script'], story:['product','motion','price','script'], product:['story','motion','price','script'], motion:['work','price','script'],
   price:['script','monthly','time','contact'], time:['price','script','contact'], ai:['work','film','price'], film:['ai','work','script'], change:['price','time','script'],
   lang:['work','price','script'], about:['work','services','contact'], contact:['work','price','script'], free:['script','price'], lost:['work','services','script','contact'],
-  hi:['work','services','price','script'], services:['script','web','bot','auto'], sent:['work','story','contact']};
-const LABEL = {work:['Show me your ads','तपाईंका विज्ञापन देखाउनुहोस्'], story:['Show the film-style ads','फिल्मजस्ता विज्ञापन देखाउनुहोस्'], product:['Show a product ad','प्रडक्ट विज्ञापन देखाउनुहोस्'], motion:['Show motion graphics','मोसन ग्राफिक्स देखाउनुहोस्'],
+  hi:['work','services','price','script'], projects:['web','bot','auto','contact'], services:['projects','web','bot','auto'], sent:['work','story','contact']};
+const LABEL = {projects:['Show me something you built','तपाईंहरूले बनाएको देखाउनुहोस्'], work:['Show me your ads','तपाईंका विज्ञापन देखाउनुहोस्'], story:['Show the film-style ads','फिल्मजस्ता विज्ञापन देखाउनुहोस्'], product:['Show a product ad','प्रडक्ट विज्ञापन देखाउनुहोस्'], motion:['Show motion graphics','मोसन ग्राफिक्स देखाउनुहोस्'],
   price:['What does one ad cost?','एउटा विज्ञापनको कति पर्छ?'], script:['Give me 3 free ad ideas','मलाई ३ निःशुल्क आइडिया दिनुहोस्'], monthly:['Do you have monthly plans?','मासिक प्लान छ?'], services:['What else do you make?','अरू के बनाउनुहुन्छ?'], web:['I want a website','मलाई वेबसाइट चाहियो'], bot:['I want a chatbot','मलाई च्याटबट चाहियो'], auto:['I want an automation','मलाई अटोमेसन चाहियो'], time:['How fast is it ready?','कति दिनमा तयार हुन्छ?'],
   contact:['Talk to a person','मान्छेसँग कुरा गर्छु'], film:['Do I need to be filmed?','मलाई खिच्नुपर्छ?'], ai:['Is it made with AI?','एआईले बनाउनुहुन्छ?'], another:['Show me 3 other ideas','अरू ३ आइडिया देखाउनुहोस्'], copy:['Copy script','स्क्रिप्ट कपी']};
-const CHIP_ICON = {script:'pen', work:'play', story:'play', product:'play', motion:'play', price:'tag', monthly:'tag', services:'chat', web:'right', bot:'chat', auto:'clock', time:'clock', contact:'chat', film:'chat', ai:'chat'};
+const CHIP_ICON = {projects:'right', script:'pen', work:'play', story:'play', product:'play', motion:'play', price:'tag', monthly:'tag', services:'chat', web:'right', bot:'chat', auto:'clock', time:'clock', contact:'chat', film:'chat', ai:'chat'};
 const KIND = {story:['Funny story','रमाइलो कथा'], presenter:['Presenter','प्रस्तुतकर्ता']};   // the two sorts of ad, both at the Advanced price
 const WHO = [['young','Students and young people','विद्यार्थी र युवा'],['family','Families','परिवार'],['office','Office workers','अफिस जाने मान्छे'],['tourist','Tourists and visitors','पर्यटक र पाहुना'],['all','Everyone nearby','वरपरका सबै']];
 const EDGE = [['cheap','Cheaper','सस्तो'],['fast','Faster','छिटो'],['good','Better quality','राम्रो गुणस्तर'],['near','Closest','सबैभन्दा नजिक'],['only','Only one like it','यस्तो अरू छैन']];
@@ -136,7 +138,10 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) ENGINES.forEach((_, i
 
 // ---- the router: first match wins, so the specific questions sit above the broad ones ----
 const ROUTES = [
+  ['film', /\b(my|own|clone|cloning)\b.{0,20}\b(voice|face)\b(?! ?(cream|wash|pack|mask|serum|care|product))|voice.?clon|(मेरै|मेरो|आफ्नै).{0,12}(आवाज|अनुहार)/],
+  ['projects', /\btung\b|dream ?crafter|(your|past|previous|other|old) (projects?|websites?|sites?|products?|apps?)\b|(websites?|sites?|apps?|systems?|something|what) (that )?you('ve| have)? (made|built)|प्रोजेक्ट/],
   ['bot', /chat\s?-?bots?\b|auto.?reply|\bbots?\b|च्याटबट|च्याट बट/],
+  ['web', /\bback-?end\b|admin panel|(booking|order|stock|inventory|billing|management|hotel|school|clinic|pos|crm|erp) (system|software)|(do you (make|build)|can you (make|build)|(i|we) (need|want)|(make|build) me) (a |an |some )?(system|software|app)\b|सिस्टम|सफ्टवेयर|ब्याकएन्ड/],
   ['web', /web\s?-?(site|page|app)|landing page|\bblog|newsletter|online store|वेबसाइट|वेब साइट|ब्लग|न्युजलेटर/],
   ['auto', /automat|अटोमेसन|अटोमेशन|स्वचालित/],
   ['services', /\bservices?\b|what (else )?(do|can) you (do|make|offer|build)|what else|सेवा|के के (गर्|बनाउ)|अरू के/],
@@ -158,10 +163,11 @@ const ROUTES = [
   ['about', /who are you|about|traction|team|company|studio|where are you|तपाईं को|हामी को|कहाँ हुनुहुन्छ/],
   ['hi', /^(hi|hello|hey|yo|namaste|namaskar|hii+|नमस्ते|नमस्कार|हाई|हेलो)\b/],
 ];
+const PRICE = ROUTES.find(r => r[0] === 'price')[1];
 const route = s => { s = s.toLowerCase().trim(); return ROUTES.find(([, re]) => re.test(s))?.[0] || 'lost'; };
 // self-check (localhost only): a few real questions land where they should
 if (['localhost','127.0.0.1'].includes(location.hostname)) [['show me your cinematic stuff','story'],['How much is one ad?','price'],['I sell momos in Patan','sell'],['कति पर्छ?','price'],
-  ['do i need to be filmed','film'],['kati din lagcha','time'],['your whatsapp number?','contact'],['show me your works','work'],['namaste','hi'],['asdf','lost'],['motion graphics','motion'],['monthly plan?','monthly'],['I want a website for my shop','web'],['च्याटबट कति पर्छ?','bot'],['can you automate my replies','auto'],['what do you make?','services']]
+  ['do i need to be filmed','film'],['kati din lagcha','time'],['your whatsapp number?','contact'],['show me your works','work'],['namaste','hi'],['asdf','lost'],['motion graphics','motion'],['monthly plan?','monthly'],['I want a website for my shop','web'],['च्याटबट कति पर्छ?','bot'],['can you automate my replies','auto'],['what do you make?','services'],['can you use my own voice and face','film']]
   .forEach(([q, want]) => console.assert(route(q) === want, 'kat route', q, route(q), want));
 
 // ---- state: the whole chat lives in localStorage, so a reload keeps it ----
@@ -211,6 +217,10 @@ const CARDS = {
      [['Premium','प्रिमियम'],['from Rs. 6,000','रु. ६,००० देखि'],['A bigger story with more places and people, plus a 15-second short version. 18 scenes or more.','बढी ठाउँ र पात्र भएको ठूलो कथा, साथमा १५ सेकेन्डको छोटो भिडियो। १८ वा बढी दृश्य।']],
      [['Monthly','मासिक'],['Rs. 14,000/mo','रु. १४,०००/महिना'],['4 Advanced ads every month, a new one every week. Stop any time.','हरेक महिना ४ एडभान्स्ड विज्ञापन, हरेक हप्ता एउटा नयाँ। जहिले पनि रोक्न मिल्छ।']]]
      .forEach(([n, a, p, best]) => { const li = el('li', best ? 'best' : ''); li.append(el('b','', n[L]), el('strong','', gx(a[L])), el('p','', p[L])); ul.append(li); });
+    return ul; },
+  projects:() => { const ul = el('ul','contacts');
+    [['tung','Tung', L ? 'एआई मार्केटिङ इन्टर्न' : 'AI marketing intern'], ['dream-crafter','Dream Crafter', L ? 'ब्राउजरमै एआई भिडियो' : 'AI videos in the browser']]
+     .forEach(([id, name, sub]) => { const li = el('li'), a = el('a'); a.href = `/demo/${id}/`; a.target = '_blank'; a.rel = 'noopener'; a.append(el('b','', name), el('small','', sub)); li.append(a); ul.append(li); });
     return ul; },
   contact:() => { const ul = el('ul','contacts');
     [['wa', wa(L ? 'नमस्ते Traction Labs!' : 'Namaste Traction Labs!'), 'WhatsApp', '+977 971-4806425'], ['phone','tel:+9779714806425', L ? 'फोन' : 'Call', '+977 971-4806425'],
@@ -400,6 +410,8 @@ $('#ask').onsubmit = e => { e.preventDefault(); const v = input.value.trim();
 };
 function local(v) {   // Kat's own keyword router, used when Claude is off
   let key = route(v);
+  // "how much is a website?": the price comes after a meeting, never the ad packages
+  if ((WANT[key] || S.want) && PRICE.test(v.toLowerCase()) && /\?|how much|kati|कति/i.test(v)) { if (WANT[key]) { S.want = key; S.kind = WANT[key]; } me(v); say(tx('quote')).then(() => { S.step = 'need'; save(); step(); }); return; }
   if (S.want && !(v.includes('?') && ['price','time','contact','work','services'].includes(key))) return needed(v);
   if (key === 'lost' && !S.log.length && !v.includes('?')) key = 'sell';   // the first thing typed is most likely the business
   // mid-script, typed text is the answer unless it is clearly a question for Kat
