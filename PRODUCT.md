@@ -9,10 +9,14 @@ web
 ## Stack
 Plain static HTML/CSS/JS on a Cloudflare Worker (tractionlabs.tech, ./deploy.sh). worker.js adds /api/script (Kat via Claude, `@anthropic-ai/sdk`), /api/lead (D1 `tractionlabs-leads`) and the private /leads page.
 
+**Kat's brains** (worker.js `BRAINS`), first one with a key wins: DeepSeek (`DEEPSEEK_API_KEY`, `deepseek-flash`, thinking off), Gemini, Claude. Visitors in Europe always get Claude. What he knows beyond the prompt comes from `knowledge/` (`uv run knowledge.py`).
+
 ## Users
 Owners of small and local businesses in Nepal (car rentals, cafes, gyms, shops, clinics), usually on a phone, arriving from a DM, Reel or WhatsApp message. They want to know who Traction Labs is, what they would get, and how to talk to someone.
 
 ## Product Purpose
+**Since 2026-12-28 (owner Lokesh): not only video.** We also make websites (simple/static, or one the client updates: blog, newsletter, products, booking), chatbots that answer from the client's PDFs in any language, and AI automations. Page: /services, text in pages.py. Video ads stay first and keep their fixed prices. **Websites, chatbots and automations have no price yet:** the site says "one exact price before you pay". Do not write a number, a number of days or a guarantee for them until the owner gives one.
+
 Traction Labs is an **ad studio** (owner, 2026-12-15): we study the business, write the sales script and make the finished vertical ad (Reels, TikTok, Facebook). Not a full marketing team. The script is always included, never sold alone. Success = a lead from Kat (WhatsApp number or email, business name optional) that the owner follows up.
 
 ## Positioning

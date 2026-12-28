@@ -18,6 +18,8 @@ Host Grotesk for English, Anek Devanagari for Nepali. Headlines weight 600, tigh
 ## Layout
 Shutter intro (first visit) > Kat + headline + ask box + seed chips > four ads > 10+ clients > Yatra Rental > what we make (story, product, motion) > facts > process (idea A/B/C, storyboard + exact price, preview) > prices > reviews > questions > footer. Kat chat = dialog#chat (side panel on desktop, full screen on phones). Rounded corners (1rem), round buttons. Phone: ads are a swipe row, services are a list with small clips.
 
+"What we make" (`.sv`, right after the hero): four different cards, never four equal ones: a clip (ads), our own site as screenshots (websites), a chat in two languages (chatbots), when > then rows (automations). Screenshots in media/services are our real pages: take them again when the hero changes. The share picture media/share.jpg names all four services.
+
 ## Motion
 Shutter intro: roll-up about 1.2 s, first visit only (localStorage tl_intro), tap to skip. Kat (SVG clapperboard, kat.js) moods: idle, wave, talk, think, yay; blinks; pupils follow the pointer on the hero.
 The four ads deal out once on load. Loops run only while visible and stop behind the player. Reduced motion or data saver: nothing plays by itself.
