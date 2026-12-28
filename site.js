@@ -237,7 +237,7 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
   const play = () => { steps.forEach(s => s.classList.remove('on')); si = (si + 1) % 4; void steps[si].offsetWidth; steps[si].classList.add('on'); };
   const rv = new IntersectionObserver(es => es.forEach(e => { const n = e.target;
     if (n.classList.contains('how-bento')) { clearInterval(timer); if (e.isIntersecting) { n.classList.add('in'); if (si < 0) play(); timer = setInterval(play, 3200); } return; }
-    if (!e.isIntersecting) return; n.classList.add('in'); rv.unobserve(n); n.querySelectorAll('[data-count]').forEach(count); }), {threshold:.2});
+    if (!e.isIntersecting) return; n.classList.add('in'); rv.unobserve(n); n.querySelectorAll('[data-count]').forEach(count); }), {rootMargin:'0px 0px -20% 0px'});   // not a threshold: a section taller than 5 phone screens never gets 20% visible
   if (!calm) $$('.below h2, .below .lede, .sv, .strip, .strip-note, .how-bento, .gallery, .incl-wrap, .plans, .faq-grid, .end .wrap').forEach(n => { n.classList.add('rv'); rv.observe(n); });
   $$('.strip dt, .r-total b').forEach(n => n.dataset.count = ''); }
 $$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); watcher.observe(v); });

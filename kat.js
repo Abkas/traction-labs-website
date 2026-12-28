@@ -365,7 +365,7 @@ const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}
 const sellOf = () => S.need || S.sell || S.log.find(m => m.k === 'me')?.text || '';
 const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np',
   kind:S.kind === 'monthly' || Object.values(WANT).includes(S.kind) ? S.kind : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
-  .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; save(); } return r.ok; }, () => false);
+  .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; S.told = S.kind; save(); } return r.ok; }, () => false);
 
 // ---- Kat with Claude: /api/chat streams his reply; [[...]] tags at the end are things to show ----
 let noAI = false;   // no API key or daily cap: scripted Kat for the rest of this visit
@@ -391,7 +391,7 @@ async function talk(v) {
   let next = [];
   for (const [k, a] of tags) {
     if (k === 'show' && CARDS[a]) { card(a); if (a === 'price') KAT.scene('price'); }
-    else if (k === 'form') { if (Object.values(WANT).includes(a)) S.kind = a; if (!S.phone && !S.email) S.step = 'lead'; save(); }
+    else if (k === 'form') { if (Object.values(WANT).includes(a)) S.kind = a; if (!S.phone && !S.email) S.step = 'lead'; else if (S.kind === a && S.told !== a) sendLead(S.name || '', {phone:S.phone, email:S.email}); save(); }   // number already known: the team still hears about the new wish, once
     else if (k === 'chips') next = a.split('|').map(x => x.trim()).filter(Boolean).slice(0, 3); }
   if (S.step === 'lead') return step();
   chips(next.length ? next.map(x => [x, () => talk(x)]) : ['work','price'].map(ask));

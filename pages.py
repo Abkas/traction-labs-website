@@ -185,7 +185,7 @@ END.replace('Your ad starts with one message.', 'What do you need?').replace('Te
 # shortcut: items the owner hasn't decided are shown with class "todo" (highlighted); remove before going live
 TODO = lambda t: f'{t}'
 # True = DEEPSEEK_API_KEY is in the worker (owner said so 2026-12-28). Without that key set it to False and run this file: the privacy page must name who reads the chats.
-DEEPSEEK = True
+DEEPSEEK = False   # 2026-12-28: `wrangler secret list` has no DEEPSEEK_API_KEY yet
 _ds = lambda on, off='': on if DEEPSEEK else off
 UPDATED = '28 December 2026'
 
