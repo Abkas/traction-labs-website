@@ -1,0 +1,12 @@
+/* The strip takes the first 32px; the app gets the rest of the screen. */
+#demo-strip { position: fixed; inset: 0 0 auto; z-index: 60; height: 32px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #101011; color: #f4f4f2; font: 500 12.5px/1 "Geist Variable", system-ui, sans-serif; white-space: nowrap; pointer-events: auto; }
+#demo-strip span { overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+#demo-strip a { flex: none; color: #c8ff3d; font-weight: 600; text-decoration: none; padding: 9px 0; }
+#demo-strip a:hover, #demo-strip a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+#root { padding-top: 32px; } /* not on body: an open dialog resets the body padding */
+#root .h-svh { height: calc(100svh - 32px); }
+#root .min-h-svh { min-height: calc(100svh - 32px); }
+@media (max-width: 1023px) { #root aside.fixed { top: 32px; } } /* the chat panel covers the page on a phone, not the strip */
+[data-slot="dialog-content"] { top: calc(50% + 16px); max-height: calc(100svh - 56px); }
+@media (max-width: 400px) { #demo-strip { font-size: 11.5px; padding: 0 10px; gap: 8px; } }
+#root form > .fixed.bottom-5 { bottom: 112px; } /* "Unsaved changes" sits behind the dock otherwise */
