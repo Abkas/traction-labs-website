@@ -138,7 +138,10 @@ split('Where we are', '<p>Kathmandu, Nepal. We work online, so there\'s no need 
 
 # shortcut: items the owner hasn't decided are shown with class "todo" (highlighted); remove before going live
 TODO = lambda t: f'{t}'
-UPDATED = '26 December 2026'
+# True = DEEPSEEK_API_KEY is in the worker (2026-12-28). Take the key out: set it to False and run this file. The privacy page must name who reads the chats.
+DEEPSEEK = True
+_ds = lambda on, off='': on if DEEPSEEK else off
+UPDATED = '28 December 2026'
 
 privacy = f'''<div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -158,9 +161,11 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>What we collect</h2>
 <h3>What you tell Kat</h3>
-<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to the AI that writes for Kat: Google Gemini, or Claude by Anthropic. More under "AI and your answers".</p>
+<p>When you chat with Kat, your answers (what you sell, who buys it, what makes you different, what you want people to do, and your language) are sent to our server and to the AI that writes for Kat: Google Gemini, {_ds('DeepSeek, ')}or Claude by Anthropic. More under "AI and your answers".</p>
 <h3>Details you send us</h3>
 <p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
+<h3>Your voice and face, if you want them in your ad</h3>
+<p>If you ask us to put your own voice or face in an ad, we keep the recording and photos you send, and the AI tools we make the ad with get them. We use them only for the ads you order. Write to us and we delete them.</p>
 <h3>A visit counter</h3>
 <p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
 <h3>What stays in your browser</h3>
@@ -171,19 +176,20 @@ privacy = f'''<div class="wrap narrow">
 <h2>How we use it</h2>
 <ul>
 <li>To write your ad script.</li>
-<li>To reply to you, quote a price and make your ad.</li>
+<li>To reply to you, quote a price and make what you order.</li>
 <li>To keep the site working and safe from abuse.</li>
 </ul>
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
 
 <h2>AI and your answers</h2>
 <p>Kat's replies and scripts are written by Gemini, an AI model made by Google. We use Google's free service, so Google may use what you type to Kat to improve its products, and people at Google may read it (<a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Google's terms</a>). We take out phone numbers and email addresses before we send it.</p>
-<p>If Gemini isn't available, or you are in the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein, your answers go to Claude, an AI model made by Anthropic, under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If no AI is available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
+{_ds('<p>When Gemini is busy or at its limit, Kat uses DeepSeek, an AI model made by a company in China. What you type to Kat is then sent to DeepSeek and stored in China (<a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">DeepSeek&#39;s privacy policy</a>). We take out phone numbers and email addresses before we send it.</p>')}
+<p>If {_ds('neither is available', "Gemini isn't available")}, or you are in the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein, your answers go to Claude, an AI model made by Anthropic, under <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and commercial terms. If no AI is available, a simpler writer on our own server makes the script instead. Please don't type passwords, ID numbers or other private details into the chat: Kat doesn't need them.</p>
 
 <h2>Who else handles data</h2>
 <ul>
 <li><b>Cloudflare</b> hosts this site and stores the details you send us.</li>
-<li><b>Google</b> (Gemini) and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
+<li><b>Google</b> (Gemini){_ds(', <b>DeepSeek</b>')} and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
 <li><b>Google Fonts</b> serves our fonts, so Google sees your browser's request for them.</li>
 <li><b>Meta</b> (WhatsApp, Instagram, Facebook), only if you message us there.</li>
 </ul>
@@ -214,7 +220,7 @@ privacy = f'''<div class="wrap narrow">
 terms = f'''<div class="wrap narrow">
 <p class="eyebrow">Terms</p>
 <h1>Terms of service</h1>
-<p class="fine">Last updated 26 December 2026</p>
+<p class="fine">Last updated {UPDATED}</p>
 
 <h2>The agreement</h2>
 <p>These terms are between you and Traction Labs, {TODO("a business based in Kathmandu, Nepal")}. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
@@ -242,6 +248,9 @@ terms = f'''<div class="wrap narrow">
 
 <h2>What you give us</h2>
 <p>You may send us your logo, photos, product details, music or other material. You confirm you have the right to use it, and you allow us to use it to make your ad. You're responsible for the claims your ad makes about your business, such as prices, offers and results.</p>
+
+<h2>Your voice and your face</h2>
+<p>If you want your own voice or face in the ad, we copy them with AI from the recording and photos you send. Send only your own, or those of a person who has agreed to it. We use them only for the ads you order, and delete them when you ask.</p>
 
 <h2>AI-made scenes</h2>
 <p>We make most scenes with AI tools, then write, edit and finish the ad ourselves. AI scenes are made up: people, places and objects in them may not be real. We check every ad before sending it, but tell us if anything looks wrong and we'll fix it within your rounds of changes.</p>
