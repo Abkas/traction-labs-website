@@ -24,6 +24,7 @@ We write the script and make the whole ad, without a film crew or shoot day.
 - **The way an ad is sold:** 3 free ideas (A, B, C) > they pick one > storyboard with pictures and one exact price > 50% > preview in 48 h. Kat does the ideas and a free script for the picked one (`/api/ideas`, then `/api/script`); the team makes the storyboard and sends it on WhatsApp.
 - No scarcity lines ("only N a week"): the team has no real limit. Urgency only from real dated offers. Offer plan: video_reference/business/offer/01_hormozi_offer.md.
 - 50% advance, watermarked preview, 2 rounds of small changes free, rest paid before the final file.
+- Refunds (owner, 2026-12-29; full text on /refund): paid within 7 days after they ask, no second 50% if they cancel after work started, unstarted ads of a monthly plan are refunded.
 - Vertical 9:16, 1080x1920. Nepali or English.
 - Site must work in English and Nepali (switch).
 - Main CTA is Kat, never "book a call" or WhatsApp (owner, 2026-12-15): "Get 3 free ideas" (2026-12-26, was "Get my free ad script"). Kat is a Claude chat (worker /api/chat, Opus 5.5, streams word by word, English or Nepali): asks what they sell + at most 3 questions, gives 3 ideas (two funny stories and a presenter), writes a free script for the picked one (no free video), then asks for a WhatsApp number or email for the storyboard and price. Without an API key or past the daily cap, Kat falls back to the scripted router (formula ideas + script). The owner decides per lead whether to make a demo.

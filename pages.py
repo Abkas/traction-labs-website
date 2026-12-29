@@ -281,7 +281,7 @@ terms = f'''<div class="wrap narrow">
 <p>{WA} · {MAIL}</p>
 </div>'''
 
-# The same promises as the terms and the home page, no new ones. Not decided by the owner yet, so not on the page: how many days a refund takes, the second 50% after a late cancel, and unused ads in a monthly plan.
+# The same promises as the terms and the home page, plus three the owner decided 2026-12-29: paid within 7 days, no second 50% after a late cancel, unstarted ads of a monthly plan are refunded.
 refund = f'''<div class="wrap narrow">
 <p class="eyebrow">Refunds</p>
 <h1>Refund policy</h1>
@@ -292,6 +292,7 @@ refund = f'''<div class="wrap narrow">
 <li>Cancel before we start: you get your full advance back.</li>
 <li>Don't love the first preview: we remake it from scratch once, free.</li>
 <li>We can't deliver your ad: you get back what you paid.</li>
+<li>We send refunds within 7 days after you ask.</li>
 <li>The 3 ideas and the script are free, so there is nothing to refund there.</li>
 </ul>
 
@@ -305,7 +306,8 @@ refund = f'''<div class="wrap narrow">
 <tr><td>You cancel before we start work</td><td>Your full advance back</td></tr>
 <tr><td>We can't deliver your ad</td><td>Everything you paid for it</td></tr>
 <tr><td>You don't love the first preview</td><td>A free remake, once</td></tr>
-<tr><td>You cancel after work has started</td><td>No refund of the advance, it pays for the work done</td></tr>
+<tr><td>You cancel after work has started</td><td>No refund of the advance, it pays for the work done. You don't owe the second 50%</td></tr>
+<tr><td>You stop a monthly plan early</td><td>Your money back for the ads we haven't started</td></tr>
 </tbody>
 </table>
 
@@ -313,13 +315,13 @@ refund = f'''<div class="wrap narrow">
 <p>Most problems are small. Two rounds of small changes, like text, captions, music or timing, are included (three with Premium). If something looks wrong, tell us and we fix it within those rounds.</p>
 
 <h2>Monthly plan</h2>
-<p>You can stop a monthly plan any time.</p>
+<p>You can stop a monthly plan any time. If you've already paid for ads we haven't started, we refund those ads.</p>
 
 <h2>How you get your ad</h2>
 <p>There is nothing to ship. The first preview comes within 48 hours of the advance (bigger ads can take longer, and we tell you before you agree). After the second payment we send you the final video file online.</p>
 
 <h2>How to ask for a refund</h2>
-<p>Write to us on {WA}, or at {MAIL}. Tell us your business name, which ad it is about and how you paid.</p>
+<p>Write to us on {WA}, or at {MAIL}. Tell us your business name, which ad it is about and how you paid. If a refund is due, we send it within 7 days after you ask.</p>
 
 <p>This page goes together with our <a href="/terms">terms of service</a>.</p>
 </div>'''
