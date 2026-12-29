@@ -21,6 +21,7 @@ const T = {
   ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।"],
   film:["No filming needed. Nobody comes with a camera. Photos of your shop, your products and your logo help us make it look like yours. You can be in it too: send a voice recording and photos, and we use your own voice (cloned with AI), your face and your shop or office.","भिडियो खिच्नु पर्दैन। कोही क्यामेरा लिएर आउँदैन। पसल, सामान र लोगोको फोटो दिनुभयो भने विज्ञापन तपाईंकै जस्तो देखिन्छ। तपाईं आफैं पनि देखिन सक्नुहुन्छ: आवाजको रेकर्ड र फोटो पठाउनुहोस्, तपाईंकै आवाज (एआईले क्लोन गरेको), अनुहार र पसल वा अफिस राख्छौं।"],
   change:["You see a preview before the final file. Two rounds of small changes are included, three with Premium.","अन्तिम फाइलअघि प्रिभ्यू हेर्नुहुन्छ। दुई पटकसम्म साना परिवर्तन समावेश छ, प्रिमियममा तीन पटक।"],
+  refund:["If you cancel before we start, you get the full advance back. After we start, the advance pays for the work done, but you don't owe the other 50%. If we can't deliver your ad, you get back everything you paid. On a monthly plan, you get your money back for the ads we haven't started. If a refund is due, we send it within 7 days after you ask.","काम सुरु हुनुअघि रद्द गर्नुभयो भने पूरै अग्रिम फिर्ता हुन्छ। काम सुरु भएपछि अग्रिम फिर्ता हुँदैन, तर बाँकी ५०% तिर्नु पर्दैन। हामीले विज्ञापन दिन सकेनौं भने तिरेको सबै पैसा फिर्ता। मासिक प्लानमा सुरु नभएका विज्ञापनको पैसा फिर्ता हुन्छ। फिर्ता हुने पैसा तपाईंले भनेको ७ दिनभित्र पठाउँछौं।"],
   lang:["Either one. We do the voice and the captions in Nepali or in English.","दुवै हुन्छ। आवाज र क्याप्सन नेपाली वा अंग्रेजीमा बनाउन सक्छौं।"],
   about:["We're Traction Labs, a small studio in Kathmandu. We write and make short video ads for Nepali businesses, from the script to the final cut.","हामी Traction Labs, काठमाडौंको सानो स्टुडियो। नेपाली व्यवसायका लागि स्क्रिप्टदेखि अन्तिम भिडियोसम्म छोटा विज्ञापन लेख्छौं र बनाउँछौं।"],
   contact:["Talk to the team any time:","टिमसँग जुनसुकै बेला कुरा गर्नुहोस्:"],
@@ -63,7 +64,7 @@ if (document.documentElement.dataset.region === 'global') {
 const MENU = [['script'],['work'],['price'],['film']];
 const WANT = {web:'website', bot:'chatbot', auto:'automation'};   // also the lead's kind
 const MORE = {work:['story','product','motion','script'], story:['product','motion','price','script'], product:['story','motion','price','script'], motion:['work','price','script'],
-  price:['script','monthly','time','contact'], time:['price','script','contact'], ai:['work','film','price'], film:['ai','work','script'], change:['price','time','script'],
+  price:['script','monthly','time','contact'], time:['price','script','contact'], ai:['work','film','price'], film:['ai','work','script'], change:['price','time','script'], refund:['contact','price','script'],
   lang:['work','price','script'], about:['work','price','contact'], contact:['work','price','script'], free:['script','price'], lost:['work','price','script','contact'],
   hi:['work','story','price','script'], sent:['work','story','contact']};
 const LABEL = {work:['Show me your ads','तपाईंका विज्ञापन देखाउनुहोस्'], story:['Show the film-style ads','फिल्मजस्ता विज्ञापन देखाउनुहोस्'], product:['Show a product ad','प्रडक्ट विज्ञापन देखाउनुहोस्'], motion:['Show motion graphics','मोसन ग्राफिक्स देखाउनुहोस्'],
@@ -136,6 +137,7 @@ if (['localhost','127.0.0.1'].includes(location.hostname)) ENGINES.forEach((_, i
 
 // ---- the router: first match wins, so the specific questions sit above the broad ones ----
 const ROUTES = [
+  ['refund', /refund|money.?back|(?<!noise.?)\bcancel|रिफन्ड|फिर्ता|रद्द|(paisa|rakam) (firta|phirta)/],
   ['film', /\b(my|own|clone|cloning)\b.{0,20}\b(voice|face)\b(?! ?(cream|wash|pack|mask|serum|care|product))|voice.?clon|(मेरै|मेरो|आफ्नै).{0,12}(आवाज|अनुहार)/],
   ['work', /(your|past|previous|other|old) (projects?|products?)|प्रोजेक्ट/],
   ['bot', /chat\s?-?bots?\b|auto.?reply|\bbots?\b|च्याटबट|च्याट बट/],
@@ -165,7 +167,8 @@ const PRICE = ROUTES.find(r => r[0] === 'price')[1];
 const route = s => { s = s.toLowerCase().trim(); return ROUTES.find(([, re]) => re.test(s))?.[0] || 'lost'; };
 // self-check (localhost only): a few real questions land where they should
 if (['localhost','127.0.0.1'].includes(location.hostname)) [['show me your cinematic stuff','story'],['How much is one ad?','price'],['I sell momos in Patan','sell'],['कति पर्छ?','price'],
-  ['do i need to be filmed','film'],['kati din lagcha','time'],['your whatsapp number?','contact'],['show me your works','work'],['namaste','hi'],['asdf','lost'],['motion graphics','motion'],['monthly plan?','monthly'],['I want a website for my shop','web'],['च्याटबट कति पर्छ?','bot'],['can you automate my replies','auto'],['what do you make?','about'],['can you use my own voice and face','film']]
+  ['do i need to be filmed','film'],['kati din lagcha','time'],['your whatsapp number?','contact'],['show me your works','work'],['namaste','hi'],['asdf','lost'],['motion graphics','motion'],['monthly plan?','monthly'],['I want a website for my shop','web'],['च्याटबट कति पर्छ?','bot'],['can you automate my replies','auto'],['what do you make?','about'],['can you use my own voice and face','film'],
+  ['how long does a refund take?','refund'],['If I cancel after you start, do I get my money back?','refund'],['can I cancel the monthly plan?','refund'],['पैसा फिर्ता हुन्छ?','refund'],['paisa firta huncha?','refund'],['I sell noise cancelling headphones','sell']]
   .forEach(([q, want]) => console.assert(route(q) === want, 'kat route', q, route(q), want));
 
 // ---- state: the whole chat lives in localStorage, so a reload keeps it ----
@@ -409,7 +412,7 @@ function local(v) {   // Kat's own keyword router, used when Claude is off
   if (S.want && !(v.includes('?') && ['price','time','contact','work'].includes(key))) return needed(v);
   if (key === 'lost' && !S.log.length && !v.includes('?')) key = 'sell';   // the first thing typed is most likely the business
   // mid-script, typed text is the answer unless it is clearly a question for Kat
-  if (FLOW.includes(S.step) && (S.step === 'sell' || !['price','work','story','product','motion','contact','time','film','ai','monthly','web','bot','auto'].includes(key) || !/\?|show|kati|कति/.test(v.toLowerCase()))) return reply(v);
+  if (FLOW.includes(S.step) && (S.step === 'sell' || !['price','work','story','product','motion','contact','time','film','ai','monthly','refund','web','bot','auto'].includes(key) || !/\?|show|kati|कति/.test(v.toLowerCase()))) return reply(v);
   me(v); answer(key, v);
 }
 input.addEventListener('focus', () => KAT.mood('think')); input.addEventListener('blur', () => KAT.mood('idle'));
