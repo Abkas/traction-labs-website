@@ -244,7 +244,7 @@ if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) { const mag
   up.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('.top a').focus({preventScroll:true}); }; addEventListener('scroll', end, {passive:true}); end(); }
 // ---- the first screen: our own demo ads; client work stays in the reel below ----
 // shortcut: same hero ads on both sites, switch the global one to English ads once they are made
-['shirt','farewell','chiya'].forEach(id => $('#heroReels').append(adCard(ADS.find(a => a.id === id))));
+$('#heroReels').replaceChildren(...['shirt','farewell','chiya'].map(id => adCard(ADS.find(a => a.id === id))));
 document.addEventListener('kat', () => { window.makeKat($('#endKat')).mood('wave'); window.makeKat($('#kbKat')); }, {once:true});
 // buttons below that hand over to Kat
 $$('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));

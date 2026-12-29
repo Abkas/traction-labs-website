@@ -338,6 +338,8 @@ privacy, terms, refund = legal(privacy), legal(terms), legal(refund)
 import json as _json
 _ads = _json.loads(_re.sub(r'([{,]\s*)(\w+):', r'\1"\2":', _re.search(r'const ADS = (\[.*?\]);', (root/'site.js').read_text(), _re.S).group(1).replace("'", '"')).replace(',\n]', ']'))
 assert _ads and all('id' in a for a in _ads), 'ADS list not parsed'
+_hero = re.search(r'id="heroReels">.*?</div>', idx, re.S).group(0)
+assert [i for i in re.findall(r"'([\w-]+)'", re.search(r"#heroReels'\)\.replaceChildren\(\.\.\.\[(.*?)\]", (root/'site.js').read_text()).group(1)) if f'clips/{i}.webp' not in _hero or next(a for a in _ads if a['id'] == i)['title'][0] not in _hero] == [], 'first ads in np.html and site.js differ'
 _ads.sort(key=lambda a: a['tag'][0] == 'Client')
 _card = lambda a: f'''<li><video controls playsinline preload="none" poster="work/{a['id']}.jpg"><source src="work/{a['id']}-720.mp4" media="(max-width:720px)"><source src="work/{a['id']}.mp4"></video>
 <span class="tag{' client' if a['tag'][0]=='Client' else ''}">{a['tag'][0]}</span><b>{a['title'][0]}</b><small>{a['who'][0]} · {a['len']}</small></li>'''
