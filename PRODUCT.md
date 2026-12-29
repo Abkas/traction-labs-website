@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Plain static HTML/CSS/JS on a Cloudflare Worker (tractionlabs.tech, ./deploy.sh). worker.js adds /api/script (Kat via Claude, `@anthropic-ai/sdk`), /api/lead (D1 `tractionlabs-leads`) and the private /leads page.
+Plain static HTML/CSS/JS on a Cloudflare Worker (tractionlabs.tech, ./deploy.sh). worker.js adds /api/script (Kat via Claude, `@anthropic-ai/sdk`), /api/lead (D1 `tractionlabs-leads`) /api/hit (visit and step totals, no cookies, so no banner) and the private /leads page, which shows both.
 
 ## Users
 Owners of small and local businesses in Nepal (car rentals, cafes, gyms, shops, clinics), usually on a phone, arriving from a DM, Reel or WhatsApp message. They want to know who Traction Labs is, what they would get, and how to talk to someone.

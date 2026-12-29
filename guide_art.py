@@ -3,7 +3,7 @@
 import re
 P = lambda l, en, ne: en if l == 'en' else ne
 IMG = lambda n, alt='': f'<img src="/media/guides/{n}.jpg" alt="{alt}" loading="lazy" width="600" height="1066">'
-CLIP = lambda n: f'<video src="/clips/{n}.mp4" poster="/clips/{n}.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>'
+CLIP = lambda n: f'<video src="/clips/{n}.mp4" poster="/clips/{n}.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>'
 demo = lambda l: P(l, 'Clip: our demo ad', 'क्लिप: हाम्रो डेमो विज्ञापन')
 
 def top(slug, l):

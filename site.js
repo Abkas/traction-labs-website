@@ -1,7 +1,7 @@
 // ---- things the team edits ----
 const PHONE = '9779714806425';
 
-// The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .jpg (short silent loop and its still).
+// The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .webp (short silent loop and its still).
 // kind: story | product. Made-up shops must say "Demo".
 // g:1 = an ad for the global site (tractionlabs.tech); the rest show on the Nepal site (/np).
 const ADS = [
@@ -38,7 +38,7 @@ const NE = {rGo:'ग्लोबल साइट', toTop:'माथि जान
   inclE:'भुक्तानी', faqMore:'अरू केही? क्याटलाई सोध्नुहोस्',
   skip:'च्याटमा जानुहोस्', h1:'बिक्री बढाउने विज्ञापन, हामी लेखिदिन्छौं र बनाइदिन्छौं।',
   hiA:'नमस्ते, म', hiK:'क्याट', sub:'के बेच्नुहुन्छ भन्नुहोस्। म ३ वटा विज्ञापन आइडिया निःशुल्क दिन्छु।',
-  nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nGuides:'गाइड', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू',
+  nHow:'कसरी काम गर्छ', nWork:'हाम्रा विज्ञापन', nPrices:'मूल्य', nGuides:'गाइड', nAbout:'हाम्रोबारे', nContact:'सम्पर्क', nPrivacy:'गोपनीयता', nTerms:'सर्तहरू', nRefund:'रकम फिर्ता',
   howE:'कसरी काम गर्छ', howH:'एउटा म्यासेजदेखि तयार विज्ञापनसम्म।',
   s1:'के बेच्नुहुन्छ, क्याटलाई भन्नुहोस्।', s1p:'तीन छोटा प्रश्न: को किन्छ, तपाईंकहाँ नै किन, अनि ग्राहकले के गर्ने।',
   s2:'३ निःशुल्क आइडियाबाट एउटा रोज्नुहोस्।', s2p:'रमाइलो कथा, वा सिधै बुझाउने प्रस्तुतकर्ता।',
@@ -113,7 +113,7 @@ addEventListener('pointermove', e => { if (raf) return; raf = requestAnimationFr
   const k = v => Math.max(-1, Math.min(1, v / 400)); KAT.look(k(e.clientX - r.left - r.width/2), k(e.clientY - r.top - r.height/2)); }); }, {passive:true});
 
 // ---- silent loops: play only while on screen and while the player is shut ----
-const loop = clip => { const v = el('video'); v.dataset.loop = clip; v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.poster = `clips/${clip}.jpg`; v.tabIndex = -1; v.setAttribute('aria-hidden','true'); return v; };
+const loop = clip => { const v = el('video'); v.dataset.loop = clip; v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.poster = `clips/${clip}.webp`; v.tabIndex = -1; v.setAttribute('aria-hidden','true'); return v; };
 const onScreen = new Set();
 function sync() { $$('[data-loop]').forEach(v => { const go = !calm && !$('#player').open && onScreen.has(v) && v.isConnected;
   if (go) { if (!v.getAttribute('src')) v.src = `clips/${v.dataset.loop}.mp4`; v.play().catch(() => {}); } else v.pause(); }); }
@@ -139,7 +139,7 @@ function shutPlayer() { if (player.classList.contains('closing')) return;
 function play(id, card) { const a = ADS.find(x => x.id === id); if (!a) return;
   $('#pTitle').textContent = a.title[L]; $('#pWho').textContent = `${a.who[L]}, ${L ? neNum(a.len) : a.len}`; $('#pWa').dataset.like = a.id;
   pHeart.set(a.id); from = calm ? null : card; player.classList.toggle('shared', !!from);
-  film.poster = from ? `clips/${a.id}.jpg` : `work/${a.id}.jpg`; film.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; player.showModal(); if (from) { film.animate([fromCard(), flat], {duration:460, easing:EASE}); from.style.visibility = 'hidden'; } root.classList.add('locked'); sync(); film.play().catch(() => {}); }
+  film.poster = from ? `clips/${a.id}.webp` : `work/${a.id}.jpg`; film.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; player.showModal(); if (from) { film.animate([fromCard(), flat], {duration:460, easing:EASE}); from.style.visibility = 'hidden'; } root.classList.add('locked'); sync(); film.play().catch(() => {}); }
 $('#close').onclick = shutPlayer;
 player.onclick = e => { if (e.target === player) shutPlayer(); };
 player.oncancel = e => { if (e.target === player) { e.preventDefault(); shutPlayer(); } };
@@ -224,7 +224,7 @@ $$('[data-clip]').forEach(b => { const v = loop(b.dataset.clip); b.append(v); wa
 const bar = $('.top'), onScroll = () => bar.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
 // ---- Kat lives in a bubble at the bottom right: a panel on wide screens, full screen on phones ----
 { const box = $('#stage'), fab = $('#katFab'), tease = $('#katTease');
-  const open = () => { if (box.classList.contains('open')) return; box.classList.add('open'); box.inert = false; fab.ariaExpanded = 'true'; tease.hidden = true; store.set('tl_tease', '1');
+  const open = () => { if (box.classList.contains('open')) return; hit('kat'); box.classList.add('open'); box.inert = false; fab.ariaExpanded = 'true'; tease.hidden = true; store.set('tl_tease', '1');
     if (phone.matches) root.classList.add('locked'); const log = $('#log'); log.scrollTop = log.scrollHeight; if (!phone.matches) $('#askIn').focus({preventScroll:true}); };
   const shut = () => { box.classList.remove('open'); box.inert = true; fab.ariaExpanded = 'false'; root.classList.remove('locked'); fab.focus({preventScroll:true}); };
   window.katOpen = open;

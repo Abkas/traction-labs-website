@@ -2,14 +2,14 @@
 """Make motion/<piece>/live.html from motion/<piece>/index.html (the HyperFrames composition).
 
 live.html = the same markup, CSS and GSAP timeline, played in a browser in a 9:16 box:
-GSAP inlined (no network), fonts from Google Fonts, tap restarts, reduced motion shows the poster frame.
+GSAP inlined (no network), fonts from /fonts, tap restarts, reduced motion shows the poster frame.
 Usage: python3 build_live.py 01-word-roll [02-... ...]   (no args = every piece)
 """
 import pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
 GSAP = (HERE / "_shared/gsap.min.js").read_text()
-FONTS = "https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&family=Host+Grotesk:wght@400..700&display=swap"
+FONTS = "/fonts/fonts.css?v=629586b9"
 
 PLAYER = """<style>
 html,body{margin:0;height:100%;background:transparent;overflow:hidden}
@@ -37,7 +37,7 @@ def build(piece: str) -> None:
     d = HERE / piece
     src = (d / "index.html").read_text()
     style = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
-    style = re.sub(r"@font-face\s*{[^}]*}\s*", "", style)  # Google Fonts serves the same families
+    style = re.sub(r"@font-face\s*{[^}]*}\s*", "", style)  # /fonts/fonts.css has the same families
     style = re.sub(r"html, body \{[^}]*\}", "", style)
     style = style.replace("#root {", "#lv-stage #root {")
     body = re.search(r"<body>(.*?)</body>", src, re.S).group(1)
@@ -50,7 +50,6 @@ def build(piece: str) -> None:
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title.group(1) if title else piece}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 {PLAYER}
 <style>{style}</style>

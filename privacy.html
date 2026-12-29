@@ -16,10 +16,17 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&amp;family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="/style.css?v=50969d6e">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=629586b9">
+<link rel="stylesheet" href="/style.css?v=65b8c039">
+<script id="hit">
+// counts visits and steps as daily totals (worker.js, /api/hit): no cookie, nothing kept in the browser
+{ const r = document.referrer && new URL(document.referrer), inside = r && r.host === location.host, seen = {};
+  window.tlSrc = new URLSearchParams(location.search).get('utm_source') || (inside ? r.pathname : r ? r.host : 'direct');
+  window.hit = step => { if (!seen[step]) navigator.sendBeacon?.('/api/hit', JSON.stringify({step, src:tlSrc})); seen[step] = 1; };
+  if (!inside) hit('visit');
+  addEventListener('click', e => { if (e.target.closest?.('a[href*="wa.me"]')) hit('whatsapp'); }); }
+</script>
 </head>
 <body class="textpage">
 <header class="top">
@@ -30,13 +37,13 @@
 <main class="doc">
 <p class="ne-note" hidden lang="ne">यो पृष्ठ अहिले अंग्रेजीमा मात्र छ। <a href="/">नेपालीमा गृहपृष्ठ</a></p>
 <script>try{if(localStorage.getItem("lang")==="1")document.querySelector(".ne-note").hidden=false}catch(e){}</script>
-<section class="doc-hero"><div class="wrap"><p class="eyebrow">Privacy</p><h1>Privacy policy</h1><p class="lede">Last updated 28 December 2026</p></div></section><div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#what-we-collect">What we collect</a></li><li><a href="#how-we-use-it">How we use it</a></li><li><a href="#ai-and-your-answers">AI and your answers</a></li><li><a href="#who-else-handles-data">Who else handles data</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#how-long-we-keep-it">How long we keep it</a></li><li><a href="#keeping-it-safe">Keeping it safe</a></li><li><a href="#your-rights">Your rights</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></nav><article class="legal-text">
+<section class="doc-hero"><div class="wrap"><p class="eyebrow">Privacy</p><h1>Privacy policy</h1><p class="lede">Last updated 29 December 2026</p></div></section><div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#what-we-collect">What we collect</a></li><li><a href="#how-we-use-it">How we use it</a></li><li><a href="#ai-and-your-answers">AI and your answers</a></li><li><a href="#who-else-handles-data">Who else handles data</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#how-long-we-keep-it">How long we keep it</a></li><li><a href="#keeping-it-safe">Keeping it safe</a></li><li><a href="#your-rights">Your rights</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></nav><article class="legal-text">
 
 <h2 id="the-short-version">The short version</h2>
 <ul class="ticks">
-<li>We collect only what you type to Kat and what you choose to send us.</li>
-<li>We use it to write your script and to get back to you. Nothing else.</li>
-<li>We don't sell your data, and we don't run ad trackers or analytics on this site.</li>
+<li>We collect what you type to Kat, what you choose to send us, and simple visit counts.</li>
+<li>We use it to write your script, to get back to you and to see which pages work. Nothing else.</li>
+<li>We don't sell your data, we don't run ad trackers, and we count visits without cookies.</li>
 <li>Ask us any time to see or delete what we hold about you.</li>
 </ul>
 
@@ -50,10 +57,12 @@
 <p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
 <h3>Your voice and face, if you want them in your ad</h3>
 <p>If you ask us to put your own voice or face in an ad, we keep the recording and photos you send, and the AI tools we make the ad with get them. We use them only for the ads you order. Write to us and we delete them.</p>
-<h3>A visit counter</h3>
-<p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
+<h3>Visit counts</h3>
+<p>We count how many people visit, which site or page they came from, and how many open Kat, tap WhatsApp or send us their details. We keep these as daily totals, not as a history of what you did. If you send us your details, we also note which site or page brought you here.</p>
+<p>To count each visitor once a day and to stop abuse, our server stores a scrambled code made from the date, your IP address and a secret only we have, never the IP address itself. The code changes every day.</p>
+<p>Cloudflare, which hosts this site, also counts page views for us, with the page, the site you came from, your country, the type of browser and how fast the page loaded. It does this without cookies.</p>
 <h3>What stays in your browser</h3>
-<p>Your browser keeps your chat, your language choice, the ads you tap the heart on and whether you've seen the opening animation, so the page remembers you next time. This is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
+<p>Your browser keeps your chat, your language choice, the ads you tap the heart on and whether you've seen the opening animation, so the page remembers you next time. If you switch between our Nepal and global sites, one small cookie remembers which one you picked. The rest is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
 <h3>Messages</h3>
 <p>If you write to us on WhatsApp, Instagram, Facebook or email, we get whatever you send there, under that service's own privacy rules.</p>
 
@@ -61,6 +70,7 @@
 <ul>
 <li>To write your ad script.</li>
 <li>To reply to you, quote a price and make what you order.</li>
+<li>To see which pages and posts bring people here, and to make the site better.</li>
 <li>To keep the site working and safe from abuse.</li>
 </ul>
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
@@ -72,18 +82,17 @@
 
 <h2 id="who-else-handles-data">Who else handles data</h2>
 <ul>
-<li><b>Cloudflare</b> hosts this site and stores the details you send us.</li>
+<li><b>Cloudflare</b> hosts this site, stores the details you send us and counts page views.</li>
 <li><b>Google</b> (Gemini), <b>DeepSeek</b> and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
-<li><b>Google Fonts</b> serves our fonts, so Google sees your browser's request for them.</li>
 <li><b>Meta</b> (WhatsApp, Instagram, Facebook), only if you message us there.</li>
 </ul>
 <p>We may share information if the law requires it.</p>
 
 <h2 id="cookies">Cookies</h2>
-<p>We don't set cookies for tracking or ads. The only things stored on your device are the chat, language, hearts and animation settings above.</p>
+<p>We don't set cookies for tracking or ads, so there is no cookie banner. We set one cookie, called "region", and only if you switch between our Nepal and global sites. It holds "np" or "global" and lasts one year. The chat, language, hearts and animation settings above stay in your browser's local storage.</p>
 
 <h2 id="how-long-we-keep-it">How long we keep it</h2>
-<p>We keep the details you send us for as long as we're talking or working together, and up to 2 years after that, unless you ask us to delete them sooner. The daily abuse counters hold no personal details.</p>
+<p>We keep the details you send us for as long as we're talking or working together, and up to 2 years after that, unless you ask us to delete them sooner. The daily visit counts don't show who you are.</p>
 
 <h2 id="keeping-it-safe">Keeping it safe</h2>
 <p>The site runs over HTTPS, and only our team can open the list of messages, behind a password. No system is perfect, so we keep as little as we can.</p>
@@ -106,7 +115,7 @@
       <div><a class="brand" href="/np"><svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg><span>Traction Labs</span></a><p>Short video ads for Nepali businesses. Kathmandu, Nepal.</p></div>
       <nav aria-labelledby="f1"><h3 id="f1">Ads</h3><a href="/#work">Our ads</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav>
       <nav aria-labelledby="f2"><h3 id="f2">Company</h3><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.instagram.com/tractionlabs.studio/" target="_blank" rel="noopener">Instagram</a></nav>
-      <nav aria-labelledby="f3"><h3 id="f3">Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+      <nav aria-labelledby="f3"><h3 id="f3">Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav>
     </div>
     <p class="wrap copy"><span>© 2026 Traction Labs, Kathmandu</span> · <a href="/" class="region" data-region="global">Global site</a></p>
   </footer>

@@ -416,7 +416,7 @@ html.intro{overflow:hidden}
 @media(max-width:899px){.m-price{justify-items:start}}
 @media(max-width:620px){.monthly{padding:1.5rem}.good{grid-template-columns:1fr}}
 .price-note b{color:var(--ink);font-weight:600}
-#lang:lang(ne){font-family:system-ui,sans-serif}
+#lang:lang(ne),html:lang(en) .langsw :lang(ne){font-family:system-ui,sans-serif}   /* one Nepali word on an English page is not worth a 250 KB font */
 /* QA fixes 2026-12-16 */
 html{scroll-padding-top:5rem}
 .ask input::placeholder{color:var(--dim)}

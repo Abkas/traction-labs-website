@@ -1,9 +1,10 @@
-# builds about/contact/privacy/terms.html from one shell so header and footer match the home page
+# builds about/contact/privacy/terms/refund.html from one shell so header and footer match the home page
 # run: python3 pages.py after any style.css change, so the pages pick up the new ?v=
 import pathlib, re
 root = pathlib.Path(__file__).resolve().parent
 idx = (root/'np.html').read_text()   # Nepal home; the global index.html is built from it at the end
-fonts = re.search(r'<link rel="preconnect".*?display=swap">', idx, re.S).group(0)
+fonts = re.search(r'<link rel="preload" href="/fonts/.*?fonts\.css\?v=[0-9a-f]+">', idx, re.S).group(0)
+hit = re.search(r'<script id="hit">.*?</script>', idx, re.S).group(0)
 logo = '<svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg>'
 foot = re.search(r'<footer class="foot">.*?</footer>', idx, re.S).group(0).replace('href="#', 'href="/#').replace(' data-t="', ' data-x="')
 foot = re.sub(r' data-x="[^"]*"', '', foot)
@@ -35,6 +36,7 @@ def page(slug, title, desc, body):
 {seo(slug, title + ' · Traction Labs', desc)}
 {fonts}
 <link rel="stylesheet" href="/{css}">
+{hit}
 </head>
 <body class="textpage">
 <header class="top">
@@ -141,7 +143,7 @@ TODO = lambda t: f'{t}'
 # True = DEEPSEEK_API_KEY is in the worker (2026-12-28). Take the key out: set it to False and run this file. The privacy page must name who reads the chats.
 DEEPSEEK = True
 _ds = lambda on, off='': on if DEEPSEEK else off
-UPDATED = '28 December 2026'
+UPDATED = '29 December 2026'
 
 privacy = f'''<div class="wrap narrow">
 <p class="eyebrow">Privacy</p>
@@ -150,9 +152,9 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>The short version</h2>
 <ul class="ticks">
-<li>We collect only what you type to Kat and what you choose to send us.</li>
-<li>We use it to write your script and to get back to you. Nothing else.</li>
-<li>We don't sell your data, and we don't run ad trackers or analytics on this site.</li>
+<li>We collect what you type to Kat, what you choose to send us, and simple visit counts.</li>
+<li>We use it to write your script, to get back to you and to see which pages work. Nothing else.</li>
+<li>We don't sell your data, we don't run ad trackers, and we count visits without cookies.</li>
 <li>Ask us any time to see or delete what we hold about you.</li>
 </ul>
 
@@ -166,10 +168,12 @@ privacy = f'''<div class="wrap narrow">
 <p>If you fill in the form to hear back from us, we store your business name, your phone number or email, your chat with Kat (including the script), which ads you liked and the time you sent it.</p>
 <h3>Your voice and face, if you want them in your ad</h3>
 <p>If you ask us to put your own voice or face in an ad, we keep the recording and photos you send, and the AI tools we make the ad with get them. We use them only for the ads you order. Write to us and we delete them.</p>
-<h3>A visit counter</h3>
-<p>To stop abuse, our server counts how many chat messages and scripts are asked for from one connection each day. It stores a one-way scrambled code made from the date and your IP address, never the IP address itself, and it can't be turned back into it.</p>
+<h3>Visit counts</h3>
+<p>We count how many people visit, which site or page they came from, and how many open Kat, tap WhatsApp or send us their details. We keep these as daily totals, not as a history of what you did. If you send us your details, we also note which site or page brought you here.</p>
+<p>To count each visitor once a day and to stop abuse, our server stores a scrambled code made from the date, your IP address and a secret only we have, never the IP address itself. The code changes every day.</p>
+<p>Cloudflare, which hosts this site, also counts page views for us, with the page, the site you came from, your country, the type of browser and how fast the page loaded. It does this without cookies.</p>
 <h3>What stays in your browser</h3>
-<p>Your browser keeps your chat, your language choice, the ads you tap the heart on and whether you've seen the opening animation, so the page remembers you next time. This is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
+<p>Your browser keeps your chat, your language choice, the ads you tap the heart on and whether you've seen the opening animation, so the page remembers you next time. If you switch between our Nepal and global sites, one small cookie remembers which one you picked. The rest is stored only on your device (in "local storage"), and we can't read it. Clearing your browser data, or tapping "New chat", removes the chat.</p>
 <h3>Messages</h3>
 <p>If you write to us on WhatsApp, Instagram, Facebook or email, we get whatever you send there, under that service's own privacy rules.</p>
 
@@ -177,6 +181,7 @@ privacy = f'''<div class="wrap narrow">
 <ul>
 <li>To write your ad script.</li>
 <li>To reply to you, quote a price and make what you order.</li>
+<li>To see which pages and posts bring people here, and to make the site better.</li>
 <li>To keep the site working and safe from abuse.</li>
 </ul>
 <p>We don't use your information for advertising, and we don't sell it or rent it to anyone.</p>
@@ -188,18 +193,17 @@ privacy = f'''<div class="wrap narrow">
 
 <h2>Who else handles data</h2>
 <ul>
-<li><b>Cloudflare</b> hosts this site and stores the details you send us.</li>
+<li><b>Cloudflare</b> hosts this site, stores the details you send us and counts page views.</li>
 <li><b>Google</b> (Gemini){_ds(', <b>DeepSeek</b>')} and <b>Anthropic</b> (Claude) write Kat's replies and scripts.</li>
-<li><b>Google Fonts</b> serves our fonts, so Google sees your browser's request for them.</li>
 <li><b>Meta</b> (WhatsApp, Instagram, Facebook), only if you message us there.</li>
 </ul>
 <p>We may share information if the law requires it.</p>
 
 <h2>Cookies</h2>
-<p>We don't set cookies for tracking or ads. The only things stored on your device are the chat, language, hearts and animation settings above.</p>
+<p>We don't set cookies for tracking or ads, so there is no cookie banner. We set one cookie, called "region", and only if you switch between our Nepal and global sites. It holds "np" or "global" and lasts one year. The chat, language, hearts and animation settings above stay in your browser's local storage.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep the details you send us for as long as we're talking or working together, and {TODO("up to 2 years after that")}, unless you ask us to delete them sooner. The daily abuse counters hold no personal details.</p>
+<p>We keep the details you send us for as long as we're talking or working together, and {TODO("up to 2 years after that")}, unless you ask us to delete them sooner. The daily visit counts don't show who you are.</p>
 
 <h2>Keeping it safe</h2>
 <p>The site runs over HTTPS, and only our team can open the list of messages, behind a password. No system is perfect, so we keep as little as we can.</p>
@@ -262,7 +266,7 @@ terms = f'''<div class="wrap narrow">
 <p>Don't use Kat or this site to break the law, to write ads that mislead people, to harass anyone, or to overload or attack the service. We may limit or block use that does.</p>
 
 <h2>Cancelling and refunds</h2>
-<p>{TODO("If you cancel before we start work, we refund your advance in full. Once work has started, the advance pays for the work done and isn't refunded. If we can't deliver your ad, we refund what you paid.")}</p>
+<p>{TODO("If you cancel before we start work, we refund your advance in full. Once work has started, the advance pays for the work done and isn't refunded. If we can't deliver your ad, we refund what you paid.")} More in our <a href="/refund">refund policy</a>.</p>
 
 <h2>Limits</h2>
 <p>We do our best work, but we can't promise how many views, customers or sales an ad will bring. As far as the law allows, our total responsibility to you for any ad is limited to what you paid us for it.</p>
@@ -277,6 +281,49 @@ terms = f'''<div class="wrap narrow">
 <p>{WA} · {MAIL}</p>
 </div>'''
 
+# The same promises as the terms and the home page, no new ones. Not decided by the owner yet, so not on the page: how many days a refund takes, the second 50% after a late cancel, and unused ads in a monthly plan.
+refund = f'''<div class="wrap narrow">
+<p class="eyebrow">Refunds</p>
+<h1>Refund policy</h1>
+<p class="fine">Last updated {UPDATED}</p>
+
+<h2>The short version</h2>
+<ul class="ticks">
+<li>Cancel before we start: you get your full advance back.</li>
+<li>Don't love the first preview: we remake it from scratch once, free.</li>
+<li>We can't deliver your ad: you get back what you paid.</li>
+<li>The 3 ideas and the script are free, so there is nothing to refund there.</li>
+</ul>
+
+<h2>How paying works</h2>
+<p>You see a storyboard and one exact price before you pay anything. You pay 50% to start and the other 50% before we send the final file, after you have watched the whole ad with a watermark.</p>
+
+<h2>When you get your money back</h2>
+<table class="routes">
+<thead><tr><th scope="col">What happened</th><th scope="col">What you get</th></tr></thead>
+<tbody>
+<tr><td>You cancel before we start work</td><td>Your full advance back</td></tr>
+<tr><td>We can't deliver your ad</td><td>Everything you paid for it</td></tr>
+<tr><td>You don't love the first preview</td><td>A free remake, once</td></tr>
+<tr><td>You cancel after work has started</td><td>No refund of the advance, it pays for the work done</td></tr>
+</tbody>
+</table>
+
+<h2>Changes instead of a refund</h2>
+<p>Most problems are small. Two rounds of small changes, like text, captions, music or timing, are included (three with Premium). If something looks wrong, tell us and we fix it within those rounds.</p>
+
+<h2>Monthly plan</h2>
+<p>You can stop a monthly plan any time.</p>
+
+<h2>How you get your ad</h2>
+<p>There is nothing to ship. The first preview comes within 48 hours of the advance (bigger ads can take longer, and we tell you before you agree). After the second payment we send you the final video file online.</p>
+
+<h2>How to ask for a refund</h2>
+<p>Write to us on {WA}, or at {MAIL}. Tell us your business name, which ad it is about and how you paid.</p>
+
+<p>This page goes together with our <a href="/terms">terms of service</a>.</p>
+</div>'''
+
 import re as _re
 def legal(body):
     eyebrow=_re.search(r'<p class="eyebrow">(.*?)</p>',body).group(1); h1=_re.search(r'<h1>(.*?)</h1>',body).group(1); upd=_re.search(r'<p class="fine">(.*?)</p>',body).group(1)
@@ -285,7 +332,7 @@ def legal(body):
     toc=''.join(f'<li><a href="#{slug(t)}">{t}</a></li>' for t in _re.findall(r'<h2>(.*?)</h2>',text))
     text=_re.sub(r'<h2>(.*?)</h2>',lambda m:f'<h2 id="{slug(m.group(1))}">{m.group(1)}</h2>',text)
     return hero(eyebrow,h1,upd)+f'<div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol>{toc}</ol></nav><article class="legal-text">{text}</article></div>'
-privacy, terms = legal(privacy), legal(terms)
+privacy, terms, refund = legal(privacy), legal(terms), legal(refund)
 
 # Our Work: every ad in site.js ADS (one list, so new ads show up here too), plain <video> cards, no JS
 import json as _json
@@ -299,11 +346,12 @@ work = hero('Our work', 'Our ads, in one place.', 'Demos we made for made-up sho
   '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
 
 for slug, title, desc, body in [
-    ('about', 'About', 'The problems small businesses in Nepal have with ads, and how Traction Labs fixes them: example shops, our ideas and the finished ads.', about),
+    ('about', 'AI video ad studio in Kathmandu', 'The problems small businesses in Nepal have with ads, and how Traction Labs fixes them: example shops, our ideas and the finished ads.', about),
     ('contact', 'Contact', 'How to reach Traction Labs: WhatsApp, email and social.', contact),
     ('privacy', 'Privacy policy', 'What Traction Labs collects on tractionlabs.tech, why, and how to have it deleted.', privacy),
-    ('work', 'Our work', 'Every video ad Traction Labs has made: client ads and demos for Nepali businesses.', work),
+    ('work', 'Video ad examples from Nepal', 'Every video ad Traction Labs has made: client ads and demos for Nepali businesses.', work),
     ('404', 'Page not found', 'This page does not exist.', hero('404', 'This page does not exist.', 'The link may be old or mistyped.') + '<section class="wrap"><p><a class="btn" href="/">Go to the home page</a></p><p>Or message us: ' + WA + '</p></section>'),
+    ('refund', 'Refund policy', 'When you get your money back from Traction Labs, when we remake your ad for free, and how to ask.', refund),
     ('terms', 'Terms of service', 'The terms for using tractionlabs.tech and ordering an ad from Traction Labs.', terms)]:
     (root/f'{slug}.html').write_text(page(slug, title, desc, body))
 # ---- guides (the blog): text in guides.py, English and Nepali pages that point at each other ----
@@ -314,7 +362,7 @@ _T = dict(en=dict(all='All guides', eye='Guides', by='By Traction Labs', mins='{
           ne=dict(all='सबै गाइड', eye='गाइड', by='Traction Labs', mins='{} मिनेट', toc='यो पेजमा', next='अब यो पढ्नुस्', base='/guides/ne',
                   h1='हातको फोनले नै धेरै बेच्नुस्।', lede='नेपाली पसलेका लागि छोटा गाइड: बुस्टिङ, जवाफ, मूल्य र स्क्रिप्ट। सित्तैमा, साइन अप चाहिँदैन।', title='पसलेका लागि गाइड'))
 _NE = [('<html lang="en"', '<html lang="ne"'), ('>How it works<', '>कसरी काम गर्छ<'), ('>Our ads<', '>हाम्रा विज्ञापन<'), ('>Prices<', '>मूल्य<'), ('>About<', '>हाम्रोबारे<'), ('>Guides<', '>गाइड<'),
-       ('>Contact<', '>सम्पर्क<'), ('>Ads<', '>विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
+       ('>Contact<', '>सम्पर्क<'), ('>Ads<', '>विज्ञापन<'), ('>Company<', '>कम्पनी<'), ('>Legal<', '>कानुनी<'), ('>Privacy<', '>गोपनीयता<'), ('>Terms<', '>सर्तहरू<'), ('>Refunds<', '>रकम फिर्ता<'), ('>Ask Kat<', '>Kat लाई सोध्नुस्<'),
        ('Short video ads for Nepali businesses. Kathmandu, Nepal.', 'नेपाली व्यवसायका लागि छोटा भिडियो विज्ञापन। काठमाडौं, नेपाल।'),
        ('Your ad starts with one message.', 'तपाईंको विज्ञापन एउटा मेसेजबाट सुरु हुन्छ।'), ('Tell Kat what you sell. You get 3 ad ideas, free.', 'Kat लाई के बेच्नुहुन्छ भन्नुस्। ३ वटा विज्ञापन आइडिया सित्तैमा।'), ('>Get 3 free ideas<', '>सित्तैमा ३ आइडिया लिनुस्<')]
 _bn = lambda n: str(n).translate(str.maketrans('0123456789', '०१२३४५६७८९'))
@@ -329,6 +377,7 @@ def guide_page(slug, l, title, desc, body, other):
     h = re.sub(r'<p class="ne-note".*?</script>\n', '', h, flags=re.S)   # these pages do have a Nepali version
     h = h.replace('<link rel="canonical"', f'<link rel="alternate" hreflang="en" href="https://tractionlabs.tech/{en}">\n<link rel="alternate" hreflang="ne" href="https://tractionlabs.tech/{ne}">\n<link rel="canonical"', 1)
     if l == 'ne':
+        h = h.replace('<link rel="stylesheet" href="/fonts/', '<link rel="preload" href="/fonts/anek-devanagari.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/fonts/', 1)
         for a, b in _NE:
             assert a in h, a
             h = h.replace(a, b)
@@ -339,7 +388,7 @@ def guide_page(slug, l, title, desc, body, other):
 for l in ('en', 'ne'):
     t, base = _T[l], _T[l]['base']
     o = 'ne' if l == 'en' else 'en'
-    card = lambda g: f'''<li><a href="{base}/{g['slug']}"><img src="/clips/{g['img']}.jpg" alt="" loading="lazy"><span><b>{g[l]['title']}</b><span>{g[l]['short']}</span><small>{t['mins'].format(_bn(g['mins']) if l == 'ne' else g['mins'])}</small></span></a></li>'''
+    card = lambda g: f'''<li><a href="{base}/{g['slug']}"><img src="/clips/{g['img']}.webp" alt="" loading="lazy"><span><b>{g[l]['title']}</b><span>{g[l]['short']}</span><small>{t['mins'].format(_bn(g['mins']) if l == 'ne' else g['mins'])}</small></span></a></li>'''
     guide_page(base[1:], l, t['title'], t['lede'], hero(t['eye'], t['h1'], t['lede']) +
                f'<section class="wrap"><ul class="guides">{"".join(map(card, GUIDES))}</ul></section>', _T[o]['base'][1:])
     for i, g in enumerate(GUIDES):
@@ -349,8 +398,10 @@ for l in ('en', 'ne'):
         text = re.sub(r'<h2>(.*?)</h2>', h2, a['body'])
         toc = ''.join(f'<li><a href="#s{k}">{x}</a></li>' for k, x in enumerate(heads, 1))
         meta = f'{t["by"]} · <time datetime="{g["date"]}">{g["date"]}</time> · {t["mins"].format(_bn(g["mins"]) if l == "ne" else g["mins"])}'
-        ld = _json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['desc'], 'datePublished': g['date'], 'inLanguage': l,
-                          'image': f'https://tractionlabs.tech/work/{g["img"]}.jpg', 'author': {'@type': 'Organization', 'name': 'Traction Labs', 'url': 'https://tractionlabs.tech/'}}, ensure_ascii=False)
+        crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['title'], 'item': f'https://tractionlabs.tech{base}'}, {'@type': 'ListItem', 'position': 2, 'name': a['title']}]}
+        ld = _json.dumps([crumbs, {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['desc'], 'datePublished': g['date'], 'inLanguage': l,
+                          'image': f'https://tractionlabs.tech/work/{g["img"]}.jpg', 'author': {'@type': 'Organization', 'name': 'Traction Labs', 'url': 'https://tractionlabs.tech/'}}], ensure_ascii=False)
         more = ''.join(card(GUIDES[(i + k) % len(GUIDES)]) for k in (1, 2))
         guide_page(f'{base[1:]}/{g["slug"]}', l, a['title'].replace('"', '&quot;'), a['desc'].replace('"', '&quot;'),
                    hero(f'<a href="{base}">{t["all"]}</a>', a['title'].replace('30-second', '30\u2011second'), meta) +
@@ -367,6 +418,7 @@ GLOBAL = [
     ('<html lang="en">', '<html lang="en" data-region="global">'),
     ('<link rel="canonical" href="https://tractionlabs.tech/np">', '<link rel="canonical" href="https://tractionlabs.tech/">'),
     ('<meta property="og:url" content="https://tractionlabs.tech/np">', '<meta property="og:url" content="https://tractionlabs.tech/">'),
+    ('Video ads in Nepal from', 'AI video ads for small businesses from'),
     ('Video ads for Nepali businesses', 'AI video ads for small businesses'),
     ('short video ads for Nepali businesses. Tell Kat', 'short video ads for small businesses anywhere. Tell Kat'),
     ('Short video ads for Nepali businesses. Pick', 'Short AI video ads for small businesses. Pick'),

@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import KNOWLEDGE from './knowledge.js';   // made by knowledge.py from the files in knowledge/
 
-// Routes: /api/chat (Kat talks, streamed), /api/ideas and /api/script (Kat writes with the first brain that answers: Gemini, DeepSeek, Claude), /api/lead (save a lead), /leads (private list). Everything else is static files.
+// Routes: /api/chat (Kat talks, streamed), /api/ideas and /api/script (Kat writes with the first brain that answers: Gemini, DeepSeek, Claude), /api/lead (save a lead), /api/hit (daily totals of visits and steps), /leads (private list + those totals). Everything else is static files.
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -10,24 +10,31 @@ export default {
       if (pathname === '/api/ideas' && request.method === 'POST') return await ideas(request, env);
       if (pathname === '/api/script' && request.method === 'POST') return await script(request, env);
       if (pathname === '/api/lead' && request.method === 'POST') return await lead(request, env);
+      if (pathname === '/api/hit' && request.method === 'POST') return await hit(request, env);
       if (pathname === '/leads') return await leads(request, env);
     } catch (e) {
       console.error(pathname, e);
       return json({ error: 'server' }, 500);
     }
     if (pathname.startsWith('/api/')) return json({ error: 'not found' }, 404);
-    if (pathname === '/') return home(request, env);
+    if (pathname === '/') return await home(request, env);
     return files(request, env);
   },
 };
 
-// "/" is the global site. Visitors in Nepal go to /np, unless they picked a site with the switch (region cookie). Search bots are never redirected.
-function home(request, env) {
+// "/" is the global site. Visitors in Nepal get the /np page here (no redirect, it cost them a round trip), unless they picked a site with the switch (region cookie). Search bots always get the global one.
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i;
+async function home(request, env) {
+  const url = new URL(request.url);
+  if (url.hostname === 'www.tractionlabs.tech') return Response.redirect('https://tractionlabs.tech/' + url.search, 301);
   const pick = /(?:^|;\s*)region=(np|global)/.exec(request.headers.get('cookie') || '')?.[1];
-  const bot = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i.test(request.headers.get('user-agent') || '');
-  if (pick === 'np' || (!pick && !bot && request.cf?.country === 'NP'))
-    return new Response(null, { status: 302, headers: { location: '/np', 'cache-control': 'private, no-store', vary: 'cookie' } });
-  return env.ASSETS.fetch(request);
+  const bot = BOT.test(request.headers.get('user-agent') || '');
+  const np = pick === 'np' || (!pick && !bot && request.cf?.country === 'NP');
+  const page = await env.ASSETS.fetch(np ? new Request(new URL('/np', url), request) : request);
+  const res = new Response(page.body, page);
+  res.headers.set('cache-control', 'private, no-cache');   // two pages live at this address
+  res.headers.set('vary', 'cookie');
+  return res;
 }
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -41,12 +48,25 @@ async function body(request, max = 16000) {
 // Per-visitor daily cap, counted in D1 so it holds across Cloudflare's machines.
 async function over(env, request, what, max) {
   if (!env.DB) return false;
-  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  const ip = (request.headers.get('cf-connecting-ip') || 'local') + (env.LEADS_PASS || '');   // the secret keeps the code from being turned back into an IP
   const day = new Date().toISOString().slice(0, 10);
   const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + ip)))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
   const k = `${day}:${what}:${hash}`;
   const row = await env.DB.prepare('INSERT INTO hits (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind(k).first();
   return row.n > max;
+}
+
+/* ---------- /api/hit: how many visits, opened chats, WhatsApp taps and leads per source and day. Totals only, no cookie. Shown on /leads ---------- */
+const source = v => str(v, 60).toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9./_-]/g, '');
+const count = (env, step, src) => env.DB.prepare('INSERT INTO hits (k, n) VALUES (?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1')
+  .bind(`${new Date().toISOString().slice(0, 10)}:ev-${step}:${source(src) || 'direct'}`).run();
+
+async function hit(request, env) {
+  const b = await body(request, 500);
+  if (!b || !['visit', 'kat', 'whatsapp'].includes(b.step)) return json({ error: 'bad request' }, 400);
+  // over() also leaves one row per visitor and day: that is the visitor count on /leads
+  if (env.DB && !BOT.test(request.headers.get('user-agent') || '') && !(await over(env, request, 'hit', 100))) await count(env, b.step, b.src);
+  return new Response(null, { status: 204 });
 }
 
 /* ---------- Kat's brains, tried in this order: Gemini (free key), DeepSeek when Gemini is at its limit (owner, 2026-12-28), Claude ---------- */
@@ -351,9 +371,10 @@ async function lead(request, env) {
   if (!okPhone && !okMail) return json({ error: 'phone or email' }, 400);
   if (!env.DB) return json({ error: 'no db' }, 503);
   if (await over(env, request, 'lead', 5)) return json({ error: 'limit' }, 429);
-  const kind = (['script', 'monthly', 'like', 'chat', 'website', 'chatbot', 'automation'].includes(b.kind) ? b.kind : 'script') + (['Basic', 'Advanced', 'Premium'].includes(b.plan) ? ' · ' + b.plan : '');   // the package button they pressed
+  const kind = (['script', 'monthly', 'like', 'chat', 'website', 'chatbot', 'automation'].includes(b.kind) ? b.kind : 'script') + (['Basic', 'Advanced', 'Premium'].includes(b.plan) ? ' · ' + b.plan : '') + (source(b.src) ? ' · from ' + source(b.src) : '');   // the package button they pressed, and where they came from
   const row = [name, okPhone ? phone : '', okMail ? email : '', str(b.sell, 120), str(b.who, 80), str(b.edge, 80), str(b.act, 80), b.lang === 1 || b.lang === 'ne' ? 'ne' : 'en', kind, str(b.like, 40), str(b.script, 4000)];
   await env.DB.prepare('INSERT INTO leads (name, phone, email, sell, who, edge, act, lang, kind, liked, script) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(...row).run();
+  await count(env, 'lead', b.src).catch(e => console.error('count', e));   // the lead is saved, a missed count must not fail it
   if (env.MAIL && env.ALERT_TO) await alert(env, row).catch(e => console.error('mail', e));
   return json({ ok: true });
 }
@@ -375,10 +396,19 @@ async function leads(request, env) {
   try { pass = atob(got).split(':').slice(1).join(':'); } catch {}
   if (!want || !(await same(pass, want))) return new Response('Login needed', { status: 401, headers: { 'www-authenticate': 'Basic realm="Traction Labs leads"' } });
   const { results } = env.DB ? await env.DB.prepare('SELECT * FROM leads ORDER BY id DESC LIMIT 500').all() : { results: [] };
+  const from = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
+  const [seen, steps] = env.DB ? (await env.DB.batch([
+    env.DB.prepare("SELECT count(*) n FROM hits WHERE k >= ? AND k LIKE '____-__-__:hit:%'").bind(from),
+    env.DB.prepare("SELECT substr(k, 15) k, sum(n) n FROM hits WHERE k >= ? AND k LIKE '____-__-__:ev-%' GROUP BY 1").bind(from),
+  ])).map(r => r.results) : [[], []];
+  const table = {};
+  for (const { k, n } of steps) { const [step, src] = k.split(':'); (table[src] ??= {})[step] = n; }
   const h = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const rows = results.map(r => `<tr><td>${h(r.at)}</td><td><b>${h(r.name)}</b><br>${r.phone ? `<a href="https://wa.me/${h(r.phone)}">+${h(r.phone)}</a>` : ''}${r.email ? `<br><a href="mailto:${h(r.email)}">${h(r.email)}</a>` : ''}</td><td>${h(r.kind)}${r.liked ? `<br><small>liked ${h(r.liked)}</small>` : ''}</td><td>${h(r.sell)}<br><small>${h([r.who, r.edge, r.act].filter(Boolean).join(' · '))}</small></td><td><details><summary>${/^(script|like)/.test(r.kind) ? 'script' : 'chat'} (${h(r.lang)})</summary><pre>${h(r.script)}</pre></details></td></tr>`).join('');
   const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Leads · Traction Labs</title>
 <style>body{font:15px/1.45 system-ui,sans-serif;margin:2rem;color:#101011}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #DEDEDB;padding:.6rem;text-align:left;vertical-align:top}th{font-size:.8rem;color:#5D5E61}small{color:#5D5E61}pre{white-space:pre-wrap;max-width:40rem}a{color:inherit}</style>
+<h1>Last 30 days</h1><p>${seen[0]?.n || 0} visitors (one person on two days counts twice). "direct" = typed the address, or the app didn't say. A page name = they came to Kat from that page of our site.</p>
+<table><tr><th>Came from</th><th>Visits</th><th>Opened Kat</th><th>Tapped WhatsApp</th><th>Leads</th></tr>${Object.entries(table).sort(([, a], [, b]) => (b.lead || 0) - (a.lead || 0) || (b.visit || 0) - (a.visit || 0)).slice(0, 40).map(([src, s]) => `<tr><td>${h(src)}</td>${['visit', 'kat', 'whatsapp', 'lead'].map(k => `<td>${s[k] || 0}</td>`).join('')}</tr>`).join('') || '<tr><td colspan=5>Nothing counted yet.</td></tr>'}</table>
 <h1>Leads (${results.length})</h1><table><tr><th>When (UTC)</th><th>Who</th><th>Kind</th><th>Business</th><th>Script</th></tr>${rows || '<tr><td colspan=5>No leads yet.</td></tr>'}</table>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

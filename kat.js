@@ -358,7 +358,7 @@ const hist = () => S.log.flatMap(m => m.k === 'me' ? [{role:'user', text:m.text}
   : m.k === 'ideas' ? [{role:'assistant', text:m.list.map((x, i) => `${'ABC'[i]}. ${x.title} (${KIND[x.kind]?.[0]}): ${x.idea}`).join('\n')}] : m.k === 'script' ? [{role:'assistant', text:text(m.sc)}] : m.k === 'card' ? [{role:'assistant', text:`(showed the ${m.card} cards)`}] : []);
 const sellOf = () => S.need || S.sell || S.log.find(m => m.k === 'me')?.text || '';
 const sendLead = (name, c) => fetch('/api/lead', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name, ...c, sell:sellOf(), who:S.who, edge:S.edge, act:S.act, lang:L, region:document.documentElement.dataset.region || 'np',
-  kind:S.kind === 'monthly' || Object.values(WANT).includes(S.kind) ? S.kind : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
+  kind:S.kind === 'monthly' || Object.values(WANT).includes(S.kind) ? S.kind : S.sc || noAI ? S.kind || 'script' : 'chat', like:S.like, plan:S.plan, src:tlSrc, script:hist().map(m => (m.role === 'user' ? 'Visitor: ' : 'Kat: ') + m.text).join('\n\n').slice(-3500)})})
   .then(r => { if (r.ok) { S.phone = c.phone || S.phone; S.email = c.email || S.email; S.told = S.kind; save(); } return r.ok; }, () => false);
 
 // ---- Kat with Claude: /api/chat streams his reply; [[...]] tags at the end are things to show ----

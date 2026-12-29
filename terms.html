@@ -16,10 +16,17 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..700&amp;family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="/style.css?v=50969d6e">
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=629586b9">
+<link rel="stylesheet" href="/style.css?v=65b8c039">
+<script id="hit">
+// counts visits and steps as daily totals (worker.js, /api/hit): no cookie, nothing kept in the browser
+{ const r = document.referrer && new URL(document.referrer), inside = r && r.host === location.host, seen = {};
+  window.tlSrc = new URLSearchParams(location.search).get('utm_source') || (inside ? r.pathname : r ? r.host : 'direct');
+  window.hit = step => { if (!seen[step]) navigator.sendBeacon?.('/api/hit', JSON.stringify({step, src:tlSrc})); seen[step] = 1; };
+  if (!inside) hit('visit');
+  addEventListener('click', e => { if (e.target.closest?.('a[href*="wa.me"]')) hit('whatsapp'); }); }
+</script>
 </head>
 <body class="textpage">
 <header class="top">
@@ -30,7 +37,7 @@
 <main class="doc">
 <p class="ne-note" hidden lang="ne">यो पृष्ठ अहिले अंग्रेजीमा मात्र छ। <a href="/">नेपालीमा गृहपृष्ठ</a></p>
 <script>try{if(localStorage.getItem("lang")==="1")document.querySelector(".ne-note").hidden=false}catch(e){}</script>
-<section class="doc-hero"><div class="wrap"><p class="eyebrow">Terms</p><h1>Terms of service</h1><p class="lede">Last updated 28 December 2026</p></div></section><div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-agreement">The agreement</a></li><li><a href="#what-we-do">What we do</a></li><li><a href="#the-free-ideas-and-script">The free ideas and script</a></li><li><a href="#quotes-and-payment">Quotes and payment</a></li><li><a href="#preview-and-changes">Preview and changes</a></li><li><a href="#timing">Timing</a></li><li><a href="#what-you-give-us">What you give us</a></li><li><a href="#your-voice-and-your-face">Your voice and your face</a></li><li><a href="#ai-made-scenes">AI-made scenes</a></li><li><a href="#who-owns-the-ad">Who owns the ad</a></li><li><a href="#using-the-site-fairly">Using the site fairly</a></li><li><a href="#cancelling-and-refunds">Cancelling and refunds</a></li><li><a href="#limits">Limits</a></li><li><a href="#changes-to-these-terms">Changes to these terms</a></li><li><a href="#law-and-disputes">Law and disputes</a></li><li><a href="#contact">Contact</a></li></ol></nav><article class="legal-text">
+<section class="doc-hero"><div class="wrap"><p class="eyebrow">Terms</p><h1>Terms of service</h1><p class="lede">Last updated 29 December 2026</p></div></section><div class="wrap legal"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-agreement">The agreement</a></li><li><a href="#what-we-do">What we do</a></li><li><a href="#the-free-ideas-and-script">The free ideas and script</a></li><li><a href="#quotes-and-payment">Quotes and payment</a></li><li><a href="#preview-and-changes">Preview and changes</a></li><li><a href="#timing">Timing</a></li><li><a href="#what-you-give-us">What you give us</a></li><li><a href="#your-voice-and-your-face">Your voice and your face</a></li><li><a href="#ai-made-scenes">AI-made scenes</a></li><li><a href="#who-owns-the-ad">Who owns the ad</a></li><li><a href="#using-the-site-fairly">Using the site fairly</a></li><li><a href="#cancelling-and-refunds">Cancelling and refunds</a></li><li><a href="#limits">Limits</a></li><li><a href="#changes-to-these-terms">Changes to these terms</a></li><li><a href="#law-and-disputes">Law and disputes</a></li><li><a href="#contact">Contact</a></li></ol></nav><article class="legal-text">
 
 <h2 id="the-agreement">The agreement</h2>
 <p>These terms are between you and Traction Labs, a business based in Kathmandu, Nepal. They cover this website, our chat assistant Kat, and the ads we make for you. By using the site or ordering an ad, you agree to them. If something in a written quote we send you is different, the quote wins.</p>
@@ -72,7 +79,7 @@
 <p>Don't use Kat or this site to break the law, to write ads that mislead people, to harass anyone, or to overload or attack the service. We may limit or block use that does.</p>
 
 <h2 id="cancelling-and-refunds">Cancelling and refunds</h2>
-<p>If you cancel before we start work, we refund your advance in full. Once work has started, the advance pays for the work done and isn't refunded. If we can't deliver your ad, we refund what you paid.</p>
+<p>If you cancel before we start work, we refund your advance in full. Once work has started, the advance pays for the work done and isn't refunded. If we can't deliver your ad, we refund what you paid. More in our <a href="/refund">refund policy</a>.</p>
 
 <h2 id="limits">Limits</h2>
 <p>We do our best work, but we can't promise how many views, customers or sales an ad will bring. As far as the law allows, our total responsibility to you for any ad is limited to what you paid us for it.</p>
@@ -92,7 +99,7 @@
       <div><a class="brand" href="/np"><svg viewBox="-8 -8 336 236" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M0 220 L50 120 H100 L50 220Z"/><path d="M85 220 L160 60 H210 L135 220Z"/><path d="M170 220 L270 0 H320 L220 220Z"/></g></svg><span>Traction Labs</span></a><p>Short video ads for Nepali businesses. Kathmandu, Nepal.</p></div>
       <nav aria-labelledby="f1"><h3 id="f1">Ads</h3><a href="/#work">Our ads</a><a href="/#how">How it works</a><a href="/#prices">Prices</a></nav>
       <nav aria-labelledby="f2"><h3 id="f2">Company</h3><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.instagram.com/tractionlabs.studio/" target="_blank" rel="noopener">Instagram</a></nav>
-      <nav aria-labelledby="f3"><h3 id="f3">Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+      <nav aria-labelledby="f3"><h3 id="f3">Legal</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav>
     </div>
     <p class="wrap copy"><span>© 2026 Traction Labs, Kathmandu</span> · <a href="/" class="region" data-region="global">Global site</a></p>
   </footer>
