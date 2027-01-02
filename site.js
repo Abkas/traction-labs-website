@@ -2,9 +2,14 @@
 const PHONE = '9779714806425';
 
 // The ads: work/<id>.mp4 (1080p), work/<id>-720.mp4 (phones), clips/<id>.mp4 + .webp (short silent loop and its still).
-// kind: story | product. Made-up shops must say "Demo".
+// kind: story | product | motion (motion graphics and 3D). Made-up shops must say "Demo", films for Traction Labs itself "Our own". No apostrophes in the texts (pages.py).
 // g:1 = an ad for the global site (tractionlabs.tech); the rest show on the Nepal site (/np).
 const ADS = [
+  {id:'rs2000', kind:'motion', title:['What does Rs 2,000 buy?','दुई हजारमा के आउँछ?'], who:['Our own ad, made in 3D','हाम्रै विज्ञापन, थ्रीडीमा बनेको'], tag:['Our own','हाम्रै'], len:'0:20'},
+  {id:'not-real', kind:'motion', title:['This shop does not exist','यो पसल कहीँ छैन'], who:['Our own ad, AI and motion','हाम्रै विज्ञापन, एआई र मोसन'], tag:['Our own','हाम्रै'], len:'0:24'},
+  {id:'chappal', kind:'product', title:['Where is my slipper?','मेरो चप्पल खै?'], who:['Our own ad, 3D and AI','हाम्रै विज्ञापन, थ्रीडी र एआई'], tag:['Our own','हाम्रै'], len:'0:33'},
+  {id:'angry-cat', kind:'story', title:['Why is the cat angry?','बिरालो किन रिसायो?'], who:['Our own ad, a painted 2D story','हाम्रै विज्ञापन, हातले कोरेजस्तो टुडी कथा'], tag:['Our own','हाम्रै'], len:'0:34'},
+  {id:'shop-owner', kind:'motion', title:['Nice shop. No photos?','पसल राम्रो, फोटो खै?'], who:['Our own ad, motion graphics around an AI shop owner','हाम्रै विज्ञापन, एआई पसले र मोसन ग्राफिक्स'], tag:['Our own','हाम्रै'], len:'0:27'},
   {id:'tea-news', kind:'story', title:['Chiya Samachar, the tea news','चिया समाचार'], who:['Demo ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:44'},
   {id:'salon', kind:'story', title:['Wedding today','बिहे आज'], who:['Demo ad for a made-up salon','काल्पनिक सैलुनको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:28'},
   {id:'perfume', kind:'product', title:['Himali perfume','हिमाली अत्तर'], who:['Demo product ad for a made-up perfume','काल्पनिक अत्तरको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:17'},
@@ -12,21 +17,9 @@ const ADS = [
   {id:'farewell', kind:'story', title:['A two-day goodbye','दुई दिनको बिदाइ'], who:['Demo ad for a made-up car rental','काल्पनिक कार रेन्टलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:39'},
   {id:'chiya', kind:'product', title:['Saathi Chiya, masala tea','साथी चिया, मसला चिया'], who:['Demo product ad for a made-up tea brand','काल्पनिक चिया ब्रान्डको नमुना प्रडक्ट विज्ञापन'], tag:['Demo','नमुना'], len:'0:18'},
   {id:'galat-order', kind:'story', title:['The wrong order','गलत अर्डर'], who:['Demo ad for a made-up momo shop','काल्पनिक मम पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:35'},
-  {id:'momo-150', kind:'story', title:['Momo Dai: Rs. 150','मम दाइ: रु. १५०'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
-  {id:'momo-reply', kind:'story', title:['Momo Dai: the comment reply','मम दाइ: कमेन्टको जवाफ'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:07'},
-  {id:'momo-5pm', kind:'story', title:['Momo Dai: 5 PM','मम दाइ: साँझ ५ बजे'], who:['Short demo ad for a made-up momo shop','काल्पनिक मम पसलको छोटो नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:08'},
   {id:'chiya-sommelier', kind:'story', title:['Chiya Sommelier','चिया सोमेलियर'], who:['Demo ad for a made-up tea shop','काल्पनिक चिया पसलको नमुना विज्ञापन'], tag:['Demo','नमुना'], len:'0:26'},
   {id:'yatra-visit', kind:'story', title:['Flying home to Nepal?','विदेशबाट घर आउँदै?'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:28'},
   {id:'yatra-ev', kind:'story', title:['Friends, Nagarkot, one car','साथीहरू, नगरकोट, एउटा गाडी'], who:['Made for Yatra Rental, Lalitpur','यात्रा रेन्टल, ललितपुरका लागि'], tag:['Client','ग्राहक'], len:'0:33'},
-];
-// Live motion graphics: motion/<slug>/live.html (runs in the page), out.mp4 (the same piece as video)
-const MOTION = [
-  {slug:'01-word-roll', name:['Word roll','शब्द घुम्ने']},
-  {slug:'02-price-slam', name:['Price slam','मूल्य झट्का']},
-  {slug:'03-chat-order', name:['Chat to order','च्याटबाट अर्डर']},
-  {slug:'04-shutter-reveal', name:['Shutter reveal','सटर खुल्ने']},
-  {slug:'05-card-flip', name:['Card flip','कार्ड पल्टिने']},
-  {slug:'06-proof-sting', name:['Proof + logo sting','प्रमाण + लोगो']},
 ];
 
 // Nepali text by data-t key; English lives in the HTML.
@@ -120,10 +113,6 @@ function sync() { $$('[data-loop]').forEach(v => { const go = !calm && !$('#play
 const watcher = new IntersectionObserver(es => { es.forEach(e => onScreen[e.isIntersecting ? 'add' : 'delete'](e.target)); sync(); }, {threshold:.25});
 
 // one ad card for chat answers
-// Kat's "Show motion graphics": the live pieces, each a small page; native lazy-loading keeps off-screen ones idle
-function motionCard(m) { const li = el('div','mo'), fr = el('span','frame'), f = el('iframe'), a = el('a','', m.name[L]);
-  f.loading = 'lazy'; f.title = m.name[0]; f.tabIndex = -1; f.src = `motion/${m.slug}/live.html`;
-  a.href = `motion/${m.slug}/out.mp4`; a.target = '_blank'; a.rel = 'noopener'; fr.append(f); li.append(fr, a); return li; }
 function adCard(a) { const b = el('button','ad'), shot = el('span','shot'), pill = el('span','pill'); b.type = 'button';
   pill.append(icon('play')); shot.append(loop(a.id), el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), pill); b.append(shot, el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`));
   b.onclick = () => play(a.id, shot); watcher.observe(shot.firstChild); return b; }
@@ -160,11 +149,10 @@ function setLang() {
 }
 $('#lang').onclick = () => { L = 1 - L; store.set('lang', L); setLang(); squash($('#lang')); };
 
-// ---- below the chat: the ads reel (our demos first, client ads after, then motion graphics), the sample script and the end box ----
+// ---- below the chat: the ads reel (our own films and demos first, client ads after), the sample script and the end box ----
 const ORDER = ADS.filter(a => GLOBAL || !a.g)   // global site shows every ad; global-only (g:1) ads stay off the Nepal site
-.sort((a, b) => (a.tag[0] === 'Client') - (b.tag[0] === 'Client')).concat(MOTION.map(m => ({id:m.slug, kind:'motion', title:m.name,
-  who:['Motion graphics, made in code','कोडमा बनेको मोसन ग्राफिक्स'], tag:['Demo','नमुना'], len:'0:05', src:`motion/${m.slug}/out.mp4`, poster:`motion/${m.slug}/poster.jpg`})));
-const CATS = [['all',['All','सबै']], ['client',['Client work','ग्राहकको काम']], ['story',['Story ads','कथा विज्ञापन']], ['product',['Product ads','प्रडक्ट विज्ञापन']], ['motion',['Motion graphics','मोसन ग्राफिक्स']]];
+.sort((a, b) => (a.tag[0] === 'Client') - (b.tag[0] === 'Client'));
+const CATS = [['all',['All','सबै']], ['client',['Client work','ग्राहकको काम']], ['story',['Story ads','कथा विज्ञापन']], ['product',['Product ads','प्रडक्ट विज्ञापन']], ['motion',['Motion and 3D','मोसन र थ्रीडी']]];
 const inCat = (a, c) => c === 'all' || (c === 'client' ? a.tag[0] === 'Client' : a.kind === c);
 $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
 // ---- the reel: one big phone that plays the ads like a feed; tap = sound, swipe or arrows = next ----
@@ -176,8 +164,8 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
   const chips = el('div','filters'), glide = el('i','glide'), like = heart(); chips.role = 'group';
   const label = () => { snd.lastChild.textContent = UI[v.muted ? 'snd' : 'on'][L]; prev.ariaLabel = UI.prev[L]; next.ariaLabel = UI.next[L]; };
   const go = n => { i = (n + pool.length) % pool.length; like.set(pool[i].id); const a = pool[i], want = el('button','btn small', UI.want[L]);
-    v.poster = a.poster || `work/${a.id}.jpg`; v.src = a.src || `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen && !calm) v.play().catch(() => {});
-    want.type = 'button'; want.onclick = () => { if (a.src) return window.katAsk?.('script'); $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); };
+    v.poster = `work/${a.id}.jpg`; v.src = `work/${a.id}${phone.matches ? '-720' : ''}.mp4`; if (seen && !calm) v.play().catch(() => {});
+    want.type = 'button'; want.onclick = () => { $('#pWa').dataset.like = a.id; $('#pWa').click(); scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); };
     cap.replaceChildren(el('span','tag' + (a.tag[0] === 'Client' ? ' client' : ''), a.tag[L]), el('b','', a.title[L]), el('small','', `${a.who[L]} · ${L ? neNum(a.len) : a.len}`), want);
     [...list.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === i)); };
   const fill = () => { pool = ORDER.filter(a => inCat(a, cat));
@@ -188,7 +176,7 @@ $$('#gallery>*').forEach((n, i) => n.style.setProperty('--i', i));
     chips.scrollLeft = sl; chips.querySelector('[aria-pressed=true]').append(glide);   // tab glide: the dark pill slides from the old tab to the new one
     if (was && !calm) { const now = glide.getBoundingClientRect(); glide.animate([{transformOrigin:'0 0', transform:`translate(${was.left - now.left}px,${was.top - now.top}px) scale(${was.width / now.width},${was.height / now.height})`}, flat], {duration:380, easing:EASE}); }
     list.replaceChildren(...pool.map((a, k) => { const li = el('li'), b = el('button'), im = el('img');
-    b.type = 'button'; im.src = (a.poster || `work/${a.id}.jpg`).replace('.jpg', '-t.jpg'); im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
+    b.type = 'button'; im.src = `work/${a.id}-t.jpg`; im.alt = ''; im.loading = 'lazy'; b.append(im, el('b','', a.title[L]), el('small','', a.tag[L]));
     b.onclick = () => go(k); li.append(b); return li; })); label(); go(i); };
   // velocity tilt: the phone follows the swipe and leans more the faster you go
   let x0 = null, lastX = 0, lastT = 0, vel = 0, dragX = 0, x = 0, tilt = 0, moving = 0;
@@ -242,9 +230,10 @@ if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) { const mag
 // ---- back to top: shows once you reach the last screen of the page ----
 { const up = $('#toTop'), end = () => { up.hidden = scrollY + innerHeight < document.documentElement.scrollHeight - innerHeight * .8 || scrollY < innerHeight; };
   up.onclick = () => { scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); $('.top a').focus({preventScroll:true}); }; addEventListener('scroll', end, {passive:true}); end(); }
-// ---- the first screen: our own demo ads; client work stays in the reel below ----
+// ---- the first screen: the newest three from our Instagram; client work stays in the reel below ----
 // shortcut: same hero ads on both sites, switch the global one to English ads once they are made
-$('#heroReels').replaceChildren(...['shirt','farewell','chiya'].map(id => adCard(ADS.find(a => a.id === id))));
+const heroCards = () => $('#heroReels').replaceChildren(...['rs2000','not-real','chappal'].map(id => adCard(ADS.find(a => a.id === id))));
+heroCards(); document.addEventListener('lang', heroCards);
 document.addEventListener('kat', () => { window.makeKat($('#endKat')).mood('wave'); window.makeKat($('#kbKat')); }, {once:true});
 // buttons below that hand over to Kat
 $$('.menu a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));

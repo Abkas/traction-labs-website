@@ -1,6 +1,6 @@
 // Kat: the chat in the middle of the page. He answers questions, pulls up our ads, prices and contacts,
 // and writes a free ad script, then asks for WhatsApp + business name (the lead).
-// Uses $, $$, el, L, store, ADS, MOTION, KAT, wa, play, adCard, motionCard, phone, calm, icon from site.js.
+// Uses $, $$, el, L, store, ADS, KAT, wa, play, adCard, phone, calm, icon from site.js.
 // Brain: a local keyword router (EN, नेपाली, romanized). Scripts come from /api/script (Claude) when the worker has a key, else the formulas below.
 (() => {
 const T = {
@@ -14,8 +14,8 @@ const T = {
   needPh:["e.g. Hotel in Pokhara, rooms and booking","जस्तै: पोखरामा होटल, कोठा र बुकिङ"], needSend:["Set up a meeting","मिटिङ मिलाउनुहोस्"],
   work:["Here are our ads. Tap one to watch it with sound.","यी हाम्रा विज्ञापन। आवाजसहित हेर्न एउटा थिच्नुहोस्।"],
   story:["Our story ads: a small real moment, that looks like a film, made with AI. Tap one to watch.","हाम्रा कथा विज्ञापन: सानो साँचो पल, फिल्मजस्तै, एआईले बनाएको। हेर्न थिच्नुहोस्।"],
-  product:["Product ads show the thing itself, up close and good enough to want. Here's one.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। यो रह्यो एउटा।"],
-  motion:["Motion graphics, built in code. These are running live, right here.","कोडमा बनेका मोसन ग्राफिक्स। यी यहीँ लाइभ चलिरहेका छन्।"],
+  product:["Product ads show the thing itself, up close and good enough to want. Tap one to watch.","प्रडक्ट विज्ञापनले सामान आफैं नजिकबाट देखाउँछ, किन्न मन लाग्ने गरी। हेर्न थिच्नुहोस्।"],
+  motion:["Motion graphics and 3D, made on a computer, without a shoot. Tap one to watch it with sound.","मोसन ग्राफिक्स र थ्रीडी, सुटिङ बिना कम्प्युटरमा बनेका। आवाजसहित हेर्न एउटा थिच्नुहोस्।"],
   price:["Three packages, from Rs. 2,000. You pick an idea and see the storyboard, then you get one exact price. It doesn't change after you say yes.","तीन प्याकेज, रु. २,००० देखि। पहिले आइडिया रोज्नुहुन्छ, स्टोरीबोर्ड हेर्नुहुन्छ, अनि ठ्याक्कै मूल्य पाउनुहुन्छ। हुन्छ भनेपछि त्यो बदलिँदैन।"],
   time:["Your first preview comes within 48 hours of the 50% advance. Need it sooner? Rush gets you a preview in 24 hours for Rs. 1,000 more (Basic and Advanced). Bigger ads can take a little longer, and we tell you before you say yes.","५०% अग्रिम तिरेको ४८ घण्टाभित्र पहिलो प्रिभ्यू आउँछ। छिटो चाहिए रु. १,००० थपेर २४ घण्टामै प्रिभ्यू (बेसिक र एडभान्स्ड)। ठूला विज्ञापनलाई अलि बढी लाग्न सक्छ, तपाईंले हुन्छ भन्नुअघि नै जानकारी दिन्छौं।"],
   ai:["Yes, the scenes are made with AI. We write the script ourselves and edit the voice, captions and music around it.","हो, दृश्यहरू एआईबाट बनाउँछौं। स्क्रिप्ट आफैं लेख्छौं, अनि आवाज, क्याप्सन र संगीत आफैं मिलाउँछौं।"],
@@ -210,8 +210,8 @@ function typeOut(box) { let q = '', line = null, cur = '', ended = false, busy =
 
 // ---- cards Kat can pull into the chat; drawn from data, so they survive a reload ----
 const CARDS = {
-  work:() => grid(ADS.map(adCard)), story:() => grid(ADS.filter(a => a.kind === 'story').map(adCard)), product:() => grid(ADS.filter(a => a.kind === 'product').map(adCard), 'one'),
-  motion:() => { const g = el('div','motions'); MOTION.forEach(m => g.append(motionCard(m))); return g; },
+  work:() => grid(ADS.map(adCard)), story:() => grid(ADS.filter(a => a.kind === 'story').map(adCard)), product:() => grid(ADS.filter(a => a.kind === 'product').map(adCard)),
+  motion:() => grid(ADS.filter(a => a.kind === 'motion').map(adCard)),
   price:() => { const ul = el('ul','prices');
     [[['Basic','बेसिक'],['from Rs. 2,000','रु. २,००० देखि'],['A simple ad for one offer: pictures, text and music. About 6 scenes.','एउटा अफरका लागि साधारण विज्ञापन: तस्बिर, टेक्स्ट र संगीत। करिब ६ दृश्य।']],
      [['Advanced','एडभान्स्ड'],['from Rs. 4,000','रु. ४,००० देखि'],['A full ad, a funny story or a presenter, with voice, people, captions and your logo. About 12 scenes.','पूरा विज्ञापन, रमाइलो कथा वा प्रस्तुतकर्ता: आवाज, पात्र, क्याप्सन र तपाईंको लोगो। करिब १२ दृश्य।'],1],

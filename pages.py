@@ -345,9 +345,11 @@ assert [i for i in re.findall(r"'([\w-]+)'", re.search(r"#heroReels'\)\.replaceC
 _ads.sort(key=lambda a: a['tag'][0] == 'Client')
 _card = lambda a: f'''<li><video controls playsinline preload="none" poster="work/{a['id']}.jpg"><source src="work/{a['id']}-720.mp4" media="(max-width:720px)"><source src="work/{a['id']}.mp4"></video>
 <span class="tag{' client' if a['tag'][0]=='Client' else ''}">{a['tag'][0]}</span><b>{a['title'][0]}</b><small>{a['who'][0]} · {a['len']}</small></li>'''
-work = hero('Our work', 'Our ads, in one place.', 'Demos we made for made-up shops to show what is possible, then ads for our clients. Tap any ad to watch it with sound.') + \
+# CC BY 4.0: these names must stay as long as rs2000 and chappal are on the site
+_credits = '''<p class="lede" style="font-size:.85rem;padding-bottom:2.5rem">3D parts by other artists, changed by us, used under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. What does Rs 2,000 buy: shoe "Materials Variants Shoe" © Shopify, <a href="https://sketchfab.com/3d-models/29832125251a44939fae1a21a3288f88" rel="noopener">"Pizza BigBoss Pancho"</a> by ponomarovmax, <a href="https://sketchfab.com/3d-models/5b72a76136d547bf9789db41ac2323e2" rel="noopener">"Pizza! #3DST6"</a> by vtsst. Where is my slipper: clouds by <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>.</p>'''
+work = hero('Our work', 'Our ads, in one place.', 'Our own films first, then demos for made-up shops, then ads for our clients. Tap any ad to watch it with sound.') + \
   '<style>.allads{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;padding-block:2.5rem}.allads li{position:relative;display:grid;gap:.35rem}.allads video{width:100%;aspect-ratio:9/16;border-radius:1rem;background:var(--ink)}.allads small{opacity:.7}</style>' + \
-  '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul></section>' + END
+  '<section class="wrap"><ul class="allads">' + ''.join(map(_card, _ads)) + '</ul>' + _credits + '</section>' + END
 
 for slug, title, desc, body in [
     ('about', 'AI video ad studio in Kathmandu', 'The problems small businesses in Nepal have with ads, and how Traction Labs fixes them: example shops, our ideas and the finished ads.', about),

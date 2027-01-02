@@ -11,7 +11,7 @@ Host Grotesk for English, Anek Devanagari for Nepali. Headlines weight 600, tigh
 ## Videos
 - `work/<id>.mp4` (1080p), `work/<id>-720.mp4` (phones), `work/<id>.jpg`: full ads with sound, opened in the player.
 - `clips/<id>.mp4` + `.jpg`: silent 4-6 s loops, cut from the finished original, never from a copy.
-- Lists in site.js: `ADS` (4 approved ads, each watermarked: mark at 6% width, 60%, top-right; originals in _orig_work/), `PRODS` (product demos, shown under "What we make"), `MOTION` (live code pieces in motion/<slug>/live.html, lazy iframes, with out.mp4 + poster.jpg). Client ads name the client; made-up shops always say "Demo". Only approved ads.
+- Lists in site.js: `ADS` (approved ads, newest first, each watermarked: mark at 6% width, 60%, top-right; originals in _orig_work/). No ad under 15 seconds (owner, 2027-01-02): the Momo Dai shorts and the 5-second pieces in motion/ are off the site. The first screen shows the newest three from our Instagram. Client ads name the client; made-up shops always say "Demo", films for ourselves "Our own". Only approved ads.
 
 - `media/steps/momo-*.jpg` (Nepal) and `tea-*.jpg` (global): the storyboard in "How it works", stills from our own demo ads.
 
@@ -25,5 +25,5 @@ The four ads deal out once on load. Loops run only while visible and stop behind
 ## Rules
 - Prices only as in PRODUCT.md. Say scenes, never seconds, for what an ad costs. "Recommended", never "most popular". No big phone number.
 - Real reviews go in `REVIEWS` in site.js; the section is hidden until there is one. Samples show on localhost only.
-- All text in both languages: English in the HTML (`data-t`), Nepali in `NE`, pairs in `ADS`, `PRODS`, `MOTION`, `UI`; Kat's text in `T` in kat.js.
+- All text in both languages: English in the HTML (`data-t`), Nepali in `NE`, pairs in `ADS`, `UI`; Kat's text in `T` in kat.js.
 - After changing style.css, site.js or kat.js, change its `?v=` in np.html and run `python3 pages.py` (it builds the global index.html from np.html), or returning visitors get the old file.

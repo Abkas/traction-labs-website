@@ -2,7 +2,7 @@
 # guides.html, guides/<slug>.html, guides/ne.html and guides/ne/<slug>.html. Add one: a new dict in GUIDES, then python3 pages.py
 # Rules: plain words, every example shop is made up and says so, prices only from PRODUCT.md or a public page we read (with the month).
 GUIDES = [
-dict(slug='boosted-post-no-sales', date='2026-12-20', img='momo-5pm', mins=4,
+dict(slug='boosted-post-no-sales', date='2026-12-20', img='shop-owner', mins=4,
  en=dict(
   title='You boosted a post and got no sales. Here is why',
   short='Likes came, buyers didn\'t. Five things to check before you pay again.',
@@ -51,7 +51,7 @@ dict(slug='boosted-post-no-sales', date='2026-12-20', img='momo-5pm', mins=4,
 </ul>
 <h2>नेपालबाट पैसा कसरी तिर्ने?</h2>
 <p>मेटाले डलरमा पैसा लिन्छ। त्यसैले विदेशमा अनलाइन तिर्न मिल्ने कार्ड चाहिन्छ। कुन कार्ड चल्छ र यो वर्षको सीमा कति हो, आफ्नो बैंकमा सोध्नुस्। कतिपय एजेन्सीले रुपैयाँ लिएर मेटालाई आफैं तिरिदिन्छन्: काठमाडौंको एउटाले हप्ताको रु. २,५०० बाट सुरु हुने प्याकेज राखेको छ, भ्याट छुट्टै, विज्ञापनको पैसा त्यसैभित्र (उनीहरूको पेज, नोभेम्बर २०२६)। एजेन्सीलाई दिनुहुन्छ भने सोध्नुस्: मेरो पैसामध्ये मेटालाई कति जान्छ, तपाईंको फी कति हो?</p>''')),
-dict(slug='reply-to-price-please', date='2026-12-20', img='momo-reply', mins=3,
+dict(slug='reply-to-price-please', date='2026-12-20', img='rs2000', mins=3,
  en=dict(
   title='"Price please?" What to reply so they buy',
   short='Seven ready replies in Nepali. Copy them, change the name and price.',

@@ -8,10 +8,10 @@ demo = lambda l: P(l, 'Clip: our demo ad', 'क्लिप: हाम्रो 
 
 def top(slug, l):
     if slug == 'index':
-        return f'<div class="g-top fan">{CLIP("momo-150")}{CLIP("chiya-sommelier")}{CLIP("salon")}<small>{P(l, "Clips: our demo ads", "क्लिप: हाम्रा डेमो विज्ञापन")}</small></div>'
+        return f'<div class="g-top fan">{CLIP("angry-cat")}{CLIP("chiya-sommelier")}{CLIP("salon")}<small>{P(l, "Clips: our demo ads", "क्लिप: हाम्रा डेमो विज्ञापन")}</small></div>'
     clip, card = {
-        'boosted-post-no-sales': ('momo-5pm', P(l, '<span>Likes <b>412</b></span><span class="bad">Messages <b>0</b></span>', '<span>लाइक <b>४१२</b></span><span class="bad">मेसेज <b>०</b></span>')),
-        'reply-to-price-please': ('momo-reply', P(l, '<span>"Price please?"</span><span class="bad">Seen. No answer.</span>', '<span>"Price please?"</span><span class="bad">हेर्‍यो। जवाफ छैन।</span>')),
+        'boosted-post-no-sales': ('shop-owner', P(l, '<span>Likes <b>412</b></span><span class="bad">Messages <b>0</b></span>', '<span>लाइक <b>४१२</b></span><span class="bad">मेसेज <b>०</b></span>')),
+        'reply-to-price-please': ('rs2000', P(l, '<span>"Price please?"</span><span class="bad">Seen. No answer.</span>', '<span>"Price please?"</span><span class="bad">हेर्‍यो। जवाफ छैन।</span>')),
         'video-ad-cost-nepal': ('galat-order', P(l, '<span>One AI video ad</span><span><b>Rs. 2,000 to 8,000</b></span>', '<span>एउटा AI विज्ञापन</span><span><b>रु. २,०००–८,०००</b></span>')),
         'write-a-30-second-ad': ('salon', P(l, '<span>Five lines</span><span><b>30 seconds</b></span>', '<span>पाँच लाइन</span><span><b>३० सेकेन्ड</b></span>')),
     }[slug]
